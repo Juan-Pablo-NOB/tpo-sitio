@@ -1,0 +1,889 @@
+/**
+ * Estilos de las secciones (patrones) de las páginas.
+ * Mobile-first: la base es el celular y las columnas aparecen con min-width.
+ */
+
+/* Las secciones a todo el ancho van pegadas una a la otra, sin la franja del espacio entre bloques. */
+.wp-block-post-content > .alignfull {
+	margin-block: 0;
+}
+
+/* Los contenedores en grilla no usan el margen automático entre bloques. */
+:where(.tpo-hero__grid, .tpo-cabecera--split, .tpo-dolor, .tpo-caracts, .tpo-planes, .tpo-dos, .tpo-proceso, .tpo-paso, .tpo-yo, .tpo-faq, .tpo-pila, .tpo-cabecera__intro, .tpo-nota) > * {
+	margin-block: 0;
+}
+
+/* =========================================================
+   Piezas comunes
+   ========================================================= */
+
+/* Etiqueta con número: "01 — Texto" (sin el punto). */
+.tpo-etiqueta:has(strong)::before {
+	content: none;
+}
+
+.tpo-etiqueta strong {
+	font-weight: 400;
+	color: var(--wp--preset--color--accent);
+}
+
+.tpo-etiqueta + h2 {
+	margin-top: 18px;
+}
+
+.tpo-num {
+	margin: 0;
+	font-size: 0.75rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-num--acento {
+	color: var(--wp--preset--color--accent);
+}
+
+/* Frase destacada en Roboto. */
+.tpo-destacado {
+	max-width: 36ch;
+	font-family: var(--wp--preset--font-family--roboto);
+	font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.25;
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-destacado--chico {
+	font-size: 1.3rem;
+}
+
+/* Enlace de texto con flecha diagonal. */
+.tpo-tlink--flecha a::after {
+	content: "";
+}
+
+.tpo-tlink--flecha a {
+	padding-right: 2px;
+}
+
+.tpo-tlink--flecha a::before {
+	content: "↗";
+	order: 2;
+	color: var(--wp--preset--color--accent);
+	transition: transform 0.4s var(--wp--custom--transicion);
+}
+
+.tpo-tlink--flecha a:hover::before {
+	transform: translate(3px, -3px);
+}
+
+/* Punto rojo con latido (status del hero y chips). */
+.tpo-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-status::before,
+.tpo-punto {
+	content: "";
+	position: relative;
+	flex-shrink: 0;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #E02030;
+	box-shadow: 0 0 0 0 rgba(224, 32, 48, 0.6);
+	animation: tpo-latido 2s var(--wp--custom--transicion) infinite;
+}
+
+@keyframes tpo-latido {
+	0% { box-shadow: 0 0 0 0 rgba(224, 32, 48, 0.6); }
+	100% { box-shadow: 0 0 0 10px rgba(224, 32, 48, 0); }
+}
+
+/* Etiquetas grandes con punto (lista). */
+.tpo-etiquetas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.tpo-etiquetas li {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 20px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+	background: var(--wp--preset--color--base-2);
+	font-size: 0.86rem;
+	color: var(--wp--preset--color--head);
+	transition: border-color 0.3s, transform 0.4s var(--wp--custom--transicion);
+}
+
+.tpo-etiquetas li::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #E02030;
+}
+
+.tpo-etiquetas li:hover {
+	border-color: var(--wp--preset--color--accent);
+	transform: translateY(-3px);
+}
+
+/* Fondo de puntos (hero). */
+.tpo-puntos {
+	position: relative;
+	overflow: clip;
+}
+
+.tpo-puntos::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(var(--wp--preset--color--line) 1.2px, transparent 1.3px);
+	background-size: 26px 26px;
+	-webkit-mask-image: radial-gradient(ellipse at 75% 45%, #000, transparent 62%);
+	mask-image: radial-gradient(ellipse at 75% 45%, #000, transparent 62%);
+}
+
+.tpo-puntos > * {
+	position: relative;
+}
+
+/* Fondo animado: puntos + círculo que respira. */
+.tpo-fondo-anim {
+	position: relative;
+	overflow: clip;
+}
+
+.tpo-fondo-anim::before {
+	content: "";
+	position: absolute;
+	inset: -40px;
+	pointer-events: none;
+	background-image: radial-gradient(var(--wp--preset--color--line-2) 1px, transparent 1.2px);
+	background-size: 30px 30px;
+	opacity: 0.55;
+	-webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 70%);
+	mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 70%);
+}
+
+.tpo-fondo-anim::after {
+	content: "";
+	position: absolute;
+	top: -160px;
+	right: -180px;
+	width: 520px;
+	height: 520px;
+	border: 1px solid var(--wp--preset--color--line-2);
+	border-radius: 50%;
+	opacity: 0.6;
+	pointer-events: none;
+	animation: tpo-respira 9s ease-in-out infinite;
+}
+
+@keyframes tpo-respira {
+	50% { transform: scale(1.08); }
+}
+
+.tpo-fondo-anim > * {
+	position: relative;
+	z-index: 1;
+}
+
+/* Aparición al hacer scroll (solo si hay JS: la clase tpo-js la pone el tema). */
+.tpo-js .tpo-revelar {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: opacity 1s var(--wp--custom--transicion), transform 1s var(--wp--custom--transicion);
+}
+
+.tpo-js .tpo-revelar.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+/* En el editor siempre visible. */
+.editor-styles-wrapper .tpo-revelar {
+	opacity: 1 !important;
+	transform: none !important;
+}
+
+/* =========================================================
+   Encabezado de sección
+   ========================================================= */
+
+.tpo-cabecera {
+	display: grid;
+	gap: 20px;
+	max-width: 880px;
+	margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.tpo-cabecera--split {
+	max-width: none;
+}
+
+.tpo-cabecera__intro {
+	display: grid;
+	gap: 12px;
+	max-width: 56ch;
+}
+
+@media (min-width: 960px) {
+	.tpo-cabecera--split {
+		grid-template-columns: 1fr 1fr;
+		gap: 80px;
+		align-items: end;
+	}
+}
+
+/* Nota al pie de sección. */
+.tpo-nota {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 32px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: clamp(36px, 5vw, 56px);
+	padding-top: 28px;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-nota p {
+	max-width: 62ch;
+}
+
+.tpo-nota strong {
+	font-weight: 400;
+	color: var(--wp--preset--color--head);
+}
+
+/* =========================================================
+   Hero de Inicio
+   ========================================================= */
+
+.tpo-hero--inicio {
+	display: flex;
+	align-items: center;
+	min-height: calc(100svh - 76px);
+	padding-top: clamp(40px, 6vw, 80px);
+	padding-bottom: clamp(70px, 9vw, 110px);
+}
+
+.tpo-hero__grid {
+	display: grid;
+	gap: 48px;
+	align-items: center;
+	width: 100%;
+}
+
+.tpo-hero--inicio h1 {
+	margin: 22px 0 28px;
+}
+
+.tpo-hero__bajada {
+	display: grid;
+	gap: 12px;
+	max-width: 58ch;
+	margin-bottom: 34px;
+}
+
+.tpo-hero__bajada > * {
+	margin: 0;
+}
+
+.tpo-hero__bajada strong {
+	font-weight: 400;
+	color: var(--wp--preset--color--head);
+}
+
+@media (min-width: 1000px) {
+	.tpo-hero__grid {
+		grid-template-columns: 1.25fr 0.75fr;
+		gap: 64px;
+	}
+}
+
+/* Globo animado. */
+.tpo-globo {
+	position: relative;
+	justify-self: center;
+	width: 100%;
+	max-width: 300px;
+}
+
+.tpo-globo__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+	transition: transform 0.8s var(--wp--custom--transicion);
+}
+
+.tpo-globo__trazo,
+.tpo-globo__orbita {
+	fill: none;
+	stroke: var(--wp--preset--color--line-2);
+	stroke-width: 1;
+}
+
+.tpo-globo__orbita {
+	stroke-dasharray: 3 6;
+}
+
+.tpo-globo__meridiano {
+	transform-box: view-box;
+	transform-origin: 200px 200px;
+	animation: tpo-gira 10s linear infinite;
+}
+
+.tpo-globo__meridiano:nth-of-type(2) { animation-delay: -2.5s; }
+.tpo-globo__meridiano:nth-of-type(3) { animation-delay: -5s; }
+.tpo-globo__meridiano:nth-of-type(4) { animation-delay: -7.5s; }
+
+@keyframes tpo-gira {
+	0% { transform: scaleX(1); }
+	50% { transform: scaleX(-1); }
+	100% { transform: scaleX(1); }
+}
+
+.tpo-globo__flecha {
+	fill: none;
+	stroke: var(--wp--preset--color--accent);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 700;
+	stroke-dashoffset: 0;
+	animation: tpo-dibuja 2s var(--wp--custom--transicion) 0.5s backwards;
+}
+
+.tpo-globo__punta {
+	animation: tpo-aparece 0.4s 2.4s backwards;
+}
+
+@keyframes tpo-dibuja {
+	from { stroke-dashoffset: 700; }
+}
+
+@keyframes tpo-aparece {
+	from { opacity: 0; }
+}
+
+.tpo-globo__satelite {
+	fill: #E02030;
+}
+
+.tpo-globo__chip {
+	position: absolute;
+	z-index: 1;
+	display: none;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 13px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius--pill);
+	background: var(--wp--preset--color--base-2);
+	box-shadow: var(--wp--preset--shadow--suave);
+	font-size: 0.72rem;
+	white-space: nowrap;
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-globo__chip--1 {
+	top: 6%;
+	left: -4%;
+}
+
+.tpo-globo__chip--2 {
+	right: -6%;
+	bottom: 12%;
+}
+
+@media (min-width: 1000px) {
+	.tpo-globo {
+		align-self: start;
+		max-width: 460px;
+		/* Arriba, a la altura del título (no centrado contra todo el texto). */
+		margin-top: 40px;
+	}
+
+	.tpo-globo__chip {
+		display: flex;
+	}
+}
+
+/* =========================================================
+   La realidad digital: lista de problemas
+   ========================================================= */
+
+.tpo-dolores {
+	border-top: 1px solid var(--wp--preset--color--head);
+}
+
+.tpo-dolores > * {
+	margin-block: 0;
+}
+
+.tpo-dolor {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	gap: 10px 14px;
+	align-items: baseline;
+	padding: 24px 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-dolor h3 {
+	font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+	letter-spacing: -0.03em;
+}
+
+.tpo-dolor > p:last-child {
+	grid-column: 2;
+}
+
+.tpo-dolor--peor h3 {
+	color: var(--wp--preset--color--accent);
+}
+
+@media (min-width: 900px) {
+	.tpo-dolor {
+		grid-template-columns: 70px 1.2fr 1fr;
+	}
+
+	.tpo-dolor > p:last-child {
+		grid-column: auto;
+	}
+}
+
+/* =========================================================
+   Características numeradas (4 y 3 columnas)
+   ========================================================= */
+
+.tpo-caracts {
+	display: grid;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-caract {
+	display: grid;
+	gap: 10px;
+	align-content: start;
+	padding: 30px 28px 34px 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-caract > * {
+	margin: 0;
+}
+
+.tpo-caract h3 {
+	transition: transform 0.4s var(--wp--custom--transicion);
+}
+
+.tpo-caract:hover h3 {
+	transform: translateX(6px);
+}
+
+@media (min-width: 760px) {
+	.tpo-caract {
+		padding-right: 32px;
+	}
+
+	.tpo-caracts--3 {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.tpo-caracts--4 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1100px) {
+	.tpo-caracts--4 {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+/* =========================================================
+   Servicios (planes)
+   ========================================================= */
+
+.tpo-planes {
+	display: grid;
+	border-top: 1px solid var(--wp--preset--color--head);
+}
+
+.tpo-plan {
+	display: grid;
+	gap: 18px;
+	align-content: start;
+	padding: 40px 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-plan > * {
+	margin: 0;
+}
+
+.tpo-plan h3 {
+	font-size: clamp(2rem, 3.6vw, 3rem);
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.tpo-plan__sub {
+	font-family: var(--wp--preset--font-family--roboto);
+	font-size: 1.15rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--wp--preset--color--head);
+}
+
+@media (min-width: 900px) {
+	.tpo-planes {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.tpo-plan {
+		padding: 44px 48px 44px 0;
+	}
+
+	.tpo-plan + .tpo-plan {
+		padding-right: 0;
+		padding-left: 48px;
+		border-left: 1px solid var(--wp--preset--color--line);
+	}
+}
+
+/* =========================================================
+   Dos columnas (Función, IA)
+   ========================================================= */
+
+.tpo-dos {
+	display: grid;
+	gap: 40px;
+}
+
+.tpo-pila {
+	display: grid;
+	gap: 14px;
+}
+
+@media (min-width: 960px) {
+	.tpo-dos {
+		grid-template-columns: 1fr 1fr;
+		gap: 80px;
+		align-items: start;
+	}
+}
+
+/* =========================================================
+   Proceso
+   ========================================================= */
+
+.tpo-proceso {
+	display: grid;
+	gap: 40px;
+}
+
+.tpo-proceso__fijo h2 {
+	margin-bottom: 22px;
+}
+
+.tpo-proceso__fijo p:last-child {
+	max-width: 40ch;
+}
+
+.tpo-pasos > * {
+	margin-block: 0;
+}
+
+.tpo-paso {
+	display: grid;
+	grid-template-columns: 56px 1fr;
+	gap: 12px;
+	padding: 34px 0;
+	border-top: 1px solid var(--wp--preset--color--line);
+	transition: opacity 0.7s var(--wp--custom--transicion);
+}
+
+.tpo-js .tpo-paso {
+	opacity: 0.28;
+}
+
+.tpo-js .tpo-paso.is-visible,
+.editor-styles-wrapper .tpo-paso {
+	opacity: 1;
+}
+
+.tpo-paso .tpo-num {
+	padding-top: 6px;
+}
+
+.tpo-paso h3 {
+	font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+	letter-spacing: -0.025em;
+}
+
+.tpo-pasos__cierre {
+	padding-top: 28px;
+	border-top: 1px solid var(--wp--preset--color--line);
+	color: var(--wp--preset--color--head);
+}
+
+@media (min-width: 960px) {
+	.tpo-proceso {
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: 80px;
+	}
+
+	.tpo-proceso__fijo {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + 120px);
+		align-self: start;
+	}
+}
+
+/* =========================================================
+   Sobre mí (retrato + cifra)
+   ========================================================= */
+
+.tpo-yo {
+	display: grid;
+	gap: 40px;
+	align-items: center;
+}
+
+.tpo-retrato {
+	position: relative;
+	isolation: isolate;
+	max-width: 320px;
+	margin-right: 18px;
+}
+
+.tpo-retrato img {
+	aspect-ratio: 4 / 5;
+	width: 100%;
+	object-fit: cover;
+	border-radius: 14px;
+}
+
+.tpo-retrato::before {
+	content: "";
+	position: absolute;
+	inset: 12px -12px 52px 12px;
+	z-index: -1;
+	border: 1px solid var(--wp--preset--color--accent);
+	border-radius: 14px;
+	transition: transform 0.7s var(--wp--custom--transicion);
+}
+
+.tpo-retrato:hover::before {
+	transform: translate(-8px, -8px);
+}
+
+.tpo-retrato figcaption {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 30px;
+	font-size: 0.78rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-retrato figcaption::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #E02030;
+}
+
+.tpo-yo__titulo {
+	margin: 18px 0 26px;
+	font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+}
+
+.tpo-cifra {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	align-items: baseline;
+	margin-top: 36px;
+	padding-top: 28px;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-cifra > * {
+	margin: 0;
+}
+
+.tpo-cifra__numero {
+	font-family: var(--wp--preset--font-family--roboto);
+	font-size: clamp(4rem, 9vw, 7rem);
+	font-weight: 700;
+	letter-spacing: -0.06em;
+	line-height: 0.9;
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-cifra__numero sup {
+	font-size: 0.35em;
+	vertical-align: top;
+	color: var(--wp--preset--color--accent);
+}
+
+.tpo-cifra p:last-child {
+	max-width: 28ch;
+}
+
+@media (min-width: 960px) {
+	.tpo-yo {
+		grid-template-columns: 0.75fr 1.25fr;
+		gap: 80px;
+	}
+
+	.tpo-retrato {
+		max-width: 420px;
+		margin-right: 0;
+	}
+
+	.tpo-retrato::before {
+		inset: 18px -18px 46px 18px;
+	}
+}
+
+/* =========================================================
+   Preguntas frecuentes
+   ========================================================= */
+
+.tpo-faq {
+	display: grid;
+	gap: 40px;
+}
+
+.tpo-faq__lista > * {
+	margin-block: 0;
+}
+
+.tpo-faq .wp-block-details {
+	padding: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-faq .wp-block-details:first-child {
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-faq summary {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 24px 0;
+	list-style: none;
+	cursor: pointer;
+	font-family: var(--wp--preset--font-family--roboto);
+	font-size: 1.12rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.tpo-faq summary::after {
+	content: "+";
+	font-family: var(--wp--preset--font-family--fira-code);
+	color: var(--wp--preset--color--accent);
+	transition: transform 0.4s var(--wp--custom--transicion);
+}
+
+.tpo-faq details[open] summary::after {
+	transform: rotate(45deg);
+}
+
+.tpo-faq details p {
+	max-width: 62ch;
+	margin: 0;
+	padding: 0 0 24px;
+}
+
+.tpo-faq__cierre {
+	margin-top: 28px !important;
+}
+
+@media (min-width: 960px) {
+	.tpo-faq {
+		grid-template-columns: 1fr 1.6fr;
+		gap: 80px;
+	}
+}
+
+/* =========================================================
+   Cierre (sección negra al final de cada página)
+   ========================================================= */
+
+.tpo-cierre {
+	position: relative;
+	overflow: clip;
+	padding-top: clamp(90px, 12vw, 150px);
+	padding-bottom: clamp(70px, 9vw, 110px);
+	background: var(--wp--preset--color--end);
+	color: #A9B5C1;
+}
+
+/* Globo de líneas de fondo (decorativo). */
+.tpo-cierre::before {
+	content: "";
+	position: absolute;
+	top: -6vw;
+	right: -8vw;
+	width: min(50vw, 620px);
+	aspect-ratio: 1;
+	opacity: 0.1;
+	pointer-events: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23fff'%3E%3Ccircle cx='200' cy='200' r='190'/%3E%3Cellipse cx='200' cy='200' rx='95' ry='190'/%3E%3Cellipse cx='200' cy='200' rx='160' ry='190'/%3E%3Cpath d='M10 200h380M30 110h340M30 290h340'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.tpo-cierre .tpo-etiqueta {
+	color: #93A3B3;
+}
+
+.tpo-cierre h2 {
+	max-width: 16ch;
+	font-size: clamp(2.4rem, 6vw, 5.2rem);
+	color: #FFFFFF;
+}
+
+.tpo-cierre p:not(.tpo-etiqueta) {
+	max-width: 52ch;
+	margin: 22px 0 34px;
+}
+
+.tpo-cierre .wp-block-button__link:hover {
+	background: #E02030;
+}
+
+/* La sección de cierre queda pegada al pie, sin línea entre ambos. */
+.tpo-main > .wp-block-post-content > .tpo-cierre:last-child {
+	margin-bottom: 0;
+}
+
+.tpo-main:has(.tpo-cierre:last-child) + .tpo-footer .tpo-footer__columnas {
+	border-top-color: #1F2A36;
+}

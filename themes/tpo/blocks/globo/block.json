@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/globo",
+  "title": "Globo animado",
+  "category": "theme",
+  "icon": "admin-site-alt3",
+  "description": "Ilustración decorativa del hero de Inicio: globo con flecha de crecimiento, órbita y etiquetas.",
+  "textdomain": "tpo",
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "tpo-bloques-editor",
+  "render": "file:./render.php"
+}

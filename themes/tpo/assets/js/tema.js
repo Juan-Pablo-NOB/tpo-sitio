@@ -38,4 +38,37 @@
 		marcar();
 		window.addEventListener( 'scroll', marcar, { passive: true } );
 	}
+	/* Aparición de secciones y pasos del proceso al entrar en pantalla. */
+	const aRevelar = document.querySelectorAll( '.tpo-revelar, .tpo-paso' );
+	const sinMovimiento = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	if ( sinMovimiento || ! ( 'IntersectionObserver' in window ) ) {
+		aRevelar.forEach( ( el ) => el.classList.add( 'is-visible' ) );
+	} else {
+		const observador = new IntersectionObserver(
+			( entradas ) => {
+				entradas.forEach( ( entrada ) => {
+					if ( entrada.isIntersecting ) {
+						entrada.target.classList.add( 'is-visible' );
+						observador.unobserve( entrada.target );
+					}
+				} );
+			},
+			{ threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+		);
+		aRevelar.forEach( ( el ) => observador.observe( el ) );
+	}
+
+	/* Globo del hero: se mueve apenas siguiendo el mouse (solo escritorio). */
+	const globo = document.querySelector( '.tpo-globo__svg' );
+	if ( globo && ! sinMovimiento && window.matchMedia( '(hover: hover)' ).matches ) {
+		window.addEventListener(
+			'mousemove',
+			( e ) => {
+				const x = ( e.clientX / window.innerWidth - 0.5 ) * 16;
+				const y = ( e.clientY / window.innerHeight - 0.5 ) * 16;
+				globo.style.transform = `translate(${ x }px, ${ y }px)`;
+			},
+			{ passive: true }
+		);
+	}
 } )();

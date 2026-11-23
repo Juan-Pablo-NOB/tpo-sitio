@@ -468,8 +468,10 @@ a {
    Estructura general
    ========================================================= */
 
-.tpo-main {
-	margin-top: 0;
+/* Header, contenido y pie van pegados: sin el espacio automático entre bloques de la raíz. */
+.wp-site-blocks > .tpo-main,
+.wp-site-blocks > .tpo-footer {
+	margin-block-start: 0;
 }
 
 /* Cabecera de páginas interiores, blog y archivos. */

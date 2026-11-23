@@ -12,6 +12,6 @@
     "reusable": false,
     "multiple": false
   },
-  "editorScript": "tpo-modo-color-editor",
+  "editorScript": "tpo-bloques-editor",
   "render": "file:./render.php"
 }

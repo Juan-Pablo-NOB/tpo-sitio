@@ -36,9 +36,16 @@ function tpo_cargar_estilos() {
 	);
 
 	wp_enqueue_style(
+		'tpo-secciones',
+		get_theme_file_uri( 'assets/css/secciones.css' ),
+		array( 'tpo-tema' ),
+		tpo_version_archivo( 'assets/css/secciones.css' )
+	);
+
+	wp_enqueue_style(
 		'tpo-modo-oscuro',
 		get_theme_file_uri( 'assets/css/modo-oscuro.css' ),
-		array( 'tpo-tema' ),
+		array( 'tpo-secciones' ),
 		tpo_version_archivo( 'assets/css/modo-oscuro.css' )
 	);
 }
@@ -48,7 +55,7 @@ add_action( 'wp_enqueue_scripts', 'tpo_cargar_estilos' );
  * Usa los mismos estilos dentro del editor de bloques.
  */
 function tpo_estilos_editor() {
-	add_editor_style( array( 'assets/css/tema.css', 'assets/css/modo-oscuro.css' ) );
+	add_editor_style( array( 'assets/css/tema.css', 'assets/css/secciones.css', 'assets/css/modo-oscuro.css' ) );
 }
 add_action( 'after_setup_theme', 'tpo_estilos_editor' );
 
@@ -57,7 +64,7 @@ add_action( 'after_setup_theme', 'tpo_estilos_editor' );
  * Por defecto el sitio se ve en oscuro; si el visitante eligió claro, se respeta.
  */
 function tpo_modo_inicial() {
-	$script = "(function(){var m='dark';try{if(localStorage.getItem('tpo-modo')==='light'){m='light';}}catch(e){}document.documentElement.dataset.theme=m;})();";
+	$script = "(function(){var m='dark';try{if(localStorage.getItem('tpo-modo')==='light'){m='light';}}catch(e){}var r=document.documentElement;r.dataset.theme=m;r.classList.add('tpo-js');})();";
 	wp_print_inline_script_tag( $script );
 }
 add_action( 'wp_head', 'tpo_modo_inicial', 1 );
@@ -80,17 +87,29 @@ function tpo_cargar_scripts() {
 add_action( 'wp_enqueue_scripts', 'tpo_cargar_scripts' );
 
 /**
- * Registra los bloques propios del tema (solo presentación).
+ * Registra los bloques propios del tema (solo presentación) y su script de editor.
  */
 function tpo_registrar_bloques() {
 	wp_register_script(
-		'tpo-modo-color-editor',
-		get_theme_file_uri( 'blocks/modo-color/editor.js' ),
+		'tpo-bloques-editor',
+		get_theme_file_uri( 'blocks/editor.js' ),
 		array( 'wp-blocks', 'wp-element', 'wp-block-editor' ),
-		tpo_version_archivo( 'blocks/modo-color/editor.js' ),
+		tpo_version_archivo( 'blocks/editor.js' ),
 		true
 	);
 
 	register_block_type( get_theme_file_path( 'blocks/modo-color' ) );
+	register_block_type( get_theme_file_path( 'blocks/globo' ) );
 }
 add_action( 'init', 'tpo_registrar_bloques' );
+
+/**
+ * Categoría propia para encontrar las secciones del tema en el insertor de patrones.
+ */
+function tpo_categoria_patrones() {
+	register_block_pattern_category(
+		'tpo-secciones',
+		array( 'label' => __( 'Tu Profesión Online', 'tpo' ) )
+	);
+}
+add_action( 'init', 'tpo_categoria_patrones' );
