@@ -1,0 +1,23 @@
+# Dependencias y compilados
+node_modules/
+vendor/
+plugins/tpo-core/build/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+
+# Logs y entorno
+*.log
+.env
+.env.*
+
+# Nunca versionar credenciales ni respaldos
+*.sql
+*.sql.gz
+*.zip
+**/Admin.txt
+**/credenciales*
