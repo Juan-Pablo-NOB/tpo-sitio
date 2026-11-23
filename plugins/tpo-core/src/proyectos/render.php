@@ -1,0 +1,97 @@
+<?php
+/**
+ * Render del bloque "Proyectos".
+ *
+ * @package TPO_Core
+ *
+ * @var array    $attributes Atributos del bloque.
+ * @var WP_Block $block      Instancia del bloque.
+ */
+
+// Evita el acceso directo al archivo.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$tpo_proyectos = get_posts(
+	array(
+		'post_type'      => 'tpo_proyecto',
+		'post_status'    => 'publish',
+		'posts_per_page' => 50,
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		),
+	)
+);
+
+if ( ! $tpo_proyectos ) {
+	return;
+}
+
+// Sectores con cantidad de proyectos, para los botones de filtro.
+$tpo_sectores = array();
+foreach ( $tpo_proyectos as $tpo_p ) {
+	foreach ( (array) get_the_terms( $tpo_p, 'tpo_sector' ) as $tpo_t ) {
+		if ( $tpo_t instanceof WP_Term ) {
+			$tpo_sectores[ $tpo_t->slug ]['nombre'] = $tpo_t->name;
+			$tpo_sectores[ $tpo_t->slug ]['total']  = ( $tpo_sectores[ $tpo_t->slug ]['total'] ?? 0 ) + 1;
+		}
+	}
+}
+?>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'tpo-proyectos' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() ya escapa. ?>>
+	<?php if ( count( $tpo_sectores ) > 1 ) : ?>
+	<div class="tpo-proyectos__filtros" role="group" aria-label="<?php esc_attr_e( 'Filtrar proyectos por sector', 'tpo-core' ); ?>">
+		<button type="button" aria-pressed="true" data-filtro="todos"><?php esc_html_e( 'Todos', 'tpo-core' ); ?><sup><?php echo esc_html( sprintf( '%02d', count( $tpo_proyectos ) ) ); ?></sup></button>
+		<?php foreach ( $tpo_sectores as $tpo_slug => $tpo_s ) : ?>
+		<button type="button" aria-pressed="false" data-filtro="<?php echo esc_attr( $tpo_slug ); ?>"><?php echo esc_html( $tpo_s['nombre'] ); ?><sup><?php echo esc_html( sprintf( '%02d', $tpo_s['total'] ) ); ?></sup></button>
+		<?php endforeach; ?>
+	</div>
+	<?php endif; ?>
+
+	<ul class="tpo-proyectos__lista">
+		<?php
+		foreach ( $tpo_proyectos as $tpo_i => $tpo_p ) :
+			$tpo_url       = get_post_meta( $tpo_p->ID, 'tpo_url', true );
+			$tpo_ubicacion = get_post_meta( $tpo_p->ID, 'tpo_ubicacion', true );
+			$tpo_tipo      = get_post_meta( $tpo_p->ID, 'tpo_tipo', true );
+			$tpo_terms     = get_the_terms( $tpo_p, 'tpo_sector' );
+			$tpo_terms     = is_array( $tpo_terms ) ? $tpo_terms : array();
+			$tpo_slugs     = implode( ' ', wp_list_pluck( $tpo_terms, 'slug' ) );
+			$tpo_nombres   = implode( ', ', wp_list_pluck( $tpo_terms, 'name' ) );
+			$tpo_donde     = implode( ' · ', array_filter( array( $tpo_nombres, $tpo_ubicacion ) ) );
+			$tpo_img       = get_the_post_thumbnail_url( $tpo_p, 'large' );
+			$tpo_etiqueta  = $tpo_url ? 'a' : 'div';
+			?>
+		<li class="tpo-proyecto" data-sector="<?php echo esc_attr( $tpo_slugs ); ?>">
+			<<?php echo esc_html( $tpo_etiqueta ); ?> class="tpo-proyecto__enlace"
+				<?php if ( $tpo_url ) : ?>
+				href="<?php echo esc_url( $tpo_url ); ?>" target="_blank" rel="noopener noreferrer"
+				<?php endif; ?>
+				<?php if ( $tpo_img ) : ?>
+				data-captura="<?php echo esc_url( $tpo_img ); ?>"
+				<?php endif; ?>
+			>
+				<span class="tpo-proyecto__num"><?php echo esc_html( sprintf( '%02d', $tpo_i + 1 ) ); ?></span>
+				<h3 class="tpo-proyecto__titulo"><?php echo esc_html( get_the_title( $tpo_p ) ); ?></h3>
+				<?php if ( $tpo_donde ) : ?>
+				<span class="tpo-proyecto__donde"><?php echo esc_html( $tpo_donde ); ?></span>
+				<?php endif; ?>
+				<?php if ( $tpo_tipo ) : ?>
+				<span class="tpo-proyecto__tipo"><?php echo esc_html( $tpo_tipo ); ?></span>
+				<?php endif; ?>
+				<?php if ( $tpo_url ) : ?>
+				<span class="tpo-proyecto__flecha" aria-hidden="true">↗</span>
+				<span class="screen-reader-text"><?php esc_html_e( '(se abre en una pestaña nueva)', 'tpo-core' ); ?></span>
+				<?php endif; ?>
+				<?php if ( $tpo_img ) : ?>
+				<span class="tpo-proyecto__captura"><?php echo get_the_post_thumbnail( $tpo_p, 'large', array( 'alt' => '', 'loading' => 'lazy' ) ); ?></span>
+				<?php endif; ?>
+			</<?php echo esc_html( $tpo_etiqueta ); ?>>
+		</li>
+		<?php endforeach; ?>
+	</ul>
+
+	<div class="tpo-proyectos__vista" aria-hidden="true"><img src="" alt="" width="360" height="225"></div>
+</div>

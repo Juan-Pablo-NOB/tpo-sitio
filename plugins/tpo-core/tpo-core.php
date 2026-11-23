@@ -24,3 +24,53 @@ define( 'TPO_CORE_VERSION', '0.1.0' );
 define( 'TPO_CORE_FILE', __FILE__ );
 define( 'TPO_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPO_CORE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once TPO_CORE_DIR . 'includes/proyectos.php';
+
+/**
+ * Registra los bloques compilados del plugin (carpeta build/, generada con npm run build).
+ */
+function tpo_core_registrar_bloques() {
+	$bloque = TPO_CORE_DIR . 'build/proyectos';
+
+	if ( file_exists( $bloque . '/block.json' ) ) {
+		register_block_type( $bloque );
+	}
+}
+add_action( 'init', 'tpo_core_registrar_bloques' );
+
+/**
+ * Aviso en el escritorio si falta compilar los bloques.
+ */
+function tpo_core_aviso_compilar() {
+	if ( ! current_user_can( 'activate_plugins' ) || file_exists( TPO_CORE_DIR . 'build/proyectos/block.json' ) ) {
+		return;
+	}
+
+	printf(
+		'<div class="notice notice-warning"><p>%s</p></div>',
+		esc_html__( 'TPO Core: faltan los bloques compilados. Ejecutá "npm install" y "npm run build" en la carpeta del plugin.', 'tpo-core' )
+	);
+}
+add_action( 'admin_notices', 'tpo_core_aviso_compilar' );
+
+/**
+ * Al activar: registra el tipo de contenido y crea los sectores básicos si no existen.
+ */
+function tpo_core_activar() {
+	tpo_core_registrar_proyectos();
+
+	$sectores = array(
+		'juridico'    => __( 'Jurídico', 'tpo-core' ),
+		'reformas'    => __( 'Reformas', 'tpo-core' ),
+		'servicios'   => __( 'Servicios', 'tpo-core' ),
+		'gastronomia' => __( 'Gastronomía', 'tpo-core' ),
+	);
+
+	foreach ( $sectores as $slug => $nombre ) {
+		if ( ! term_exists( $slug, 'tpo_sector' ) ) {
+			wp_insert_term( $nombre, 'tpo_sector', array( 'slug' => $slug ) );
+		}
+	}
+}
+register_activation_hook( TPO_CORE_FILE, 'tpo_core_activar' );

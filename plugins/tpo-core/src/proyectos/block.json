@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/proyectos",
+  "version": "0.1.0",
+  "title": "Proyectos",
+  "category": "widgets",
+  "icon": "portfolio",
+  "description": "Lista de proyectos con filtro por sector y vista previa de la captura al pasar el mouse.",
+  "textdomain": "tpo-core",
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ]
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

@@ -887,3 +887,12 @@
 .tpo-main:has(.tpo-cierre:last-child) + .tpo-footer .tpo-footer__columnas {
 	border-top-color: #1F2A36;
 }
+
+/* Nota más discreta (pie de Proyectos). */
+.tpo-nota--chica {
+	margin-top: 28px;
+	padding-top: 0;
+	border-top: 0;
+	font-size: 0.8rem;
+	color: var(--wp--preset--color--muted);
+}
