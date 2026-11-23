@@ -51,3 +51,46 @@ function tpo_estilos_editor() {
 	add_editor_style( array( 'assets/css/tema.css', 'assets/css/modo-oscuro.css' ) );
 }
 add_action( 'after_setup_theme', 'tpo_estilos_editor' );
+
+/**
+ * Aplica el modo de color antes de pintar la página, para que no parpadee.
+ * Por defecto el sitio se ve en oscuro; si el visitante eligió claro, se respeta.
+ */
+function tpo_modo_inicial() {
+	$script = "(function(){var m='dark';try{if(localStorage.getItem('tpo-modo')==='light'){m='light';}}catch(e){}document.documentElement.dataset.theme=m;})();";
+	wp_print_inline_script_tag( $script );
+}
+add_action( 'wp_head', 'tpo_modo_inicial', 1 );
+
+/**
+ * Script del tema (modo de color y header), diferido en el pie.
+ */
+function tpo_cargar_scripts() {
+	wp_enqueue_script(
+		'tpo-tema',
+		get_theme_file_uri( 'assets/js/tema.js' ),
+		array(),
+		tpo_version_archivo( 'assets/js/tema.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'tpo_cargar_scripts' );
+
+/**
+ * Registra los bloques propios del tema (solo presentación).
+ */
+function tpo_registrar_bloques() {
+	wp_register_script(
+		'tpo-modo-color-editor',
+		get_theme_file_uri( 'blocks/modo-color/editor.js' ),
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor' ),
+		tpo_version_archivo( 'blocks/modo-color/editor.js' ),
+		true
+	);
+
+	register_block_type( get_theme_file_path( 'blocks/modo-color' ) );
+}
+add_action( 'init', 'tpo_registrar_bloques' );

@@ -143,7 +143,7 @@ La maqueta tiene 11 vistas (las 10 páginas más la plantilla de entrada) y repr
 
 1. **Sección "Proyectos" en Inicio:** 8 sitios con filtro por sector (Jurídico 2, Reformas 3, Servicios 2, Gastronomía 1), ciudad, tipo de web y enlace. → CPT de proyectos en el plugin.
 2. **Carrusel de sitios realizados en Sobre mí:** 10 diapositivas (las 8 anteriores más Tu Profesión Online y Abogada Marketinera), con flechas, puntos, arrastre y barra de progreso. Usa la misma fuente de datos que la sección Proyectos.
-3. **Modo oscuro por defecto** con botón ☀/☾ en el header. En la maqueta no se guarda la elección; en el tema propongo guardarla en `localStorage` y respetar `prefers-color-scheme` en la primera visita.
+3. **Modo oscuro por defecto** con botón ☀/☾ en el header. Decisión (23/11/2026): **el sitio siempre carga en oscuro**; solo cambia a claro si el visitante toca el botón, y esa elección se guarda en `localStorage`.
 4. **Hero de Inicio con código que se escribe solo** (`typeCode`) y **hero de Contacto con una conversación animada en bucle** (`runChat`), ambos con `prefers-reduced-motion`.
 5. **Blog:** botones de categoría con contador y paginación de 9. La maqueta filtra con JS; en WordPress conviene que cada botón lleve a la URL real de la categoría (`/category/…/`), que es mejor para SEO y sigue funcionando con más de 9 entradas.
 6. **Plantilla de entrada:** índice lateral (TOC), categoría, fecha, tiempo de lectura (vacío en la maqueta), caja de autor ("JP · Juan Pablo Righi") y navegación anterior/siguiente.

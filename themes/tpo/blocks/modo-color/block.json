@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/modo-color",
+  "title": "Botón de modo claro/oscuro",
+  "category": "theme",
+  "icon": "lightbulb",
+  "description": "Cambia el sitio entre modo oscuro y claro y recuerda la elección del visitante.",
+  "textdomain": "tpo",
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "multiple": false
+  },
+  "editorScript": "tpo-modo-color-editor",
+  "render": "file:./render.php"
+}

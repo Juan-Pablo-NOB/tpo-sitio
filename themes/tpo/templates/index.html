@@ -1,13 +1,23 @@
-<!-- Plantilla de respaldo: se reemplaza en la fase 2 -->
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group">
-	<!-- wp:query {"queryId":1,"query":{"inherit":true}} -->
-	<div class="wp-block-query">
-		<!-- wp:post-template -->
-		<!-- wp:post-title {"isLink":true} /-->
-		<!-- wp:post-excerpt /-->
-		<!-- /wp:post-template -->
-	</div>
-	<!-- /wp:query -->
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"tpo-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"tpo-main tpo-blog","layout":{"type":"default"}} -->
+<main class="wp-block-group tpo-main tpo-blog">
+	<!-- wp:group {"tagName":"header","className":"tpo-hero tpo-hero--interior","layout":{"type":"constrained","contentSize":"1320px"}} -->
+	<header class="wp-block-group tpo-hero tpo-hero--interior">
+		<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+		<!-- wp:term-description /-->
+	</header>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","className":"tpo-seccion tpo-seccion--blog","layout":{"type":"constrained","contentSize":"1320px"}} -->
+	<section class="wp-block-group tpo-seccion tpo-seccion--blog">
+		<!-- wp:pattern {"slug":"tpo/blog-categorias"} /-->
+
+		<!-- wp:pattern {"slug":"tpo/lista-entradas"} /-->
+	</section>
+	<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"tpo-footer"} /-->

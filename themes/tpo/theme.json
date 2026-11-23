@@ -545,5 +545,26 @@
         }
       }
     }
-  }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Encabezado",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Pie",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": [
+    {
+      "name": "page-lienzo",
+      "title": "Lienzo (sin título)",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
 }
