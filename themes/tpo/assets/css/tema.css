@@ -272,7 +272,10 @@ a {
 }
 
 .tpo-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	display: grid;
+	/* Título arriba y descripción abajo (el núcleo los pone en fila). */
+	display: flex !important;
+	flex-direction: column;
+	align-items: flex-start;
 	gap: 2px;
 	padding: 12px 14px;
 	border-radius: 10px;

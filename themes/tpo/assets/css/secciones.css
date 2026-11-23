@@ -896,3 +896,239 @@
 	font-size: 0.8rem;
 	color: var(--wp--preset--color--muted);
 }
+
+/* =========================================================
+   Hero de páginas interiores (Servicios, servicios, Sobre mí…)
+   ========================================================= */
+
+.tpo-hero--pagina {
+	padding-top: clamp(60px, 8vw, 110px);
+	padding-bottom: clamp(70px, 9vw, 110px);
+}
+
+.tpo-hero--pagina h1 {
+	margin: 22px 0 28px;
+	font-size: var(--wp--preset--font-size--titulo-pagina);
+}
+
+/* Ilustraciones del hero (bloque tpo/ilustracion). */
+.tpo-ilustracion {
+	justify-self: center;
+	width: 100%;
+	max-width: 300px;
+}
+
+@media (min-width: 1000px) {
+	.tpo-ilustracion {
+		max-width: 380px;
+	}
+}
+
+.tpo-orbitas {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.tpo-orbitas__trazo {
+	fill: none;
+	stroke: var(--wp--preset--color--line-2);
+	stroke-width: 1;
+}
+
+.tpo-orbitas__trazo--punteado {
+	stroke-dasharray: 3 6;
+}
+
+.tpo-orbitas__centro {
+	fill: var(--wp--preset--color--cta);
+}
+
+.tpo-orbitas__texto {
+	font: 500 10px var(--wp--preset--font-family--fira-code);
+	fill: #FFFFFF;
+}
+
+.tpo-orbitas__giro {
+	transform-box: view-box;
+	transform-origin: 150px 150px;
+}
+
+.tpo-orbitas__giro--1 {
+	animation: tpo-rota 14s linear infinite;
+}
+
+.tpo-orbitas__giro--2 {
+	animation: tpo-rota 22s linear infinite reverse;
+}
+
+@keyframes tpo-rota {
+	to { transform: rotate(360deg); }
+}
+
+.tpo-orbitas__estrategica,
+.tpo-orbitas__punto--estrategica {
+	fill: var(--wp--preset--color--base-2);
+	stroke: var(--wp--preset--color--accent);
+	stroke-width: 1.5;
+}
+
+.tpo-orbitas__estructura {
+	fill: var(--wp--preset--color--head);
+}
+
+.tpo-orbitas__leyenda {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px 22px;
+	margin-top: 14px;
+	font-size: 0.75rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-orbitas__leyenda span {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tpo-orbitas__punto {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.tpo-orbitas__punto--estrategica {
+	border: 1.5px solid var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--base-2);
+}
+
+.tpo-orbitas__punto--estructura {
+	background: var(--wp--preset--color--head);
+}
+
+/* Texto en el color de los títulos (frase de cierre de un bloque). */
+.tpo-texto-fuerte {
+	color: var(--wp--preset--color--head);
+}
+
+/* =========================================================
+   Servicios: orientación (filas clicables)
+   ========================================================= */
+
+.tpo-rutas {
+	border-top: 1px solid var(--wp--preset--color--head);
+}
+
+.tpo-rutas > * {
+	margin-block: 0;
+}
+
+.tpo-ruta {
+	position: relative;
+	display: grid;
+	gap: 8px;
+	padding: 28px 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	transition: padding 0.5s var(--wp--custom--transicion);
+}
+
+.tpo-ruta > * {
+	margin: 0;
+}
+
+.tpo-ruta:hover {
+	padding-left: 14px;
+}
+
+.tpo-ruta__destino a {
+	font-family: var(--wp--preset--font-family--roboto);
+	font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	color: var(--wp--preset--color--head);
+	text-decoration: none;
+}
+
+/* Toda la fila es clicable: el enlace se estira sobre la fila. */
+.tpo-ruta__destino a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.tpo-ruta:hover .tpo-ruta__destino a {
+	color: var(--wp--preset--color--accent);
+}
+
+@media (min-width: 900px) {
+	.tpo-ruta {
+		grid-template-columns: 1.4fr 1fr;
+		align-items: center;
+	}
+}
+
+/* =========================================================
+   Servicios: fichas detalladas
+   ========================================================= */
+
+.tpo-plan h4 {
+	margin-top: 8px;
+	font-family: var(--wp--preset--font-family--fira-code);
+	font-size: 0.72rem;
+	font-weight: 400;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted);
+}
+
+/* Lista con flechas. */
+.tpo-flechas {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tpo-flechas li {
+	display: flex;
+	gap: 12px;
+}
+
+.tpo-flechas li::before {
+	content: "→";
+	flex-shrink: 0;
+	color: var(--wp--preset--color--accent);
+}
+
+/* Llamado intermedio: pregunta + botón en una fila. */
+.tpo-llamado {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px 32px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.tpo-llamado > * {
+	margin: 0;
+}
+
+.tpo-llamado h2 {
+	max-width: 22ch;
+	font-size: clamp(1.8rem, 3.6vw, 3rem);
+}
+
+/* Pasos con descripción. */
+.tpo-paso h3 + p {
+	margin-top: 8px;
+}
+
+/* Carrusel de logos a todo el ancho dentro de su sección. */
+.tpo-seccion > .tpo-logos {
+	margin-top: 0;
+}

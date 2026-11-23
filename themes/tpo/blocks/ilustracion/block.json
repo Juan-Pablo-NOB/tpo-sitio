@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/ilustracion",
+  "title": "Ilustración animada",
+  "category": "theme",
+  "icon": "art",
+  "description": "Ilustraciones decorativas de los heros (órbitas de Servicios y las que se sumen para otras páginas).",
+  "textdomain": "tpo",
+  "attributes": {
+    "variante": {
+      "type": "string",
+      "enum": [ "orbitas" ],
+      "default": "orbitas"
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "tpo-bloques-editor",
+  "render": "file:./render.php"
+}

@@ -29,6 +29,47 @@ if ( ! $tpo_proyectos ) {
 	return;
 }
 
+/*
+ * Estilo "logos": carrusel infinito de logos de clientes, con enlace a cada sitio.
+ * La lista se repite una vez (oculta para lectores de pantalla) para que el movimiento no tenga cortes.
+ */
+if ( 'logos' === ( $attributes['estilo'] ?? 'lista' ) ) :
+	?>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'tpo-logos' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() ya escapa. ?>>
+	<div class="tpo-logos__pista">
+		<?php for ( $tpo_vuelta = 0; $tpo_vuelta < 2; $tpo_vuelta++ ) : ?>
+		<ul class="tpo-logos__grupo"<?php echo $tpo_vuelta ? ' aria-hidden="true"' : ''; ?>>
+			<?php
+			foreach ( $tpo_proyectos as $tpo_p ) :
+				$tpo_url  = get_post_meta( $tpo_p->ID, 'tpo_url', true );
+				$tpo_logo = (int) get_post_meta( $tpo_p->ID, 'tpo_logo', true );
+				$tpo_tag  = $tpo_url ? 'a' : 'span';
+				?>
+			<li>
+				<<?php echo esc_html( $tpo_tag ); ?> class="tpo-logos__item"
+					<?php if ( $tpo_url ) : ?>
+					href="<?php echo esc_url( $tpo_url ); ?>" target="_blank" rel="noopener noreferrer"
+						<?php if ( $tpo_vuelta ) : ?>
+					tabindex="-1"
+						<?php endif; ?>
+					<?php endif; ?>
+				>
+					<?php if ( $tpo_logo ) : ?>
+						<?php echo wp_get_attachment_image( $tpo_logo, 'medium', false, array( 'alt' => get_the_title( $tpo_p ), 'loading' => 'lazy' ) ); ?>
+					<?php else : ?>
+					<strong><?php echo esc_html( get_the_title( $tpo_p ) ); ?></strong>
+					<?php endif; ?>
+				</<?php echo esc_html( $tpo_tag ); ?>>
+			</li>
+			<?php endforeach; ?>
+		</ul>
+		<?php endfor; ?>
+	</div>
+</div>
+	<?php
+	return;
+endif;
+
 // Sectores con cantidad de proyectos, para los botones de filtro.
 $tpo_sectores = array();
 foreach ( $tpo_proyectos as $tpo_p ) {

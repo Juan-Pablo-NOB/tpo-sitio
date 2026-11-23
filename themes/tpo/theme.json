@@ -560,8 +560,8 @@
   ],
   "customTemplates": [
     {
-      "name": "page-lienzo",
-      "title": "Lienzo (sin título)",
+      "name": "page-con-titulo",
+      "title": "Página con título",
       "postTypes": [
         "page"
       ]

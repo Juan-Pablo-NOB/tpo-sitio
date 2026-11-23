@@ -93,13 +93,14 @@ function tpo_registrar_bloques() {
 	wp_register_script(
 		'tpo-bloques-editor',
 		get_theme_file_uri( 'blocks/editor.js' ),
-		array( 'wp-blocks', 'wp-element', 'wp-block-editor' ),
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components' ),
 		tpo_version_archivo( 'blocks/editor.js' ),
 		true
 	);
 
 	register_block_type( get_theme_file_path( 'blocks/modo-color' ) );
 	register_block_type( get_theme_file_path( 'blocks/globo' ) );
+	register_block_type( get_theme_file_path( 'blocks/ilustracion' ) );
 }
 add_action( 'init', 'tpo_registrar_bloques' );
 
@@ -113,3 +114,55 @@ function tpo_categoria_patrones() {
 	);
 }
 add_action( 'init', 'tpo_categoria_patrones' );
+
+/**
+ * Imprime la sección de cierre (negra) con los textos de cada página.
+ * La usan los patrones tpo/cierre y los cierres propios de cada página.
+ *
+ * @param array $args {
+ *     @type string $etiqueta Texto chico de arriba.
+ *     @type string $titulo   Título.
+ *     @type string $texto    Párrafo.
+ *     @type string $boton    Texto del botón (abre WhatsApp).
+ * }
+ */
+function tpo_patron_cierre( $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'etiqueta' => __( 'Contacto', 'tpo' ),
+			'titulo'   => __( '¿Hablamos sobre tu proyecto web?', 'tpo' ),
+			'texto'    => __( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ),
+			'boton'    => __( 'Hablemos sobre tu proyecto', 'tpo' ),
+		)
+	);
+	?>
+<!-- wp:group {"tagName":"section","align":"full","className":"tpo-cierre","layout":{"type":"constrained","contentSize":"1320px"}} -->
+<section class="wp-block-group alignfull tpo-cierre">
+	<!-- wp:group {"className":"tpo-cierre__texto tpo-revelar","layout":{"type":"default"}} -->
+	<div class="wp-block-group tpo-cierre__texto tpo-revelar">
+		<!-- wp:paragraph {"className":"tpo-etiqueta"} -->
+		<p class="tpo-etiqueta"><?php echo esc_html( $args['etiqueta'] ); ?></p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:heading -->
+		<h2 class="wp-block-heading"><?php echo esc_html( $args['titulo'] ); ?></h2>
+		<!-- /wp:heading -->
+
+		<!-- wp:paragraph -->
+		<p><?php echo esc_html( $args['texto'] ); ?></p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:buttons -->
+		<div class="wp-block-buttons">
+			<!-- wp:button -->
+			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wa.me/34605518874" target="_blank" rel="noreferrer noopener"><?php echo esc_html( $args['boton'] ); ?></a></div>
+			<!-- /wp:button -->
+		</div>
+		<!-- /wp:buttons -->
+	</div>
+	<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+	<?php
+}

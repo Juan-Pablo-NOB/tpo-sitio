@@ -2,7 +2,7 @@
  * Registro en el editor de los bloques del tema (sin compilación).
  * Son bloques de presentación: en el editor se muestra una vista previa simple.
  */
-( function ( blocks, element, blockEditor ) {
+( function ( blocks, element, blockEditor, components ) {
 	const el = element.createElement;
 
 	const vistaPrevia = ( clase, texto ) =>
@@ -19,4 +19,29 @@
 		edit: vistaPrevia( 'tpo-bloque-editor', 'Globo animado (se ve en el sitio)' ),
 		save: () => null,
 	} );
-} )( window.wp.blocks, window.wp.element, window.wp.blockEditor );
+
+	blocks.registerBlockType( 'tpo/ilustracion', {
+		edit( { attributes, setAttributes } ) {
+			return el(
+				element.Fragment,
+				null,
+				el(
+					blockEditor.InspectorControls,
+					null,
+					el(
+						components.PanelBody,
+						{ title: 'Ilustración' },
+						el( components.SelectControl, {
+							label: 'Variante',
+							value: attributes.variante,
+							options: [ { label: 'Órbitas (Servicios)', value: 'orbitas' } ],
+							onChange: ( variante ) => setAttributes( { variante } ),
+						} )
+					)
+				),
+				el( 'div', blockEditor.useBlockProps( { className: 'tpo-bloque-editor' } ), 'Ilustración animada: ' + attributes.variante + ' (se ve en el sitio)' )
+			);
+		},
+		save: () => null,
+	} );
+} )( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components );

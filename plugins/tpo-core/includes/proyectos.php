@@ -71,6 +71,20 @@ function tpo_core_registrar_proyectos() {
 		)
 	);
 
+	register_post_meta(
+		'tpo_proyecto',
+		'tpo_logo',
+		array(
+			'type'              => 'integer',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'absint',
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
+
 	foreach ( array_keys( tpo_core_campos_proyecto() ) as $clave ) {
 		register_post_meta(
 			'tpo_proyecto',
@@ -116,6 +130,18 @@ function tpo_core_caja_proyecto_html( $post ) {
 		);
 	}
 
+	// Logo del cliente (se usa en el carrusel de logos).
+	$logo_id  = (int) get_post_meta( $post->ID, 'tpo_logo', true );
+	$logo_url = $logo_id ? wp_get_attachment_image_url( $logo_id, 'medium' ) : '';
+	?>
+	<div class="tpo-logo-campo">
+		<p><strong><?php esc_html_e( 'Logo del cliente', 'tpo-core' ); ?></strong></p>
+		<p><img class="tpo-logo-campo__vista" src="<?php echo esc_url( $logo_url ); ?>" alt="" style="max-width:200px;height:auto;<?php echo $logo_url ? '' : 'display:none;'; ?>"></p>
+		<input type="hidden" name="tpo_logo" class="tpo-logo-campo__id" value="<?php echo esc_attr( $logo_id ?: '' ); ?>">
+		<button type="button" class="button tpo-logo-campo__elegir"><?php esc_html_e( 'Elegir logo', 'tpo-core' ); ?></button>
+		<button type="button" class="button-link tpo-logo-campo__quitar" <?php echo $logo_id ? '' : 'hidden'; ?>><?php esc_html_e( 'Quitar', 'tpo-core' ); ?></button>
+	</div>
+	<?php
 	echo '<p class="description">' . esc_html__( 'La imagen destacada es la captura del sitio (16:10). El sector se elige en el panel lateral y el orden en "Atributos".', 'tpo-core' ) . '</p>';
 }
 
@@ -145,3 +171,58 @@ function tpo_core_guardar_proyecto( $post_id ) {
 	}
 }
 add_action( 'save_post_tpo_proyecto', 'tpo_core_guardar_proyecto' );
+
+/**
+ * Guarda el logo (ID de imagen de la biblioteca de medios).
+ *
+ * @param int $post_id ID del proyecto.
+ */
+function tpo_core_guardar_logo( $post_id ) {
+	if ( ! isset( $_POST['tpo_proyecto_nonce'], $_POST['tpo_logo'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['tpo_proyecto_nonce'] ) ), 'tpo_guardar_proyecto' ) ) {
+		return;
+	}
+
+	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$logo = absint( $_POST['tpo_logo'] );
+
+	if ( $logo && wp_attachment_is_image( $logo ) ) {
+		update_post_meta( $post_id, 'tpo_logo', $logo );
+	} else {
+		delete_post_meta( $post_id, 'tpo_logo' );
+	}
+}
+add_action( 'save_post_tpo_proyecto', 'tpo_core_guardar_logo' );
+
+/**
+ * Selector de la biblioteca de medios para el logo, solo en el editor de proyectos.
+ *
+ * @param string $pantalla Pantalla actual del escritorio.
+ */
+function tpo_core_scripts_admin( $pantalla ) {
+	$actual = get_current_screen();
+
+	if ( ! in_array( $pantalla, array( 'post.php', 'post-new.php' ), true ) || ! $actual || 'tpo_proyecto' !== $actual->post_type ) {
+		return;
+	}
+
+	wp_enqueue_media();
+	wp_enqueue_script(
+		'tpo-core-admin-proyecto',
+		TPO_CORE_URL . 'assets/admin-proyecto.js',
+		array(),
+		(string) filemtime( TPO_CORE_DIR . 'assets/admin-proyecto.js' ),
+		array( 'in_footer' => true )
+	);
+	wp_localize_script(
+		'tpo-core-admin-proyecto',
+		'tpoProyecto',
+		array(
+			'titulo' => __( 'Elegí el logo del cliente', 'tpo-core' ),
+			'boton'  => __( 'Usar este logo', 'tpo-core' ),
+		)
+	);
+}
+add_action( 'admin_enqueue_scripts', 'tpo_core_scripts_admin' );
