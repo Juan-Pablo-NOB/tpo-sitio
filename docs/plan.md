@@ -269,7 +269,7 @@ Commits: `feat(core): CPT de proyectos`, `feat(core): formulario de contacto seg
 Tomadas el 23/11/2026:
 
 1. Paleta: **la de la maqueta** (bordó `#801C16`, rojo `#E02030` y sus grises, en modo claro y oscuro).
-2. Cuerpo de las entradas: **una sans** para la lectura larga; Fira Code queda para la interfaz y los detalles. La fuente concreta se elige en la fase 1.
+2. Cuerpo de las entradas: **una sans** para la lectura larga; Fira Code queda para la interfaz y los detalles. Fuente elegida en la fase 1: **Roboto 400** (la misma familia variable de los títulos, sin archivos extra). En modo oscuro el acento de texto pasa a `#EC3E48` para cumplir 4.5:1.
 3. Correo de contacto: **juanpablo@tuprofesiononline.com** (también como destino del formulario).
 4. Botón flotante de WhatsApp: **se mantiene** (en `tpo-core`).
 

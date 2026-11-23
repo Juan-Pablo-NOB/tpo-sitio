@@ -1,0 +1,25 @@
+/**
+ * Modo oscuro.
+ *
+ * Reasigna los colores de la paleta de theme.json cuando <html> tiene data-theme="dark".
+ * Los bloques siguen usando los mismos slugs (base, ink, accent...), solo cambia su valor.
+ */
+
+[data-theme="dark"] {
+	--wp--preset--color--base: #000000;
+	--wp--preset--color--base-2: #0B1117;
+	--wp--preset--color--alt: #06090D;
+	--wp--preset--color--line: #1C2733;
+	--wp--preset--color--line-2: #2B3A49;
+	--wp--preset--color--head: #FAFBFC;
+	--wp--preset--color--ink: #E1E8ED;
+	--wp--preset--color--muted: #93A3B3;
+	/* #EC3E48 en vez del #E02030 de la maqueta: llega a 4.8:1 sobre fondo oscuro (WCAG AA). */
+	--wp--preset--color--accent: #EC3E48;
+	--wp--preset--color--cta: #801C16;
+	--wp--preset--color--cta-hover: #E02030;
+	--wp--preset--color--end: #0B1117;
+	--wp--preset--color--end-ink: #FAFBFC;
+	--wp--preset--shadow--suave: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+	color-scheme: dark;
+}

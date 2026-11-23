@@ -1,0 +1,71 @@
+/**
+ * Estilos globales que theme.json no cubre.
+ * Los estilos de cada sección van con sus patrones (fase 3).
+ */
+
+html {
+	color-scheme: light;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: clip;
+}
+
+/* Foco visible y consistente para teclado (WCAG 2.4.7). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+::selection {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--blanco);
+}
+
+/* Enlaces dentro del texto: subrayado legible. */
+a {
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+
+/* Botones: transición suave y leve elevación al pasar. */
+.wp-element-button,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--wp--custom--transicion);
+}
+
+.wp-element-button:hover,
+.wp-block-button__link:hover {
+	transform: translateY(-2px);
+}
+
+.is-style-outline > .wp-block-button__link:hover {
+	border-color: var(--wp--preset--color--accent);
+	background: transparent;
+	color: var(--wp--preset--color--head);
+}
+
+/* Separador: una línea fina del color de la paleta. */
+.wp-block-separator {
+	border: 0;
+	border-top: 1px solid currentColor;
+}
+
+/* Sin animaciones para quien lo pide en su sistema (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
