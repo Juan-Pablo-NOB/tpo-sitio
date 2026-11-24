@@ -101,7 +101,16 @@ add_action( 'after_setup_theme', 'tpo_estilos_editor' );
  */
 function tpo_modo_inicial() {
 	$script = "(function(){var m='dark';try{if(localStorage.getItem('tpo-modo')==='light'){m='light';}}catch(e){}var r=document.documentElement;r.dataset.theme=m;r.classList.add('tpo-js');})();";
-	wp_print_inline_script_tag( $script );
+	// data-no-defer / data-no-optimize: LiteSpeed no lo difiere ni lo mueve. Si se difiere, la página
+	// se pinta primero en claro y después salta a oscuro (parpadeo).
+	wp_print_inline_script_tag(
+		$script,
+		array(
+			'data-no-defer'    => '1',
+			'data-no-optimize' => '1',
+			'data-cfasync'     => 'false',
+		)
+	);
 }
 add_action( 'wp_head', 'tpo_modo_inicial', 1 );
 

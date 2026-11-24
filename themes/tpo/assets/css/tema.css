@@ -1071,3 +1071,17 @@ body:not(.paged) .tpo-lista > li:first-child .tpo-item__titulo {
 .is-layout-constrained > .tpo-etiqueta {
 	display: flex;
 }
+
+/* Recuadro de llamada dentro de una entrada (venía de un contenedor de Spectra). */
+.tpo-prosa .tpo-cta-interna {
+	margin-block: 2.4em;
+	padding: clamp(24px, 4vw, 40px);
+	border: 1px solid var(--wp--preset--color--line);
+	border-left: 3px solid var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--md, 12px);
+	background: var(--wp--preset--color--alt);
+}
+
+.tpo-prosa .tpo-cta-interna > h2:first-child {
+	margin-top: 0;
+}
