@@ -27,6 +27,9 @@ define( 'TPO_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once TPO_CORE_DIR . 'includes/proyectos.php';
 require_once TPO_CORE_DIR . 'includes/contacto.php';
+require_once TPO_CORE_DIR . 'includes/whatsapp.php';
+require_once TPO_CORE_DIR . 'includes/schema.php';
+require_once TPO_CORE_DIR . 'includes/imagenes.php';
 
 /**
  * Registra los bloques compilados del plugin (carpeta build/, generada con npm run build).

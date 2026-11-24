@@ -326,3 +326,22 @@ Las piden la sección Proyectos de Inicio y el carrusel de Sobre mí. Cada una e
 Texto alternativo: "Página de inicio de <cliente>, sitio web realizado por Tu Profesión Online".
 
 **Estado (23/11/2026):** listas 6 capturas en WebP (`Referencias/IMG/proyectos/proyecto-*.webp`): Urgencias de Baterías, Luengo Ambroggio Szechenyi, Personae Legal, Reformas Integrales NA, Larry Reformas y Bar Restaurante El Mirador. Se lanza con esas 6. Claudio Reformas Home y Seba's Carrocería y Pintura no cargaban al capturarlas; Abogada Marketinera queda fuera hasta que su web esté terminada. Como los proyectos son un CPT, se suman después sin tocar código.
+
+## 8. Avance (24/11/2026)
+
+**Fases 0 a 4 terminadas en Local.**
+
+- Páginas armadas con patrones: Inicio, Servicios, Web estratégica, Web con estructura, Sobre mí (terminal animada, foto, carrusel de proyectos) y Contactos.
+- Formulario propio en `tpo-core` (bloque `tpo/formulario`): nonce, campo trampa, tiempo mínimo, límite de 3 envíos cada 10 minutos por conexión, copia en el CPT privado `tpo_consulta` y aviso a juanpablo@.
+- Páginas legales con la plantilla "Página legal" y el menú `tpo/documentos-legales`. Contenido limpio de Spectra; el punto 7 de Privacidad se redactó con un texto estándar del RGPD **pendiente de revisión con el gestor**.
+- Blog: bajada propuesta, tiempo de lectura (`tpo/tiempo-lectura`), índice lateral (`tpo/indice`, anclas automáticas en los h2) y barra de progreso.
+- `tpo-core`: botón flotante de WhatsApp (solo menos de 1000 px), ProfessionalService sumado al grafo de Rank Math (`rank_math/json_ld`, solo portada; sin Rank Math se imprime aparte) y tamaños generados en WebP con el filtro nativo `image_editor_output_format` (se descarta LiteSpeed para esto).
+
+**Pendientes para la fase 5:**
+
+1. Excluir `/contactos/` de la caché de LiteSpeed (el nonce del formulario vence si la página queda cacheada).
+2. SMTP con la casilla de Hostinger para que los avisos salgan con tu nombre y no caigan en spam.
+3. Convertir a bloques nativos el contenido de Spectra de las entradas (títulos `uagb/advanced-heading`, imágenes `uagb/image`).
+4. Verificar en staging que el grafo de Rank Math tenga un solo Organization/Person y el ProfessionalService (Prueba de resultados enriquecidos de Google), y desactivar los fragmentos de WPCode MetaDescrpcion, SchemaServiciosWeb, BotondeWhatsApp e ImgWebp.
+5. Sumar a la Política de privacidad el guardado de consultas del formulario y revisar la de cookies con Complianz.
+6. Decidir el cambio de URL de `/pagina-web-profesional-2/` (sección 6).

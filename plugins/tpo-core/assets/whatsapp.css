@@ -1,0 +1,54 @@
+/**
+ * Botón flotante de WhatsApp.
+ * Verde oscuro de la marca (#128C7E): el ícono blanco cumple el contraste 3:1 de WCAG.
+ */
+.tpo-wa-flotante {
+	position: fixed;
+	right: max(20px, env(safe-area-inset-right));
+	bottom: max(20px, env(safe-area-inset-bottom));
+	z-index: 90;
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #128c7e;
+	color: #fff;
+	box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45);
+	transition: transform 0.3s, background-color 0.3s;
+}
+
+.tpo-wa-flotante svg {
+	width: 28px;
+	height: 28px;
+}
+
+.tpo-wa-flotante:hover {
+	background: #075e54;
+	transform: scale(1.06);
+}
+
+.tpo-wa-flotante:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 5px #128c7e;
+}
+
+/* En escritorio el WhatsApp ya está en el header. */
+@media (min-width: 1000px) {
+	.tpo-wa-flotante {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tpo-wa-flotante {
+		transition: none;
+	}
+}
+
+@media print {
+	.tpo-wa-flotante {
+		display: none;
+	}
+}
