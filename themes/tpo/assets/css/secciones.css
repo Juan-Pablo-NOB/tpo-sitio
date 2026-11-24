@@ -1132,3 +1132,95 @@
 .tpo-seccion > .tpo-logos {
 	margin-top: 0;
 }
+
+/* =========================================================
+   Web estratégica
+   ========================================================= */
+
+/* Migas en la etiqueta del hero ("Servicios / Web estratégica"). */
+.tpo-etiqueta a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.tpo-etiqueta a:hover {
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-flechas--grande {
+	font-size: 1.05rem;
+}
+
+.tpo-cierre__nota {
+	margin: 14px 0 0 !important;
+	font-size: 0.8rem;
+	color: #93A3B3;
+}
+
+/* Ilustración "página que se arma". */
+.tpo-boceto {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.tpo-boceto__marco {
+	fill: var(--wp--preset--color--base-2);
+	stroke: var(--wp--preset--color--line-2);
+}
+
+.tpo-boceto__punto {
+	fill: var(--wp--preset--color--line-2);
+}
+
+.tpo-boceto__linea {
+	stroke: var(--wp--preset--color--line-2);
+}
+
+.tpo-boceto__barra {
+	fill: var(--wp--preset--color--line);
+	transform-box: fill-box;
+	transform-origin: left;
+	animation: tpo-barra 0.9s var(--wp--custom--transicion) backwards;
+}
+
+.tpo-boceto__barra--titulo {
+	fill: var(--wp--preset--color--head);
+}
+
+.tpo-boceto__barra:nth-of-type(2) { animation-delay: 0.2s; }
+.tpo-boceto__barra:nth-of-type(3) { animation-delay: 0.35s; }
+.tpo-boceto__barra:nth-of-type(4) { animation-delay: 0.5s; }
+.tpo-boceto__barra:nth-of-type(5) { animation-delay: 0.65s; }
+
+@keyframes tpo-barra {
+	from { transform: scaleX(0); }
+}
+
+.tpo-boceto__boton {
+	fill: var(--wp--preset--color--cta);
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: tpo-boton-aparece 0.7s var(--wp--custom--transicion) 1.1s backwards, tpo-pulso 2.4s ease-in-out 2s infinite;
+}
+
+@keyframes tpo-boton-aparece {
+	from { transform: scale(0); }
+}
+
+@keyframes tpo-pulso {
+	50% { opacity: 0.6; }
+}
+
+.tpo-boceto__cursor {
+	fill: var(--wp--preset--color--head);
+	animation: tpo-cursor 4s var(--wp--custom--transicion) 1.6s infinite;
+}
+
+@keyframes tpo-cursor {
+	0% { transform: translate(0, 0); }
+	40% { transform: translate(-60px, 58px); }
+	55% { transform: translate(-60px, 58px) scale(0.85); }
+	70%, 100% { transform: translate(0, 0); }
+}

@@ -34,7 +34,10 @@
 						el( components.SelectControl, {
 							label: 'Variante',
 							value: attributes.variante,
-							options: [ { label: 'Órbitas (Servicios)', value: 'orbitas' } ],
+							options: [
+								{ label: 'Órbitas (Servicios)', value: 'orbitas' },
+								{ label: 'Página que se arma (Web estratégica)', value: 'pagina' },
+							],
 							onChange: ( variante ) => setAttributes( { variante } ),
 						} )
 					)

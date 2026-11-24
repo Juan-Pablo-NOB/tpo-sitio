@@ -10,7 +10,10 @@
   "attributes": {
     "variante": {
       "type": "string",
-      "enum": [ "orbitas" ],
+      "enum": [
+        "orbitas",
+        "pagina"
+      ],
       "default": "orbitas"
     }
   },

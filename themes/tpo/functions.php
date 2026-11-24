@@ -124,6 +124,7 @@ add_action( 'init', 'tpo_categoria_patrones' );
  *     @type string $titulo   Título.
  *     @type string $texto    Párrafo.
  *     @type string $boton    Texto del botón (abre WhatsApp).
+ *     @type string $nota     Texto chico opcional debajo del botón.
  * }
  */
 function tpo_patron_cierre( $args = array() ) {
@@ -134,6 +135,7 @@ function tpo_patron_cierre( $args = array() ) {
 			'titulo'   => __( '¿Hablamos sobre tu proyecto web?', 'tpo' ),
 			'texto'    => __( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ),
 			'boton'    => __( 'Hablemos sobre tu proyecto', 'tpo' ),
+			'nota'     => '',
 		)
 	);
 	?>
@@ -160,6 +162,12 @@ function tpo_patron_cierre( $args = array() ) {
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
+		<?php if ( $args['nota'] ) : ?>
+
+		<!-- wp:paragraph {"className":"tpo-cierre__nota"} -->
+		<p class="tpo-cierre__nota"><?php echo esc_html( $args['nota'] ); ?></p>
+		<!-- /wp:paragraph -->
+		<?php endif; ?>
 	</div>
 	<!-- /wp:group -->
 </section>
