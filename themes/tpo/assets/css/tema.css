@@ -320,7 +320,16 @@ a {
 
 /* Menú a pantalla completa: números y tipografía grande, como la maqueta. */
 .tpo-nav .wp-block-navigation__responsive-container.is-menu-open {
+	/* En el header el menú va centrado; abierto, alineado a la izquierda como la maqueta. */
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
 	padding: 24px var(--wp--preset--spacing--50) 40px;
+	text-align: left;
+}
+
+.tpo-nav .is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-navigation-item, .wp-block-navigation__submenu-container) {
+	align-items: flex-start !important;
+	justify-content: flex-start;
 }
 
 .tpo-nav .is-menu-open .wp-block-navigation__container {
