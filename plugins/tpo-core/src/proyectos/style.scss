@@ -38,10 +38,10 @@ $ease: var(--wp--custom--transicion, cubic-bezier(0.16, 1, 0.3, 1));
 			}
 		}
 
+		/* Sin opacidad: con transparencia no llegaba al contraste 4.5:1. */
 		sup {
 			margin-left: 4px;
 			font-size: 0.62rem;
-			opacity: 0.7;
 		}
 	}
 
@@ -412,17 +412,29 @@ $ancho: var(--wp--style--global--wide-size, 1320px);
 		gap: 6px;
 		margin-top: 18px;
 
-		button {
-			width: 8px;
-			height: 8px;
-			padding: 0;
-			border: 0;
-			border-radius: 999px;
-			background: $linea-fuerte;
-			cursor: pointer;
-			transition: width 0.4s $ease, background-color 0.3s;
+		/* El botón mide 24px de alto (área táctil mínima de WCAG 2.2); el punto visible es el ::before. */
+		gap: 0;
 
-			&[aria-current="true"] {
+		button {
+			display: grid;
+			place-items: center;
+			min-width: 24px;
+			height: 24px;
+			padding: 0 4px;
+			border: 0;
+			background: none;
+			cursor: pointer;
+
+			&::before {
+				content: "";
+				width: 8px;
+				height: 8px;
+				border-radius: 999px;
+				background: $linea-fuerte;
+				transition: width 0.4s $ease, background-color 0.3s;
+			}
+
+			&[aria-current="true"]::before {
 				width: 28px;
 				background: $acento;
 			}

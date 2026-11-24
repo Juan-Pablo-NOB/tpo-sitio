@@ -30,6 +30,7 @@ require_once TPO_CORE_DIR . 'includes/contacto.php';
 require_once TPO_CORE_DIR . 'includes/whatsapp.php';
 require_once TPO_CORE_DIR . 'includes/schema.php';
 require_once TPO_CORE_DIR . 'includes/imagenes.php';
+require_once TPO_CORE_DIR . 'includes/rendimiento.php';
 
 /**
  * Registra los bloques compilados del plugin (carpeta build/, generada con npm run build).

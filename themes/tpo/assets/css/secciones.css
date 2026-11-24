@@ -624,8 +624,15 @@
 	transition: opacity 0.7s var(--wp--custom--transicion);
 }
 
+/* Antes quedaban al 28 % de opacidad y el texto no cumplía el contraste: ahora entran como el resto. */
 .tpo-js .tpo-paso {
-	opacity: 0.28;
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.7s var(--wp--custom--transicion), transform 0.7s var(--wp--custom--transicion);
+}
+
+.tpo-js .tpo-paso.is-visible {
+	transform: none;
 }
 
 .tpo-js .tpo-paso.is-visible,
@@ -1617,4 +1624,24 @@
 /* Segundo párrafo del cierre: pegado al primero. */
 .tpo-cierre p.tpo-cierre__texto-2 {
 	margin-top: -18px;
+}
+
+/* Hero: visible desde el primer pintado (es el elemento LCP). Solo sube, sin pasar por transparente
+   y sin esperar al JavaScript. */
+.tpo-js .tpo-hero .tpo-revelar {
+	opacity: 1;
+	transform: none;
+	transition: none;
+	animation: tpo-subir 0.9s var(--wp--custom--transicion) both;
+}
+
+@keyframes tpo-subir {
+	from { transform: translateY(24px); }
+	to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tpo-js .tpo-hero .tpo-revelar {
+		animation: none;
+	}
 }

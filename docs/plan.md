@@ -345,3 +345,16 @@ Texto alternativo: "Página de inicio de <cliente>, sitio web realizado por Tu P
 4. Verificar en staging que el grafo de Rank Math tenga un solo Organization/Person y el ProfessionalService (Prueba de resultados enriquecidos de Google), y desactivar los fragmentos de WPCode MetaDescrpcion, SchemaServiciosWeb, BotondeWhatsApp e ImgWebp.
 5. Sumar a la Política de privacidad el guardado de consultas del formulario y revisar la de cookies con Complianz.
 6. Decidir el cambio de URL de `/pagina-web-profesional-2/` (sección 6).
+
+### Auditoría de calidad (objetivo: 100 en Accesibilidad, Prácticas y SEO; 95+ en Rendimiento móvil)
+
+**Hecho en Local (24/11):** axe-core (WCAG 2.2 AA) sin errores en las 9 plantillas, modo oscuro y claro: pasos del proceso sin opacidad parcial, números de los filtros con contraste, puntos del carrusel con área táctil de 24 px, WhatsApp dentro de una región, navegación de entradas sin landmark duplicado. Rendimiento: hero visible desde el primer pintado (LCP), fuentes precargadas, CSS en línea (cero hojas que bloqueen), sin emojis de WordPress.
+
+**Se mide de verdad recién en staging/producción** (Local no sirve para Rendimiento: sin caché, sin HTTPS, servidor lento en Windows, sesión iniciada y extensiones):
+
+1. Lighthouse móvil en ventana de incógnito (sin extensiones ni sesión) en Inicio, Servicios, Sobre mí, Contactos, Blog y una entrada.
+2. HTTPS forzado y sin contenido mixto (Prácticas recomendadas).
+3. LiteSpeed Cache: caché de página, CSS/JS sin combinar (ya va en línea), sin "lazy load" de LiteSpeed sobre imágenes del primer pantallazo; excluir `/contactos/`.
+4. Rank Math: meta description en todas las páginas (en Local falta porque no está instalado: SEO 92).
+5. Foto de Inicio (`Juan-Pablo-Disenador-web-freelance…webp`, 412 px de ancho): subir una versión de al menos 840 px para que no la marque como baja resolución.
+6. Search Console y PageSpeed Insights (datos de campo) a las 4 semanas de publicar.

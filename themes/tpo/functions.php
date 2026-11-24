@@ -51,8 +51,41 @@ function tpo_cargar_estilos() {
 		array( 'tpo-secciones' ),
 		tpo_version_archivo( 'assets/css/modo-oscuro.css' )
 	);
+
+	// Con la ruta declarada, WordPress puede imprimir estas hojas en línea (ver tpo_limite_css_en_linea).
+	foreach ( array(
+		'tpo-tema'        => 'assets/css/tema.css',
+		'tpo-secciones'   => 'assets/css/secciones.css',
+		'tpo-modo-oscuro' => 'assets/css/modo-oscuro.css',
+	) as $tpo_handle => $tpo_ruta ) {
+		wp_style_add_data( $tpo_handle, 'path', get_theme_file_path( $tpo_ruta ) );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'tpo_cargar_estilos' );
+
+/**
+ * Sube el límite de CSS que WordPress imprime en línea: el CSS del sitio es chico (unos 110 KB sin comprimir entre núcleo y tema; ~20 KB comprimido)
+ * y así la página se pinta sin esperar archivos aparte.
+ *
+ * @return int Bytes.
+ */
+function tpo_limite_css_en_linea() {
+	return 150000;
+}
+add_filter( 'styles_inline_size_limit', 'tpo_limite_css_en_linea' );
+
+/**
+ * Precarga las dos fuentes que se ven al cargar (texto y títulos), para que el hero no espere.
+ */
+function tpo_precargar_fuentes() {
+	foreach ( array( 'fira-code-latin-wght-normal.woff2', 'roboto-latin-wght-normal.woff2' ) as $tpo_fuente ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( 'assets/fonts/' . $tpo_fuente ) )
+		);
+	}
+}
+add_action( 'wp_head', 'tpo_precargar_fuentes', 2 );
 
 /**
  * Usa los mismos estilos dentro del editor de bloques.
