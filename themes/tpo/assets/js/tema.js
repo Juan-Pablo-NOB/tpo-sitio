@@ -121,41 +121,30 @@
 		window.setTimeout( () => ( original.textContent = texto ), 2000 );
 	} );
 
-	/* Terminal de Sobre mí: vuelve a escribir el código letra por letra cuando aparece en pantalla. */
-	document.querySelectorAll( '.tpo-terminal__codigo' ).forEach( ( pre ) => {
+	/* Terminal de Sobre mí: vuelve a escribir el código letra por letra cuando aparece en pantalla.
+	   El texto es un SVG (<text>/<tspan>): se vacía cada tspan y se va rellenando en orden. */
+	document.querySelectorAll( '.tpo-terminal__codigo' ).forEach( ( svg ) => {
 		if ( sinMovimiento ) {
 			return;
 		}
-		const cursor = pre.querySelector( '.tpo-terminal__cursor' );
-		// Guarda los trozos [clase, texto] a partir del HTML que vino del servidor.
-		const trozos = [ ...pre.childNodes ]
-			.filter( ( n ) => n !== cursor )
-			.map( ( n ) => [ n.nodeType === 1 ? n.className : '', n.textContent ] );
-		const alto = pre.offsetHeight;
-		pre.style.minHeight = `${ alto }px`;
-		pre.textContent = '';
-		pre.setAttribute( 'aria-busy', 'true' );
+		const cursor = svg.querySelector( '.tpo-terminal__cursor' );
+		const trozos = [ ...svg.querySelectorAll( 'tspan' ) ].filter( ( t ) => t !== cursor );
+		const textos = trozos.map( ( t ) => t.textContent );
+		trozos.forEach( ( t ) => ( t.textContent = '' ) );
+		cursor.remove();
 
 		const escribir = () => {
 			let i = 0;
 			let j = 0;
-			let span = null;
 			const paso = () => {
 				if ( i >= trozos.length ) {
-					pre.appendChild( cursor );
-					pre.removeAttribute( 'aria-busy' );
+					trozos[ trozos.length - 1 ].after( cursor );
 					return;
 				}
-				const [ clase, texto ] = trozos[ i ];
-				if ( 0 === j ) {
-					span = document.createElement( 'span' );
-					if ( clase ) {
-						span.className = clase;
-					}
-					pre.appendChild( span );
-				}
-				span.textContent += texto[ j++ ];
-				if ( j >= texto.length ) {
+				// El cursor acompaña al trozo que se está escribiendo.
+				trozos[ i ].after( cursor );
+				trozos[ i ].textContent += textos[ i ][ j++ ];
+				if ( j >= textos[ i ].length ) {
 					i++;
 					j = 0;
 				}
@@ -170,7 +159,7 @@
 				escribir();
 			}
 		} );
-		obs.observe( pre );
+		obs.observe( svg );
 	} );
 
 	/* Globo del hero: se mueve apenas siguiendo el mouse (solo escritorio). */

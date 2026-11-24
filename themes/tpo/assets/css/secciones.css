@@ -1354,33 +1354,25 @@
 }
 
 .tpo-terminal__codigo {
-	margin: 0;
-	padding: 20px 22px;
-	min-height: 250px;
+	display: block;
+	width: 100%;
+	height: auto;
 	font-family: var(--wp--preset--font-family--fira-code);
-	font-size: inherit;
-	line-height: 1.8;
-	white-space: pre-wrap;
-	color: var(--wp--preset--color--ink);
-	background: none;
-	border: 0;
+	font-size: 13px;
+	fill: var(--wp--preset--color--ink);
 }
 
 .tpo-terminal .k {
-	color: var(--wp--preset--color--accent);
+	fill: var(--wp--preset--color--accent);
 }
 
 .tpo-terminal .s {
-	color: var(--wp--preset--color--muted);
+	fill: var(--wp--preset--color--muted);
 }
 
+/* Cursor: un bloque que parpadea al final de lo escrito. */
 .tpo-terminal__cursor {
-	display: inline-block;
-	width: 8px;
-	height: 1.1em;
-	margin-left: 2px;
-	vertical-align: text-bottom;
-	background: var(--wp--preset--color--accent);
+	fill: var(--wp--preset--color--accent);
 	animation: tpo-parpadeo 1s steps(1) infinite;
 }
 
