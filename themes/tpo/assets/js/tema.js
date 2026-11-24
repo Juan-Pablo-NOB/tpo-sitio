@@ -58,6 +58,24 @@
 		aRevelar.forEach( ( el ) => observador.observe( el ) );
 	}
 
+	/* Botón "copiar correo": copia la dirección y avisa con el texto del botón. */
+	document.addEventListener( 'click', async ( evento ) => {
+		const boton = evento.target.closest( '.tpo-copiar' );
+		if ( ! boton ) {
+			return;
+		}
+		const texto = boton.dataset.copiar;
+		const original = boton.querySelector( '.tpo-copiar__texto' );
+		try {
+			await navigator.clipboard.writeText( texto );
+			original.textContent = boton.dataset.copiado;
+		} catch ( e ) {
+			window.location.href = `mailto:${ texto }`;
+			return;
+		}
+		window.setTimeout( () => ( original.textContent = texto ), 2000 );
+	} );
+
 	/* Terminal de Sobre mí: vuelve a escribir el código letra por letra cuando aparece en pantalla. */
 	document.querySelectorAll( '.tpo-terminal__codigo' ).forEach( ( pre ) => {
 		if ( sinMovimiento ) {

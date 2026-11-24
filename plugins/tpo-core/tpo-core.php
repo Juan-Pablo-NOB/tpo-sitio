@@ -26,15 +26,18 @@ define( 'TPO_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPO_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once TPO_CORE_DIR . 'includes/proyectos.php';
+require_once TPO_CORE_DIR . 'includes/contacto.php';
 
 /**
  * Registra los bloques compilados del plugin (carpeta build/, generada con npm run build).
  */
 function tpo_core_registrar_bloques() {
-	$bloque = TPO_CORE_DIR . 'build/proyectos';
+	foreach ( array( 'proyectos', 'formulario' ) as $nombre ) {
+		$bloque = TPO_CORE_DIR . 'build/' . $nombre;
 
-	if ( file_exists( $bloque . '/block.json' ) ) {
-		register_block_type( $bloque );
+		if ( file_exists( $bloque . '/block.json' ) ) {
+			register_block_type( $bloque );
+		}
 	}
 }
 add_action( 'init', 'tpo_core_registrar_bloques' );
@@ -59,6 +62,7 @@ add_action( 'admin_notices', 'tpo_core_aviso_compilar' );
  */
 function tpo_core_activar() {
 	tpo_core_registrar_proyectos();
+	tpo_core_registrar_consultas();
 
 	$sectores = array(
 		'juridico'    => __( 'Jurídico', 'tpo-core' ),

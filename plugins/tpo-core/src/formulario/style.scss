@@ -1,0 +1,211 @@
+/**
+ * Formulario de contacto: campos con línea inferior, como la maqueta.
+ * Colores con las variables del tema (funciona en modo claro y oscuro).
+ */
+
+$linea: var(--wp--preset--color--line-2, #c9d2da);
+$titulo: var(--wp--preset--color--head, #000);
+$texto: var(--wp--preset--color--ink, #192a3d);
+$secundario: var(--wp--preset--color--muted, #3a4f66);
+$acento: var(--wp--preset--color--accent, #801c16);
+$error: #e02030;
+$ease: var(--wp--custom--transicion, cubic-bezier(0.16, 1, 0.3, 1));
+
+.tpo-form {
+	display: grid;
+	gap: 22px;
+	margin-top: 8px;
+
+	/* display:grid anula el atributo hidden: se fuerza al enviar con éxito. */
+	&[hidden] {
+		display: none;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	&__campo {
+		display: grid;
+		gap: 4px;
+
+		label {
+			font-size: 0.7rem;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: $secundario;
+		}
+
+		input,
+		textarea {
+			width: 100%;
+			padding: 8px 0;
+			border: 0;
+			border-bottom: 1px solid $linea;
+			border-radius: 0;
+			background: transparent;
+			font: inherit;
+			font-size: 0.95rem;
+			color: $titulo;
+			resize: vertical;
+			transition: border-color 0.3s;
+
+			&:focus {
+				border-color: $acento;
+				outline: none;
+			}
+
+			&:focus-visible {
+				outline: 2px solid $acento;
+				outline-offset: 4px;
+			}
+		}
+
+		&.is-error {
+			input,
+			textarea {
+				border-color: $error;
+			}
+
+			.tpo-form__error {
+				display: block;
+			}
+		}
+	}
+
+	&__error {
+		display: none;
+		font-size: 0.72rem;
+		font-style: normal;
+		color: $error;
+	}
+
+	/* Casilla de la política: en fila, sin mayúsculas. */
+	&__campo--check {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+
+		input {
+			width: 18px;
+			height: 18px;
+			margin: 0;
+			padding: 0;
+			accent-color: #801c16;
+		}
+
+		label {
+			font-size: 0.8rem;
+			letter-spacing: 0;
+			text-transform: none;
+			color: $texto;
+
+			a {
+				color: $acento;
+			}
+		}
+
+		.tpo-form__error {
+			width: 100%;
+		}
+	}
+
+	&__legal {
+		font-size: 0.72rem;
+		color: $secundario;
+	}
+
+	/* Campo trampa: fuera de pantalla (no display:none, algunos robots lo detectan). */
+	&__trampa {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	&__aviso {
+		padding: 12px 14px;
+		border-left: 2px solid $error;
+		font-size: 0.82rem;
+		color: $texto;
+	}
+
+	[type="submit"]:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	&__ok {
+		display: flex;
+		align-items: flex-start;
+		gap: 16px;
+		margin-top: 8px;
+		padding: 20px;
+		border: 1px solid var(--wp--preset--color--line, #e1e8ed);
+		border-radius: 12px;
+		background: var(--wp--preset--color--base-2, #fff);
+
+		&[hidden] {
+			display: none;
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		svg {
+			flex-shrink: 0;
+			width: 44px;
+			height: 44px;
+		}
+
+		circle,
+		path {
+			fill: none;
+			stroke: $acento;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		circle {
+			stroke-width: 2;
+			stroke-dasharray: 160;
+			stroke-dashoffset: 160;
+			animation: tpo-trazo 0.8s $ease forwards;
+		}
+
+		path {
+			stroke-width: 3;
+			stroke-dasharray: 40;
+			stroke-dashoffset: 40;
+			animation: tpo-trazo 0.5s $ease 0.6s forwards;
+		}
+
+		p {
+			margin: 4px 0 0;
+			font-size: 0.84rem;
+		}
+	}
+
+	&__ok-titulo {
+		font-family: var(--wp--preset--font-family--roboto, sans-serif);
+		font-size: 1.05rem !important;
+		font-weight: 600;
+		color: $titulo;
+	}
+}
+
+@keyframes tpo-trazo {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tpo-formulario .tpo-form__ok :is(circle, path) {
+		animation: none;
+		stroke-dashoffset: 0;
+	}
+}

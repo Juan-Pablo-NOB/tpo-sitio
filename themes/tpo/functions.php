@@ -136,6 +136,7 @@ function tpo_patron_cierre( $args = array() ) {
 			'texto'    => __( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ),
 			'boton'    => __( 'Hablemos sobre tu proyecto', 'tpo' ),
 			'nota'     => '',
+			'texto_2'  => '',
 			'boton_2'  => '',
 			'url_2'    => '',
 		)
@@ -156,6 +157,12 @@ function tpo_patron_cierre( $args = array() ) {
 		<!-- wp:paragraph -->
 		<p><?php echo esc_html( $args['texto'] ); ?></p>
 		<!-- /wp:paragraph -->
+		<?php if ( $args['texto_2'] ) : ?>
+
+		<!-- wp:paragraph {"className":"tpo-cierre__texto-2"} -->
+		<p class="tpo-cierre__texto-2"><?php echo esc_html( $args['texto_2'] ); ?></p>
+		<!-- /wp:paragraph -->
+		<?php endif; ?>
 
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">

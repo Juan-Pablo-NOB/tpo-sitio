@@ -39,6 +39,7 @@
 								{ label: 'Página que se arma (Web estratégica)', value: 'pagina' },
 								{ label: 'Mapa del sitio (Web con estructura)', value: 'mapa' },
 								{ label: 'Terminal que escribe (Sobre mí)', value: 'terminal' },
+								{ label: 'Conversación (Contactos)', value: 'chat' },
 							],
 							onChange: ( variante ) => setAttributes( { variante } ),
 						} )

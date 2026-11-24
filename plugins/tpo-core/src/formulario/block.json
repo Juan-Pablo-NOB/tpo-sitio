@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/formulario",
+  "version": "0.1.0",
+  "title": "Formulario de contacto",
+  "category": "widgets",
+  "icon": "email",
+  "description": "Formulario de contacto propio: guarda la consulta y avisa por correo.",
+  "textdomain": "tpo-core",
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "anchor": true
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

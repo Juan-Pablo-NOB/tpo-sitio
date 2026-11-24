@@ -14,7 +14,8 @@
         "orbitas",
         "pagina",
         "mapa",
-        "terminal"
+        "terminal",
+        "chat"
       ],
       "default": "orbitas"
     }
