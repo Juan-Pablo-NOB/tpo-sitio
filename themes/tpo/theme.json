@@ -565,6 +565,13 @@
       "postTypes": [
         "page"
       ]
+    },
+    {
+      "name": "page-legal",
+      "title": "Página legal",
+      "postTypes": [
+        "page"
+      ]
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/documentos-legales",
+  "title": "Documentos legales",
+  "category": "theme",
+  "icon": "media-text",
+  "description": "Menú lateral con los documentos legales; marca el que se está viendo.",
+  "textdomain": "tpo",
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "tpo-bloques-editor",
+  "render": "file:./render.php"
+}

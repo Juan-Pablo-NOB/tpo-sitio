@@ -20,6 +20,11 @@
 		save: () => null,
 	} );
 
+	blocks.registerBlockType( 'tpo/documentos-legales', {
+		edit: vistaPrevia( 'tpo-bloque-editor', 'Documentos legales (menú lateral, se ve en el sitio)' ),
+		save: () => null,
+	} );
+
 	blocks.registerBlockType( 'tpo/ilustracion', {
 		edit( { attributes, setAttributes } ) {
 			return el(

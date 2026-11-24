@@ -101,6 +101,7 @@ function tpo_registrar_bloques() {
 	register_block_type( get_theme_file_path( 'blocks/modo-color' ) );
 	register_block_type( get_theme_file_path( 'blocks/globo' ) );
 	register_block_type( get_theme_file_path( 'blocks/ilustracion' ) );
+	register_block_type( get_theme_file_path( 'blocks/documentos-legales' ) );
 }
 add_action( 'init', 'tpo_registrar_bloques' );
 

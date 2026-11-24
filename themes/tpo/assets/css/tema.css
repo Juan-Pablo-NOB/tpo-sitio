@@ -885,3 +885,90 @@ body:not(.paged) .tpo-lista > li:first-child .tpo-item__titulo {
 		text-align: right;
 	}
 }
+
+/* =========================================================
+   Páginas legales (plantilla "Página legal")
+   ========================================================= */
+
+.tpo-hero--legal {
+	padding-bottom: 40px;
+}
+
+.tpo-hero--legal h1 {
+	margin-bottom: 18px;
+}
+
+.tpo-hero--legal__datos {
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-legal {
+	padding-top: 40px;
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
+.tpo-legal__grilla {
+	display: grid;
+	gap: 40px;
+}
+
+.wp-block-group.tpo-legal__grilla > * {
+	margin-block: 0;
+}
+
+/* Menú lateral: en celular es una fila de enlaces; en escritorio, columna fija al hacer scroll. */
+.tpo-legales ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tpo-legales a {
+	display: block;
+	padding-left: 14px;
+	border-left: 2px solid var(--wp--preset--color--line);
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+	transition: color 0.3s, border-color 0.3s;
+}
+
+.tpo-legales a:hover {
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-legales a[aria-current="page"] {
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-legal__texto > h2:first-child {
+	margin-top: 0;
+}
+
+.tpo-legal__texto hr {
+	margin: 2.4em 0;
+	border: 0;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+@media (min-width: 1000px) {
+	.tpo-legal__grilla {
+		grid-template-columns: 240px minmax(0, 760px);
+		gap: 80px;
+	}
+
+	.tpo-legales {
+		position: sticky;
+		top: calc(110px + var(--wp-admin--admin-bar--height, 0px));
+		align-self: start;
+	}
+
+	.tpo-legales ul {
+		flex-direction: column;
+	}
+}
