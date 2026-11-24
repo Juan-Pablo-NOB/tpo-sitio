@@ -8,8 +8,11 @@
 	margin-block: 0;
 }
 
-/* Los contenedores en grilla no usan el margen automático entre bloques. */
-:where(.tpo-hero__grid, .tpo-cabecera--split, .tpo-dolor, .tpo-caracts, .tpo-planes, .tpo-dos, .tpo-proceso, .tpo-paso, .tpo-yo, .tpo-faq, .tpo-pila, .tpo-cabecera__intro, .tpo-nota) > * {
+/*
+ * Los contenedores en grilla o fila no usan el margen automático entre bloques.
+ * Con .wp-block-group delante el selector pesa más que el de WordPress (si no, la 2.ª tarjeta baja 24 px).
+ */
+.wp-block-group:is(.tpo-hero__grid, .tpo-cabecera--split, .tpo-dolor, .tpo-dolores, .tpo-caracts, .tpo-caract, .tpo-planes, .tpo-plan, .tpo-dos, .tpo-proceso, .tpo-pasos, .tpo-paso, .tpo-yo, .tpo-faq, .tpo-faq__lista, .tpo-pila, .tpo-cabecera__intro, .tpo-nota, .tpo-rutas, .tpo-ruta, .tpo-cifra, .tpo-llamado) > * {
 	margin-block: 0;
 }
 
@@ -255,7 +258,7 @@
 	flex-wrap: wrap;
 	gap: 16px 32px;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-start;
 	margin-top: clamp(36px, 5vw, 56px);
 	padding-top: 28px;
 	border-top: 1px solid var(--wp--preset--color--line);
@@ -721,8 +724,8 @@
 .tpo-cifra {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 18px;
-	align-items: baseline;
+	gap: 18px 28px;
+	align-items: center;
 	margin-top: 36px;
 	padding-top: 28px;
 	border-top: 1px solid var(--wp--preset--color--line);
@@ -1109,9 +1112,9 @@
 .tpo-llamado {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 24px 32px;
+	gap: 24px 56px;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-start;
 }
 
 .tpo-llamado > * {
@@ -1119,7 +1122,7 @@
 }
 
 .tpo-llamado h2 {
-	max-width: 22ch;
+	max-width: 30ch;
 	font-size: clamp(1.8rem, 3.6vw, 3rem);
 }
 
@@ -1223,4 +1226,79 @@
 	40% { transform: translate(-60px, 58px); }
 	55% { transform: translate(-60px, 58px) scale(0.85); }
 	70%, 100% { transform: translate(0, 0); }
+}
+
+/* =========================================================
+   Web con estructura
+   ========================================================= */
+
+/* Título de sección un poco más chico (textos largos). */
+.tpo-h2-medio {
+	font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+.tpo-h2-largo {
+	font-size: clamp(1.9rem, 4vw, 3.4rem);
+}
+
+/* Lista con cruces ("no es para vos si"). */
+.tpo-flechas--no li::before {
+	content: "×";
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-dos .tpo-flechas {
+	margin-top: 28px;
+}
+
+/* Ilustración "mapa del sitio". */
+.tpo-mapa {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.tpo-mapa__linea {
+	fill: none;
+	stroke: var(--wp--preset--color--line-2);
+	stroke-width: 1.2;
+	stroke-dasharray: 200;
+	animation: tpo-traza 1.2s var(--wp--custom--transicion) backwards;
+}
+
+.tpo-mapa__linea--2 {
+	animation-delay: 0.6s;
+}
+
+@keyframes tpo-traza {
+	from { stroke-dashoffset: 200; }
+	to { stroke-dashoffset: 0; }
+}
+
+.tpo-mapa__nodo {
+	fill: var(--wp--preset--color--base-2);
+	stroke: var(--wp--preset--color--line-2);
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: tpo-nodo 0.6s var(--wp--custom--transicion) backwards;
+}
+
+.tpo-mapa__nodo--raiz {
+	stroke: var(--wp--preset--color--accent);
+	stroke-width: 1.5;
+}
+
+@keyframes tpo-nodo {
+	from { transform: scale(0); }
+}
+
+.tpo-mapa__texto {
+	font: 8px var(--wp--preset--font-family--fira-code);
+	fill: var(--wp--preset--color--muted);
+	animation: tpo-aparece 0.6s 1.4s backwards;
+}
+
+.tpo-mapa__pulso {
+	fill: #E02030;
 }

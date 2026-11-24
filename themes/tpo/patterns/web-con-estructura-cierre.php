@@ -1,0 +1,18 @@
+<?php
+/**
+ * Title: Web con estructura · Cierre
+ * Slug: tpo/web-con-estructura-cierre
+ * Categories: tpo-secciones, call-to-action
+ * Description: Cierre negro de Web con estructura con nota debajo del botón.
+ *
+ * @package TPO
+ */
+
+tpo_patron_cierre(
+	array(
+		'titulo' => __( 'Tu web profesional lista para recibir consultas', 'tpo' ),
+		'texto'  => __( 'Si necesitás una web clara y profesional para tu actividad, escribime y vemos tu proyecto.', 'tpo' ),
+		'boton'  => __( 'Quiero mi web profesional', 'tpo' ),
+		'nota'   => __( 'Respondo personalmente y vemos tu caso.', 'tpo' ),
+	)
+);

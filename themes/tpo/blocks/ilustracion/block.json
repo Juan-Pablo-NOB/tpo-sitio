@@ -12,7 +12,8 @@
       "type": "string",
       "enum": [
         "orbitas",
-        "pagina"
+        "pagina",
+        "mapa"
       ],
       "default": "orbitas"
     }

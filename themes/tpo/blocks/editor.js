@@ -37,6 +37,7 @@
 							options: [
 								{ label: 'Órbitas (Servicios)', value: 'orbitas' },
 								{ label: 'Página que se arma (Web estratégica)', value: 'pagina' },
+								{ label: 'Mapa del sitio (Web con estructura)', value: 'mapa' },
 							],
 							onChange: ( variante ) => setAttributes( { variante } ),
 						} )
