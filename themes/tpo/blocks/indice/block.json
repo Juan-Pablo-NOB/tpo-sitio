@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/indice",
+  "title": "Índice de la entrada",
+  "category": "theme",
+  "icon": "list-view",
+  "description": "Índice lateral con los títulos (h2) de la entrada; marca la sección que se está leyendo.",
+  "textdomain": "tpo",
+  "usesContext": [ "postId" ],
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "tpo-bloques-editor",
+  "render": "file:./render.php"
+}

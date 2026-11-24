@@ -21,6 +21,8 @@ $tpo_blog = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'p
 	<div class="wp-block-group tpo-meta">
 		<!-- wp:post-terms {"term":"category","className":"tpo-meta__cat"} /-->
 		<!-- wp:post-date /-->
+
+		<!-- wp:tpo/tiempo-lectura /-->
 	</div>
 	<!-- /wp:group -->
 

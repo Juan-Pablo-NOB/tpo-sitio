@@ -972,3 +972,102 @@ body:not(.paged) .tpo-lista > li:first-child .tpo-item__titulo {
 		flex-direction: column;
 	}
 }
+
+/* =========================================================
+   Entrada: índice lateral, tiempo de lectura y barra de progreso
+   ========================================================= */
+
+.tpo-entrada__grilla {
+	display: grid;
+	gap: 40px;
+}
+
+.wp-block-group.tpo-entrada__grilla > * {
+	margin-block: 0;
+}
+
+/* En celular el índice no se muestra: el texto ocupa todo el ancho. */
+.tpo-indice {
+	display: none;
+}
+
+@media (min-width: 1000px) {
+	.tpo-entrada__grilla {
+		grid-template-columns: 260px minmax(0, 720px);
+		justify-content: center;
+		gap: 80px;
+	}
+
+	/* Entradas sin índice (menos de dos títulos): texto centrado. */
+	.tpo-entrada__grilla:not(:has(.tpo-indice)) {
+		grid-template-columns: minmax(0, 720px);
+	}
+
+	.tpo-indice {
+		display: block;
+		position: sticky;
+		top: calc(110px + var(--wp-admin--admin-bar--height, 0px));
+		align-self: start;
+		max-height: calc(100vh - 140px);
+		overflow: auto;
+	}
+}
+
+.tpo-indice ol {
+	display: grid;
+	gap: 4px;
+	margin: 16px 0 0;
+	padding: 0;
+	border-left: 1px solid var(--wp--preset--color--line);
+	list-style: none;
+}
+
+.tpo-indice a {
+	display: block;
+	margin-left: -1px;
+	padding: 7px 0 7px 16px;
+	border-left: 2px solid transparent;
+	font-size: 0.78rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+	transition: color 0.3s, border-color 0.3s;
+}
+
+.tpo-indice a:hover {
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-indice a.is-activo {
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--head);
+}
+
+.tpo-lectura {
+	margin: 0;
+}
+
+/* Barra fina arriba de todo que se llena al leer. */
+.tpo-progreso {
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	left: 0;
+	right: 0;
+	z-index: 60;
+	height: 3px;
+	pointer-events: none;
+}
+
+.tpo-progreso i {
+	display: block;
+	height: 100%;
+	background: var(--wp--preset--color--accent);
+	transform: scaleX(0);
+	transform-origin: left;
+}
+
+/* Etiqueta suelta dentro de un layout "constrained" (heros del blog y legales): como es
+   inline-flex no la alcanza el margin auto y quedaba pegada al borde. En bloque se alinea. */
+.is-layout-constrained > .tpo-etiqueta {
+	display: flex;
+}

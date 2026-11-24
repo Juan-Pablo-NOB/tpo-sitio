@@ -12,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Índice de contenidos y tiempo de lectura de las entradas.
+require_once get_theme_file_path( 'inc/entradas.php' );
+
 /**
  * Versión de un archivo del tema según su fecha de modificación.
  * Así el navegador descarga la versión nueva cada vez que cambia el archivo.
@@ -102,6 +105,8 @@ function tpo_registrar_bloques() {
 	register_block_type( get_theme_file_path( 'blocks/globo' ) );
 	register_block_type( get_theme_file_path( 'blocks/ilustracion' ) );
 	register_block_type( get_theme_file_path( 'blocks/documentos-legales' ) );
+	register_block_type( get_theme_file_path( 'blocks/indice' ) );
+	register_block_type( get_theme_file_path( 'blocks/tiempo-lectura' ) );
 }
 add_action( 'init', 'tpo_registrar_bloques' );
 

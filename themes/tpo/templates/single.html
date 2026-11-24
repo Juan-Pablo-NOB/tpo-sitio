@@ -2,6 +2,10 @@
 
 <!-- wp:group {"tagName":"main","className":"tpo-main tpo-entrada","layout":{"type":"default"}} -->
 <main class="wp-block-group tpo-main tpo-entrada">
+	<!-- wp:html -->
+	<div class="tpo-progreso" aria-hidden="true"><i></i></div>
+	<!-- /wp:html -->
+
 	<!-- wp:pattern {"slug":"tpo/entrada-cabecera"} /-->
 
 	<!-- wp:group {"className":"tpo-entrada__portada","layout":{"type":"constrained","contentSize":"1320px"}} -->
@@ -10,7 +14,17 @@
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:post-content {"className":"tpo-prosa tpo-entrada__cuerpo","fontFamily":"roboto","fontSize":"lectura","layout":{"type":"constrained"}} /-->
+	<!-- wp:group {"className":"tpo-entrada__cuerpo","layout":{"type":"constrained","contentSize":"1320px"}} -->
+	<div class="wp-block-group tpo-entrada__cuerpo">
+		<!-- wp:group {"className":"tpo-entrada__grilla","layout":{"type":"default"}} -->
+		<div class="wp-block-group tpo-entrada__grilla">
+			<!-- wp:tpo/indice /-->
+
+			<!-- wp:post-content {"className":"tpo-prosa tpo-entrada__texto","fontFamily":"roboto","fontSize":"lectura","layout":{"type":"default"}} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
 
 	<!-- wp:group {"tagName":"section","className":"tpo-seccion tpo-seccion--alt","layout":{"type":"constrained","contentSize":"1320px"}} -->
 	<section class="wp-block-group tpo-seccion tpo-seccion--alt">

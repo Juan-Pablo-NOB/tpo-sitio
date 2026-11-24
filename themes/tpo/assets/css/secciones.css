@@ -238,10 +238,6 @@
 	max-width: 880px;
 }
 
-.tpo-cabecera--split {
-	max-width: none;
-}
-
 .tpo-cabecera__intro {
 	display: grid;
 	gap: 12px;

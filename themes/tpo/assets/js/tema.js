@@ -58,6 +58,51 @@
 		aRevelar.forEach( ( el ) => observador.observe( el ) );
 	}
 
+	/* Entradas: barra de progreso de lectura e índice que marca la sección actual. */
+	const progreso = document.querySelector( '.tpo-progreso i' );
+	const texto = document.querySelector( '.tpo-entrada__texto' );
+	if ( progreso && texto ) {
+		const medir = () => {
+			const caja = texto.getBoundingClientRect();
+			const recorrido = caja.height - window.innerHeight;
+			const avance = recorrido > 0 ? Math.min( 1, Math.max( 0, -caja.top / recorrido ) ) : 1;
+			progreso.style.transform = `scaleX(${ avance })`;
+		};
+		medir();
+		window.addEventListener( 'scroll', medir, { passive: true } );
+		window.addEventListener( 'resize', medir );
+	}
+
+	const enlacesIndice = [ ...document.querySelectorAll( '.tpo-indice a' ) ];
+	if ( enlacesIndice.length && 'IntersectionObserver' in window ) {
+		const marcarIndice = ( id ) =>
+			enlacesIndice.forEach( ( a ) => {
+				const activo = a.getAttribute( 'href' ) === `#${ id }`;
+				a.classList.toggle( 'is-activo', activo );
+				if ( activo ) {
+					a.setAttribute( 'aria-current', 'location' );
+				} else {
+					a.removeAttribute( 'aria-current' );
+				}
+			} );
+		const vigia = new IntersectionObserver(
+			( entradas ) => {
+				entradas.forEach( ( e ) => {
+					if ( e.isIntersecting ) {
+						marcarIndice( e.target.id );
+					}
+				} );
+			},
+			{ rootMargin: '-20% 0px -70% 0px' }
+		);
+		enlacesIndice.forEach( ( a ) => {
+			const destino = document.getElementById( decodeURIComponent( a.hash.slice( 1 ) ) );
+			if ( destino ) {
+				vigia.observe( destino );
+			}
+		} );
+	}
+
 	/* Botón "copiar correo": copia la dirección y avisa con el texto del botón. */
 	document.addEventListener( 'click', async ( evento ) => {
 		const boton = evento.target.closest( '.tpo-copiar' );

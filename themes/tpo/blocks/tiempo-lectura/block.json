@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tpo/tiempo-lectura",
+  "title": "Tiempo de lectura",
+  "category": "theme",
+  "icon": "clock",
+  "description": "Minutos estimados de lectura de la entrada.",
+  "textdomain": "tpo",
+  "usesContext": [ "postId" ],
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "tpo-bloques-editor",
+  "render": "file:./render.php"
+}

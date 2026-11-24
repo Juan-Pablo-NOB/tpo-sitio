@@ -25,6 +25,16 @@
 		save: () => null,
 	} );
 
+	blocks.registerBlockType( 'tpo/indice', {
+		edit: vistaPrevia( 'tpo-bloque-editor', 'Índice de la entrada (se arma con los títulos h2)' ),
+		save: () => null,
+	} );
+
+	blocks.registerBlockType( 'tpo/tiempo-lectura', {
+		edit: vistaPrevia( 'tpo-lectura', 'X min de lectura' ),
+		save: () => null,
+	} );
+
 	blocks.registerBlockType( 'tpo/ilustracion', {
 		edit( { attributes, setAttributes } ) {
 			return el(
