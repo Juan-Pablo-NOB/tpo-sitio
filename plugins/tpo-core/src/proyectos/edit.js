@@ -20,6 +20,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						options={ [
 							{ label: __( 'Lista con filtro por sector', 'tpo-core' ), value: 'lista' },
 							{ label: __( 'Carrusel de logos', 'tpo-core' ), value: 'logos' },
+							{ label: __( 'Carrusel de sitios (captura + descripción)', 'tpo-core' ), value: 'carrusel' },
 						] }
 						onChange={ ( valor ) => setAttributes( { estilo: valor } ) }
 						__nextHasNoMarginBottom

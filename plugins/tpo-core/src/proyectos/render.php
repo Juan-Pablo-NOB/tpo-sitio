@@ -30,6 +30,67 @@ if ( ! $tpo_proyectos ) {
 }
 
 /*
+ * Estilo "carrusel": una diapositiva por proyecto con captura, descripción (extracto) y enlace.
+ * Se desliza con el dedo o la rueda (scroll-snap); las flechas, los puntos y la barra los maneja view.js.
+ */
+if ( 'carrusel' === ( $attributes['estilo'] ?? 'lista' ) ) :
+	$tpo_total = count( $tpo_proyectos );
+	?>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'tpo-carrusel' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() ya escapa. ?>>
+	<div class="tpo-carrusel__controles">
+		<span class="tpo-carrusel__contador" aria-live="polite">01 / <?php echo esc_html( sprintf( '%02d', $tpo_total ) ); ?></span>
+		<button type="button" class="tpo-carrusel__boton" data-dir="-1" aria-label="<?php esc_attr_e( 'Proyecto anterior', 'tpo-core' ); ?>">←</button>
+		<button type="button" class="tpo-carrusel__boton" data-dir="1" aria-label="<?php esc_attr_e( 'Proyecto siguiente', 'tpo-core' ); ?>">→</button>
+	</div>
+
+	<ul class="tpo-carrusel__pista" tabindex="0" aria-label="<?php esc_attr_e( 'Sitios realizados', 'tpo-core' ); ?>">
+		<?php
+		foreach ( $tpo_proyectos as $tpo_i => $tpo_p ) :
+			$tpo_url     = get_post_meta( $tpo_p->ID, 'tpo_url', true );
+			$tpo_dominio = $tpo_url ? preg_replace( '#^www\.#', '', (string) wp_parse_url( $tpo_url, PHP_URL_HOST ) ) : '';
+			$tpo_tag     = $tpo_url ? 'a' : 'div';
+			?>
+		<li class="tpo-diapo">
+			<<?php echo esc_html( $tpo_tag ); ?> class="tpo-diapo__enlace"
+				<?php if ( $tpo_url ) : ?>
+				href="<?php echo esc_url( $tpo_url ); ?>" target="_blank" rel="noopener noreferrer"
+				<?php endif; ?>
+			>
+				<span class="tpo-diapo__captura">
+					<span class="tpo-diapo__barra" aria-hidden="true"><i></i><i></i><i></i><em><?php echo esc_html( $tpo_dominio ); ?></em></span>
+					<?php if ( has_post_thumbnail( $tpo_p ) ) : ?>
+						<?php echo get_the_post_thumbnail( $tpo_p, 'large', array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
+					<?php endif; ?>
+				</span>
+				<span class="tpo-diapo__info">
+					<span class="tpo-diapo__num"><?php echo esc_html( sprintf( '%02d / %02d', $tpo_i + 1, $tpo_total ) ); ?></span>
+					<h3 class="tpo-diapo__titulo"><?php echo esc_html( get_the_title( $tpo_p ) ); ?></h3>
+					<?php if ( has_excerpt( $tpo_p ) ) : ?>
+					<span class="tpo-diapo__texto"><?php echo esc_html( get_the_excerpt( $tpo_p ) ); ?></span>
+					<?php endif; ?>
+					<?php if ( $tpo_url ) : ?>
+					<span class="tpo-diapo__ver"><?php esc_html_e( 'Ver sitio', 'tpo-core' ); ?> ↗<span class="screen-reader-text"> <?php esc_html_e( '(se abre en una pestaña nueva)', 'tpo-core' ); ?></span></span>
+					<?php endif; ?>
+				</span>
+			</<?php echo esc_html( $tpo_tag ); ?>>
+		</li>
+		<?php endforeach; ?>
+	</ul>
+
+	<div class="tpo-carrusel__pie">
+		<div class="tpo-carrusel__progreso" aria-hidden="true"><i></i></div>
+		<div class="tpo-carrusel__puntos">
+			<?php for ( $tpo_n = 1; $tpo_n <= $tpo_total; $tpo_n++ ) : ?>
+			<button type="button" data-indice="<?php echo esc_attr( $tpo_n - 1 ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: número de proyecto. */ __( 'Ir al proyecto %d', 'tpo-core' ), $tpo_n ) ); ?>"></button>
+			<?php endfor; ?>
+		</div>
+	</div>
+</div>
+	<?php
+	return;
+endif;
+
+/*
  * Estilo "logos": carrusel infinito de logos de clientes, con enlace a cada sitio.
  * La lista se repite una vez (oculta para lectores de pantalla) para que el movimiento no tenga cortes.
  */

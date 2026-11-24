@@ -13,7 +13,8 @@
       "enum": [
         "orbitas",
         "pagina",
-        "mapa"
+        "mapa",
+        "terminal"
       ],
       "default": "orbitas"
     }

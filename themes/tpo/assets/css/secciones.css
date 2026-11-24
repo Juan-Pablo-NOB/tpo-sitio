@@ -230,8 +230,12 @@
 .tpo-cabecera {
 	display: grid;
 	gap: 20px;
-	max-width: 880px;
 	margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* El ancho de lectura va en los hijos: si va en la caja, el layout "constrained" la centra. */
+.tpo-cabecera:not(.tpo-cabecera--split) > * {
+	max-width: 880px;
 }
 
 .tpo-cabecera--split {
@@ -1301,4 +1305,124 @@
 
 .tpo-mapa__pulso {
 	fill: #E02030;
+}
+
+/* =========================================================
+   Terminal (hero de Sobre mí)
+   ========================================================= */
+
+.tpo-ilustracion--terminal {
+	max-width: 440px;
+}
+
+@media (min-width: 1000px) {
+	.tpo-ilustracion--terminal {
+		max-width: 480px;
+	}
+}
+
+.tpo-terminal {
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 14px;
+	background: var(--wp--preset--color--base-2);
+	box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+	font-size: 0.82rem;
+}
+
+.tpo-terminal__barra {
+	display: flex;
+	gap: 6px;
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.tpo-terminal__barra i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--line-2);
+}
+
+.tpo-terminal__barra span {
+	margin-left: auto;
+	font-size: 0.7rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-terminal__codigo {
+	margin: 0;
+	padding: 20px 22px;
+	min-height: 250px;
+	font-family: var(--wp--preset--font-family--fira-code);
+	font-size: inherit;
+	line-height: 1.8;
+	white-space: pre-wrap;
+	color: var(--wp--preset--color--ink);
+	background: none;
+	border: 0;
+}
+
+.tpo-terminal .k {
+	color: var(--wp--preset--color--accent);
+}
+
+.tpo-terminal .s {
+	color: var(--wp--preset--color--muted);
+}
+
+.tpo-terminal__cursor {
+	display: inline-block;
+	width: 8px;
+	height: 1.1em;
+	margin-left: 2px;
+	vertical-align: text-bottom;
+	background: var(--wp--preset--color--accent);
+	animation: tpo-parpadeo 1s steps(1) infinite;
+}
+
+@keyframes tpo-parpadeo {
+	50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tpo-terminal__cursor {
+		animation: none;
+	}
+}
+
+/* Cierre con dos botones: el secundario va en contorno claro sobre el negro. */
+.tpo-cierre .wp-block-buttons {
+	gap: 12px;
+}
+
+.tpo-cierre .is-style-outline .wp-block-button__link {
+	border-color: #2B3A49;
+	color: #FFFFFF;
+	background: transparent;
+}
+
+.tpo-cierre .is-style-outline .wp-block-button__link:hover {
+	border-color: #FFFFFF;
+	background: #FFFFFF;
+	color: #000000;
+}
+
+/* Cabecera del portfolio (Sobre mí): el carrusel va pegado debajo, a todo el ancho. */
+.tpo-seccion--carrusel {
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
+.tpo-seccion--carrusel > .tpo-cabecera {
+	margin-bottom: 0;
+}
+
+/* Retrato sin epígrafe (Sobre mí): el marco desplazado acompaña la foto hasta abajo. */
+.tpo-retrato--sin-pie::before {
+	inset: 12px -12px -12px 12px;
+}
+
+/* En Sobre mí el título va pegado a la etiqueta y el texto respira como el resto de la pila. */
+.tpo-yo .tpo-pila > .tpo-yo__titulo {
+	margin: 0 0 6px;
 }

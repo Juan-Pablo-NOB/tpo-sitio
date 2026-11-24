@@ -46,7 +46,7 @@ function tpo_core_registrar_proyectos() {
 			'show_in_rest'        => true,
 			'menu_position'       => 21,
 			'menu_icon'           => 'dashicons-portfolio',
-			'supports'            => array( 'title', 'thumbnail', 'page-attributes', 'custom-fields' ),
+			'supports'            => array( 'title', 'excerpt', 'thumbnail', 'page-attributes', 'custom-fields' ),
 			'has_archive'         => false,
 			'rewrite'             => false,
 			'exclude_from_search' => true,
@@ -142,7 +142,7 @@ function tpo_core_caja_proyecto_html( $post ) {
 		<button type="button" class="button-link tpo-logo-campo__quitar" <?php echo $logo_id ? '' : 'hidden'; ?>><?php esc_html_e( 'Quitar', 'tpo-core' ); ?></button>
 	</div>
 	<?php
-	echo '<p class="description">' . esc_html__( 'La imagen destacada es la captura del sitio (16:10). El sector se elige en el panel lateral y el orden en "Atributos".', 'tpo-core' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'La imagen destacada es la captura del sitio (16:10) y el extracto, la descripción del carrusel de Sobre mí. El sector se elige en el panel lateral y el orden en "Atributos".', 'tpo-core' ) . '</p>';
 }
 
 /**

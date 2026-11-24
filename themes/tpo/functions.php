@@ -136,6 +136,8 @@ function tpo_patron_cierre( $args = array() ) {
 			'texto'    => __( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ),
 			'boton'    => __( 'Hablemos sobre tu proyecto', 'tpo' ),
 			'nota'     => '',
+			'boton_2'  => '',
+			'url_2'    => '',
 		)
 	);
 	?>
@@ -160,6 +162,12 @@ function tpo_patron_cierre( $args = array() ) {
 			<!-- wp:button -->
 			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wa.me/34605518874" target="_blank" rel="noreferrer noopener"><?php echo esc_html( $args['boton'] ); ?></a></div>
 			<!-- /wp:button -->
+			<?php if ( $args['boton_2'] && $args['url_2'] ) : ?>
+
+			<!-- wp:button {"className":"is-style-outline"} -->
+			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( $args['url_2'] ) ); ?>"><?php echo esc_html( $args['boton_2'] ); ?></a></div>
+			<!-- /wp:button -->
+			<?php endif; ?>
 		</div>
 		<!-- /wp:buttons -->
 		<?php if ( $args['nota'] ) : ?>

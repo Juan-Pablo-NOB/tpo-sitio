@@ -305,3 +305,240 @@ $ease: var(--wp--custom--transicion, cubic-bezier(0.16, 1, 0.3, 1));
 		transform: translateX(-50%);
 	}
 }
+
+/* =========================================================
+   Estilo "carrusel": sitios realizados
+   ========================================================= */
+
+$pad: var(--wp--preset--spacing--50, 24px);
+$ancho: var(--wp--style--global--wide-size, 1320px);
+
+.tpo-carrusel {
+	&__controles {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 10px;
+		width: min(100% - 2 * #{$pad}, #{$ancho});
+		margin: 0 auto 28px;
+	}
+
+	&__contador {
+		min-width: 64px;
+		margin-right: 8px;
+		font-size: 0.8rem;
+		color: $secundario;
+	}
+
+	&__boton {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		border: 1px solid $linea-fuerte;
+		border-radius: 50%;
+		background: transparent;
+		color: $titulo;
+		font-size: 1.1rem;
+		cursor: pointer;
+		transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+		&:hover {
+			border-color: $titulo;
+			background: $titulo;
+			color: $fondo;
+		}
+
+		&:disabled {
+			opacity: 0.3;
+			pointer-events: none;
+		}
+	}
+
+	/* La pista ocupa todo el ancho, pero la primera diapositiva arranca alineada con el contenido
+	   (el % del padding se calcula sobre el ancho del carrusel, sin contar la barra de scroll). */
+	&__pista {
+		display: flex;
+		gap: clamp(16px, 2vw, 28px);
+		margin: 0;
+		padding: 6px max(#{$pad}, calc((100% - #{$ancho}) / 2)) 10px;
+		overflow-x: auto;
+		list-style: none;
+		cursor: grab;
+		scroll-behavior: smooth;
+		scroll-padding-inline: max(#{$pad}, calc((100% - #{$ancho}) / 2));
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		&.is-arrastrando {
+			cursor: grabbing;
+			scroll-behavior: auto;
+			scroll-snap-type: none;
+
+			.tpo-diapo {
+				pointer-events: none;
+			}
+		}
+	}
+
+	&__pie {
+		width: min(100% - 2 * #{$pad}, #{$ancho});
+		margin: 36px auto 0;
+	}
+
+	&__progreso {
+		position: relative;
+		height: 1px;
+		background: $linea;
+
+		i {
+			position: absolute;
+			top: -1px;
+			left: 0;
+			width: 10%;
+			height: 3px;
+			background: $titulo;
+			transition: width 0.3s $ease;
+		}
+	}
+
+	&__puntos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 18px;
+
+		button {
+			width: 8px;
+			height: 8px;
+			padding: 0;
+			border: 0;
+			border-radius: 999px;
+			background: $linea-fuerte;
+			cursor: pointer;
+			transition: width 0.4s $ease, background-color 0.3s;
+
+			&[aria-current="true"] {
+				width: 28px;
+				background: $acento;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__pista {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+.tpo-diapo {
+	flex: 0 0 min(86vw, 620px);
+	scroll-snap-align: start;
+	user-select: none;
+
+	&__enlace {
+		display: grid;
+		gap: 22px;
+		align-content: start;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	&__captura {
+		display: block;
+		overflow: hidden;
+		border: 1px solid $linea;
+		border-radius: 14px;
+		background: var(--wp--preset--color--base-2, #fff);
+		transition: transform 0.7s $ease, box-shadow 0.7s $ease;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+			-webkit-user-drag: none;
+		}
+	}
+
+	&__barra {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 11px 14px;
+		border-bottom: 1px solid $linea;
+
+		i {
+			width: 9px;
+			height: 9px;
+			border-radius: 50%;
+			background: $linea-fuerte;
+		}
+
+		em {
+			overflow: hidden;
+			margin-left: 10px;
+			padding: 3px 12px;
+			border-radius: 6px;
+			background: var(--wp--preset--color--alt, #f2f5f7);
+			font-size: 0.7rem;
+			font-style: normal;
+			color: $secundario;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+	}
+
+	&__info {
+		display: grid;
+		gap: 10px;
+		max-width: 56ch;
+	}
+
+	&__num {
+		font-size: 0.72rem;
+		color: $acento;
+	}
+
+	&__titulo {
+		margin: 0;
+		font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+		transition: color 0.3s;
+	}
+
+	&__ver {
+		width: fit-content;
+		padding-bottom: 3px;
+		border-bottom: 1px solid currentColor;
+		font-size: 0.8rem;
+		color: $titulo;
+	}
+
+	&__enlace:hover &__captura,
+	&__enlace:focus-visible &__captura {
+		transform: translateY(-8px);
+		box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+	}
+
+	&__enlace:hover &__titulo,
+	&__enlace:focus-visible &__titulo {
+		color: $acento;
+	}
+
+	.screen-reader-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
