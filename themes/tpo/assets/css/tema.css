@@ -181,10 +181,27 @@ a {
 	}
 }
 
-.tpo-header.is-scrolled {
+/* Fondo con desenfoque al bajar. Va en un ::before y no en el header: un backdrop-filter en el
+   header lo convierte en el contenedor de sus hijos "fixed", y el menú de celular (que es fixed
+   a pantalla completa) quedaba recortado al alto del header y la página trabada. */
+.tpo-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: 0;
 	background: color-mix(in srgb, var(--wp--preset--color--base) 86%, transparent);
 	-webkit-backdrop-filter: blur(12px);
 	backdrop-filter: blur(12px);
+	transition: opacity 0.4s;
+	pointer-events: none;
+}
+
+.tpo-header.is-scrolled::before {
+	opacity: 1;
+}
+
+.tpo-header.is-scrolled {
 	border-color: var(--wp--preset--color--line);
 }
 
