@@ -3,8 +3,10 @@
  * Los estilos de cada sección van con sus patrones (fase 3).
  */
 
+/* "only light": el navegador no puede oscurecer el sitio por su cuenta. Sin "only", el modo
+   oscuro automático de Samsung Internet (y el de Chrome en Android) repintaba el modo claro en oscuro. */
 html {
-	color-scheme: light;
+	color-scheme: only light;
 	-webkit-text-size-adjust: 100%;
 }
 
@@ -675,11 +677,21 @@ body:not(.paged) .tpo-lista > li:first-child .tpo-item__titulo {
 	font-size: 0.85rem;
 }
 
+/* Los números van en fila (antes cada uno era un bloque y se apilaban). */
+.tpo-paginador .wp-block-query-pagination-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
 .tpo-paginador .page-numbers,
 .tpo-paginador .wp-block-query-pagination-previous,
 .tpo-paginador .wp-block-query-pagination-next {
-	display: grid;
-	place-items: center;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	white-space: nowrap;
 	min-width: 42px;
 	height: 42px;
 	padding: 0 12px;
