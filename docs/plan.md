@@ -371,3 +371,21 @@ Texto alternativo: "Página de inicio de <cliente>, sitio web realizado por Tu P
 - Staging publicado. Verificado en vivo: indexable, canonical en todas las páginas, tema nuevo sin restos de Spectra/Blocksy, un solo grafo de Rank Math con ProfessionalService en la portada, GA4 G-47HFQ9NKXG bloqueado hasta el consentimiento, 404 correcto y 301 de `/pagina-web-profesional-2/` a `/tener-pagina-web-aunque-uses-redes-sociales/`.
 - `tpo-core` 0.2.0: la página con el formulario no se cachea (API de LiteSpeed + DONOTCACHEPAGE). Cloudflare no cachea HTML (DYNAMIC).
 - Pendiente: `robots.txt` apunta a `wp-sitemap.xml`; cambiar a `sitemap_index.xml` de Rank Math. Enviar el sitemap en Search Console. Borrar el staging y el registro DNS `staging` en Cloudflare. Revisar la política de privacidad con el gestor.
+
+### Después de publicar (25/11/2026)
+
+- Menú de celular: se recortaba al alto del header después de hacer scroll. El `backdrop-filter` del header convertía el overlay fijo del menú en relativo al header. Se pasó el desenfoque a `.tpo-header::before`.
+- Samsung: el navegador oscurecía el modo claro por su cuenta. Se resolvió con `html { color-scheme: only light }`; el modo oscuro declara `color-scheme: dark`.
+- Paginación del blog en fila, con espacio entre botones.
+- `screenshot.png` (1200×900) para la vista previa del tema en Apariencia → Temas.
+- `tpo-core` 0.3.0:
+  - página **Ajustes → TPO Core** (Settings API) con correo de consultas, límite de envíos, WhatsApp (número y botón flotante) y datos del negocio para el schema;
+  - los valores por defecto son genéricos, así que el plugin se puede reutilizar en otros sitios;
+  - `uninstall.php` borra solo los ajustes y conserva consultas y proyectos;
+  - `readme.txt` con descripción y historial.
+- Pendiente y opcional:
+  - el número de WhatsApp sigue fijo en el header, el footer y algunos patrones del tema; se puede leer de `tpo_core_url_whatsapp()` con el número actual de respaldo;
+  - un sitio multilingüe con TranslatePress (ES/EN) y selector en el header;
+  - activar la caché de objetos de Hostinger;
+  - revisar Search Console en unos días.
+

@@ -1,6 +1,6 @@
 {
   "name": "tpo-core",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Bloques del plugin TPO Core.",
   "private": true,
   "license": "GPL-2.0-or-later",
@@ -13,6 +13,8 @@
   },
   "files": [
     "tpo-core.php",
+    "readme.txt",
+    "uninstall.php",
     "includes",
     "assets",
     "languages",
