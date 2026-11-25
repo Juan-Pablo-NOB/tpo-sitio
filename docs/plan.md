@@ -365,3 +365,9 @@ Texto alternativo: "Página de inicio de <cliente>, sitio web realizado por Tu P
 - En staging: tema `tpo` y plugin `tpo-core` instalados; 6 proyectos cargados; páginas legales limpias con plantilla legal; las 11 entradas con bloques de Spectra pasadas a bloques nativos (mismo texto, verificado por largo; los dos contenedores de llamada pasaron a `tpo-cta-interna` y el botón con `#` apunta a `/contactos/`).
 - **Antes de publicar:** desmarcar Ajustes → Lectura → "Disuadir a los motores de búsqueda" (se marcó en staging).
 - Si se cambia la contraseña de WordPress en staging, al publicar pasa a ser la del sitio en vivo.
+
+### Publicado (25/11/2026)
+
+- Staging publicado. Verificado en vivo: indexable, canonical en todas las páginas, tema nuevo sin restos de Spectra/Blocksy, un solo grafo de Rank Math con ProfessionalService en la portada, GA4 G-47HFQ9NKXG bloqueado hasta el consentimiento, 404 correcto y 301 de `/pagina-web-profesional-2/` a `/tener-pagina-web-aunque-uses-redes-sociales/`.
+- `tpo-core` 0.2.0: la página con el formulario no se cachea (API de LiteSpeed + DONOTCACHEPAGE). Cloudflare no cachea HTML (DYNAMIC).
+- Pendiente: `robots.txt` apunta a `wp-sitemap.xml`; cambiar a `sitemap_index.xml` de Rank Math. Enviar el sitemap en Search Console. Borrar el staging y el registro DNS `staging` en Cloudflare. Revisar la política de privacidad con el gestor.

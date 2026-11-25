@@ -68,12 +68,29 @@ function tpo_core_url_privacidad() {
 }
 
 /**
+ * La página que muestra el formulario no se guarda en caché: el nonce vence a las 12-24 h
+ * y una copia vieja haría fallar los envíos. Avisa a LiteSpeed (su API) y a cualquier
+ * otro plugin de caché que respete DONOTCACHEPAGE.
+ */
+function tpo_core_no_cachear_pagina() {
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
+	do_action( 'litespeed_control_set_nocache', 'tpo-core: formulario de contacto con nonce' );
+	if ( ! headers_sent() ) {
+		nocache_headers();
+	}
+}
+
+/**
  * Devuelve el HTML del formulario. Lo usa el bloque tpo/formulario.
  *
  * @param string $atributos_envoltorio Atributos HTML ya escapados del contenedor del bloque.
  * @return string
  */
 function tpo_core_formulario_html( $atributos_envoltorio = '' ) {
+	tpo_core_no_cachear_pagina();
+
 	// Estado que llega por la URL cuando el envío se hizo sin JavaScript.
 	$estado = isset( $_GET['tpo_consulta'] ) ? sanitize_key( wp_unslash( $_GET['tpo_consulta'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo muestra un aviso.
 
