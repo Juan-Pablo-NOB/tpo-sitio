@@ -13,15 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Correo que recibe las consultas. Se puede cambiar con el filtro tpo_core_correo_consultas. */
-const TPO_CORE_CORREO = 'juanpablo@tuprofesiononline.com';
-
-/** Envíos permitidos por IP en la ventana de tiempo. */
-const TPO_CORE_LIMITE_ENVIOS = 3;
-
-/** Ventana del límite, en segundos (10 minutos). */
-const TPO_CORE_VENTANA = 600;
-
 /**
  * Registra el tipo de contenido privado "Consultas" (solo lectura en el escritorio).
  */
@@ -214,7 +205,7 @@ function tpo_core_procesar_contacto() {
 
 	$clave  = tpo_core_clave_limite();
 	$envios = (int) get_transient( $clave );
-	if ( $envios >= TPO_CORE_LIMITE_ENVIOS ) {
+	if ( $envios >= (int) tpo_core_ajuste( 'limite_envios' ) ) {
 		$responder( 'limite' );
 	}
 
@@ -241,7 +232,7 @@ function tpo_core_procesar_contacto() {
 		$responder( 'error', $errores );
 	}
 
-	set_transient( $clave, $envios + 1, TPO_CORE_VENTANA );
+	set_transient( $clave, $envios + 1, (int) tpo_core_ajuste( 'ventana_minutos' ) * MINUTE_IN_SECONDS );
 
 	// Copia en el escritorio: si el correo falla, la consulta no se pierde.
 	$id = wp_insert_post(
@@ -259,7 +250,8 @@ function tpo_core_procesar_contacto() {
 		true
 	);
 
-	$destino = apply_filters( 'tpo_core_correo_consultas', TPO_CORE_CORREO );
+	// El correo sale de Ajustes → TPO Core; el filtro permite cambiarlo desde código.
+	$destino = apply_filters( 'tpo_core_correo_consultas', tpo_core_ajuste( 'correo' ) );
 	$asunto  = sprintf(
 		/* translators: %s: nombre de quien consulta. */
 		__( 'Nueva consulta desde la web: %s', 'tpo-core' ),

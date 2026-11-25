@@ -3,7 +3,7 @@
  * Plugin Name:       TPO Core
  * Plugin URI:        https://tuprofesiononline.com
  * Description:       Funcionalidad propia de Tu Profesión Online: proyectos, formulario de contacto y bloques con datos.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            Juan Pablo Righi
@@ -20,11 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPO_CORE_VERSION', '0.2.0' );
+define( 'TPO_CORE_VERSION', '0.3.0' );
 define( 'TPO_CORE_FILE', __FILE__ );
 define( 'TPO_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPO_CORE_URL', plugin_dir_url( __FILE__ ) );
 
+require_once TPO_CORE_DIR . 'includes/ajustes.php';
 require_once TPO_CORE_DIR . 'includes/proyectos.php';
 require_once TPO_CORE_DIR . 'includes/contacto.php';
 require_once TPO_CORE_DIR . 'includes/whatsapp.php';

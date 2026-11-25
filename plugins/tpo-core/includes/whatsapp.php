@@ -11,13 +11,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Número de WhatsApp en formato internacional, sin "+" ni espacios. */
-const TPO_CORE_WHATSAPP = '34605518874';
+/**
+ * El botón se muestra solo si hay número cargado y está activado en Ajustes → TPO Core.
+ *
+ * @return bool
+ */
+function tpo_core_mostrar_whatsapp() {
+	return (bool) tpo_core_ajuste( 'whatsapp_flotante' ) && '' !== tpo_core_url_whatsapp();
+}
 
 /**
  * Carga la hoja de estilos del botón.
  */
 function tpo_core_estilos_whatsapp() {
+	if ( ! tpo_core_mostrar_whatsapp() ) {
+		return;
+	}
+
 	wp_enqueue_style(
 		'tpo-core-whatsapp',
 		TPO_CORE_URL . 'assets/whatsapp.css',
@@ -33,7 +43,10 @@ add_action( 'wp_enqueue_scripts', 'tpo_core_estilos_whatsapp' );
  * Imprime el botón al final de la página.
  */
 function tpo_core_boton_whatsapp() {
-	$url = 'https://wa.me/' . TPO_CORE_WHATSAPP;
+	if ( ! tpo_core_mostrar_whatsapp() ) {
+		return;
+	}
+	$url = tpo_core_url_whatsapp();
 	?>
 <aside class="tpo-wa" aria-label="<?php esc_attr_e( 'Contacto rápido', 'tpo-core' ); ?>">
 <a class="tpo-wa-flotante" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Escribime por WhatsApp (se abre en una pestaña nueva)', 'tpo-core' ); ?>">
