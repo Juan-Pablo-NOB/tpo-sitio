@@ -51,5 +51,8 @@ $tpo_lista = array(
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
+	<!-- wp:image {"sizeSlug":"full","linkDestination":"none","align":"wide","className":"tpo-placa tpo-revelar"} -->
+	<figure class="wp-block-image alignwide size-full tpo-placa tpo-revelar"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/pagina-web-para-empresas.webp' ) ); ?>" alt="<?php esc_attr_e( 'Página web para empresas: mapa del sitio con servicios, sobre mí, proyectos, blog y contacto', 'tpo' ); ?>" width="1600" height="1000" loading="lazy" decoding="async"/></figure>
+	<!-- /wp:image -->
 </section>
 <!-- /wp:group -->

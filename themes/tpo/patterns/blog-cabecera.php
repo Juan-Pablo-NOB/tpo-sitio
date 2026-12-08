@@ -15,11 +15,11 @@
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"level":1} -->
-	<h1 class="wp-block-heading"><?php esc_html_e( 'Blog de', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'desarrollo web', 'tpo' ); ?></mark></h1>
+	<h1 class="wp-block-heading"><?php esc_html_e( 'Blog de', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'diseño web', 'tpo' ); ?></mark></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"tpo-hero__bajada"} -->
-	<p class="tpo-hero__bajada"><?php esc_html_e( 'Guías claras sobre páginas web, WordPress y presencia online para profesionales y negocios que quieren entender qué necesita su web, sin tecnicismos.', 'tpo' ); ?></p>
+	<p class="tpo-hero__bajada"><?php esc_html_e( 'En este blog de diseño web hay guías claras sobre páginas web, WordPress y presencia online, para profesionales y negocios que quieren entender qué necesita su web sin tecnicismos. Son consejos de diseño web pensados para conseguir clientes.', 'tpo' ); ?></p>
 	<!-- /wp:paragraph -->
 </header>
 <!-- /wp:group -->

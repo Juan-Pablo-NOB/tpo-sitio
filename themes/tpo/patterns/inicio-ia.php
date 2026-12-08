@@ -21,7 +21,7 @@ $tpo_etiquetas = array( __( 'Redacción', 'tpo' ), __( 'Diseño visual', 'tpo' )
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Servicios adicionales potenciados con IA', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Textos, diseño visual e identidad de marca para tu web', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->

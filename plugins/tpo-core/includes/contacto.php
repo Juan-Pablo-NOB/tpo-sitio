@@ -175,8 +175,8 @@ function tpo_core_clave_limite() {
 function tpo_core_procesar_contacto() {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- el nonce se verifica en la primera validación.
 	$es_ajax = isset( $_POST['tpo_ajax'] );
-	$volver  = isset( $_POST['tpo_volver'] ) ? esc_url_raw( wp_unslash( $_POST['tpo_volver'] ) ) : home_url( '/contactos/' );
-	$volver  = wp_validate_redirect( $volver, home_url( '/contactos/' ) );
+	$volver  = isset( $_POST['tpo_volver'] ) ? esc_url_raw( wp_unslash( $_POST['tpo_volver'] ) ) : home_url( '/presupuesto-de-pagina-web/' );
+	$volver  = wp_validate_redirect( $volver, home_url( '/presupuesto-de-pagina-web/' ) );
 
 	$responder = static function ( $estado, $errores = array() ) use ( $es_ajax, $volver ) {
 		if ( $es_ajax ) {

@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.0
+Stable tag: 0.5.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,32 @@ Para desarrollo: `npm install` y `npm run build` en la carpeta del plugin compil
 Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de datos.
 
 == Changelog ==
+
+= 0.5.3 =
+* Si Rank Math ya publica un Service en la página, se completa ese en lugar de duplicarlo.
+
+= 0.5.2 =
+* Los proyectos propios no aparecen en el carrusel de logos de clientes.
+
+= 0.5.1 =
+* Los proyectos con dirección del propio sitio (casos de estudio) se abren en la misma pestaña.
+
+= 0.5.0 =
+* Fundador como persona propia (nuevos campos en Ajustes → TPO Core).
+* Si el negocio es Organization, sus datos completan la Organization de Rank Math en vez de repetirla.
+* Datos de servicio (Service) en las páginas cargadas en Ajustes → Servicios.
+* La vista previa del bloque Proyectos ya no tiene src vacío ni prioridad alta.
+* Oculta la versión de WordPress.
+
+= 0.4.0 =
+* Bloque Proyectos: las capturas usan el texto alternativo cargado en Medios.
+* Formulario: la página de vuelta pasa a /presupuesto-de-pagina-web/.
+
+= 0.3.2 =
+* Bloque Proyectos (estilo logos): el logo usa el texto alternativo cargado en Medios; si está vacío, el nombre del proyecto.
+
+= 0.3.1 =
+* Datos estructurados: sin calle cargada se publica como Organization (Google exige la calle a todo LocalBusiness). Nuevos campos Calle y Código postal.
 
 = 0.3.0 =
 * Página Ajustes → TPO Core: correo de consultas, límite de envíos, WhatsApp y datos del negocio.

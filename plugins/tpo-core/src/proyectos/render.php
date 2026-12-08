@@ -53,13 +53,13 @@ if ( 'carrusel' === ( $attributes['estilo'] ?? 'lista' ) ) :
 		<li class="tpo-diapo">
 			<<?php echo esc_html( $tpo_tag ); ?> class="tpo-diapo__enlace"
 				<?php if ( $tpo_url ) : ?>
-				href="<?php echo esc_url( $tpo_url ); ?>" target="_blank" rel="noopener noreferrer"
+				href="<?php echo esc_url( $tpo_url ); ?>"<?php echo tpo_core_es_interna( $tpo_url ) ? '' : ' target="_blank" rel="noopener noreferrer"'; ?>
 				<?php endif; ?>
 			>
 				<span class="tpo-diapo__captura">
 					<span class="tpo-diapo__barra" aria-hidden="true"><i></i><i></i><i></i><em><?php echo esc_html( $tpo_dominio ); ?></em></span>
 					<?php if ( has_post_thumbnail( $tpo_p ) ) : ?>
-						<?php echo get_the_post_thumbnail( $tpo_p, 'large', array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
+						<?php echo get_the_post_thumbnail( $tpo_p, 'large', array( 'alt' => tpo_core_alt_captura( $tpo_p ), 'loading' => 'lazy' ) ); ?>
 					<?php endif; ?>
 				</span>
 				<span class="tpo-diapo__info">
@@ -69,7 +69,11 @@ if ( 'carrusel' === ( $attributes['estilo'] ?? 'lista' ) ) :
 					<span class="tpo-diapo__texto"><?php echo esc_html( get_the_excerpt( $tpo_p ) ); ?></span>
 					<?php endif; ?>
 					<?php if ( $tpo_url ) : ?>
+					<?php if ( tpo_core_es_interna( $tpo_url ) ) : ?>
+					<span class="tpo-diapo__ver"><?php esc_html_e( 'Ver caso de estudio', 'tpo-core' ); ?> →</span>
+					<?php else : ?>
 					<span class="tpo-diapo__ver"><?php esc_html_e( 'Ver sitio', 'tpo-core' ); ?> ↗<span class="screen-reader-text"> <?php esc_html_e( '(se abre en una pestaña nueva)', 'tpo-core' ); ?></span></span>
+					<?php endif; ?>
 					<?php endif; ?>
 				</span>
 			</<?php echo esc_html( $tpo_tag ); ?>>
@@ -104,19 +108,28 @@ if ( 'logos' === ( $attributes['estilo'] ?? 'lista' ) ) :
 			foreach ( $tpo_proyectos as $tpo_p ) :
 				$tpo_url  = get_post_meta( $tpo_p->ID, 'tpo_url', true );
 				$tpo_logo = (int) get_post_meta( $tpo_p->ID, 'tpo_logo', true );
+
+				// Los proyectos propios (casos de estudio) no son clientes: no van en el carrusel de logos.
+				if ( $tpo_url && tpo_core_es_interna( $tpo_url ) ) {
+					continue;
+				}
 				$tpo_tag  = $tpo_url ? 'a' : 'span';
 				?>
 			<li>
 				<<?php echo esc_html( $tpo_tag ); ?> class="tpo-logos__item"
 					<?php if ( $tpo_url ) : ?>
-					href="<?php echo esc_url( $tpo_url ); ?>" target="_blank" rel="noopener noreferrer"
+					href="<?php echo esc_url( $tpo_url ); ?>"<?php echo tpo_core_es_interna( $tpo_url ) ? '' : ' target="_blank" rel="noopener noreferrer"'; ?>
 						<?php if ( $tpo_vuelta ) : ?>
 					tabindex="-1"
 						<?php endif; ?>
 					<?php endif; ?>
 				>
 					<?php if ( $tpo_logo ) : ?>
-						<?php echo wp_get_attachment_image( $tpo_logo, 'medium', false, array( 'alt' => get_the_title( $tpo_p ), 'loading' => 'lazy' ) ); ?>
+						<?php
+						// Texto alternativo: el cargado en Medios; si está vacío, el nombre del proyecto.
+						$tpo_alt = trim( (string) get_post_meta( $tpo_logo, '_wp_attachment_image_alt', true ) );
+						echo wp_get_attachment_image( $tpo_logo, 'medium', false, array( 'alt' => $tpo_alt ? $tpo_alt : get_the_title( $tpo_p ), 'loading' => 'lazy' ) );
+						?>
 					<?php else : ?>
 					<strong><?php echo esc_html( get_the_title( $tpo_p ) ); ?></strong>
 					<?php endif; ?>
@@ -169,7 +182,7 @@ foreach ( $tpo_proyectos as $tpo_p ) {
 		<li class="tpo-proyecto" data-sector="<?php echo esc_attr( $tpo_slugs ); ?>">
 			<<?php echo esc_html( $tpo_etiqueta ); ?> class="tpo-proyecto__enlace"
 				<?php if ( $tpo_url ) : ?>
-				href="<?php echo esc_url( $tpo_url ); ?>" target="_blank" rel="noopener noreferrer"
+				href="<?php echo esc_url( $tpo_url ); ?>"<?php echo tpo_core_es_interna( $tpo_url ) ? '' : ' target="_blank" rel="noopener noreferrer"'; ?>
 				<?php endif; ?>
 				<?php if ( $tpo_img ) : ?>
 				data-captura="<?php echo esc_url( $tpo_img ); ?>"
@@ -184,16 +197,33 @@ foreach ( $tpo_proyectos as $tpo_p ) {
 				<span class="tpo-proyecto__tipo"><?php echo esc_html( $tpo_tipo ); ?></span>
 				<?php endif; ?>
 				<?php if ( $tpo_url ) : ?>
+				<?php if ( tpo_core_es_interna( $tpo_url ) ) : ?>
+				<span class="tpo-proyecto__flecha" aria-hidden="true">→</span>
+				<?php else : ?>
 				<span class="tpo-proyecto__flecha" aria-hidden="true">↗</span>
 				<span class="screen-reader-text"><?php esc_html_e( '(se abre en una pestaña nueva)', 'tpo-core' ); ?></span>
 				<?php endif; ?>
+				<?php endif; ?>
 				<?php if ( $tpo_img ) : ?>
-				<span class="tpo-proyecto__captura"><?php echo get_the_post_thumbnail( $tpo_p, 'large', array( 'alt' => '', 'loading' => 'lazy' ) ); ?></span>
+				<span class="tpo-proyecto__captura"><?php echo get_the_post_thumbnail( $tpo_p, 'large', array( 'alt' => tpo_core_alt_captura( $tpo_p ), 'loading' => 'lazy' ) ); ?></span>
 				<?php endif; ?>
 			</<?php echo esc_html( $tpo_etiqueta ); ?>>
 		</li>
 		<?php endforeach; ?>
 	</ul>
 
-	<div class="tpo-proyectos__vista" aria-hidden="true"><img src="" alt="" width="360" height="225"></div>
+	<?php
+	// Vista previa al pasar el mouse: arranca con la primera captura (nunca src vacío),
+	// diferida y sin prioridad, porque solo se ve en escritorio y después de interactuar.
+	$tpo_vista = '';
+	foreach ( $tpo_proyectos as $tpo_p ) {
+		$tpo_vista = (string) get_the_post_thumbnail_url( $tpo_p, 'large' );
+		if ( $tpo_vista ) {
+			break;
+		}
+	}
+	if ( $tpo_vista ) :
+		?>
+	<div class="tpo-proyectos__vista" aria-hidden="true"><img src="<?php echo esc_url( $tpo_vista ); ?>" alt="" width="360" height="225" loading="lazy" decoding="async" fetchpriority="low"></div>
+	<?php endif; ?>
 </div>

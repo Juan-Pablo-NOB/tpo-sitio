@@ -1,6 +1,6 @@
 {
   "name": "tpo-core",
-  "version": "0.3.0",
+  "version": "0.5.3",
   "description": "Bloques del plugin TPO Core.",
   "private": true,
   "license": "GPL-2.0-or-later",

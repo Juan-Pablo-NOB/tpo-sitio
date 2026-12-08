@@ -3,15 +3,15 @@
  * Title: Inicio · Para vos
  * Slug: tpo/inicio-para-vos
  * Categories: tpo-secciones
- * Description: Tres beneficios numerados y llamado a conversar sin compromiso.
+ * Description: Para quién es el servicio, en tres ítems numerados, y llamado a conversar sin compromiso.
  *
  * @package TPO
  */
 
 $tpo_caracts = array(
-	array( __( 'Velocidad', 'tpo' ), __( 'Sitios que cargan rápido y no pierden visitas.', 'tpo' ) ),
-	array( __( 'Claridad total', 'tpo' ), __( 'Estructura pensada para que el usuario entienda qué hacés.', 'tpo' ) ),
-	array( __( 'Seguridad', 'tpo' ), __( 'Bases técnicas sólidas para evitar problemas futuros.', 'tpo' ) ),
+	array( __( 'Profesionales independientes', 'tpo' ), __( 'Abogados, consultores y especialistas que necesitan que su web transmita confianza y les traiga consultas.', 'tpo' ) ),
+	array( __( 'Pymes y negocios con varios servicios', 'tpo' ), __( 'Empresas de reformas, gastronomía o servicios que necesitan páginas web profesionales para mostrar sus trabajos y ordenar mucha información.', 'tpo' ) ),
+	array( __( 'En España, Argentina y México', 'tpo' ), __( 'Trabajo a distancia con clientes de los tres países, por WhatsApp, correo o llamada.', 'tpo' ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"tpo-seccion tpo-seccion--alt","layout":{"type":"constrained","contentSize":"1320px"}} -->
@@ -23,7 +23,7 @@ $tpo_caracts = array(
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'Este servicio es para vos si buscás:', 'tpo' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'Para quién es este servicio', 'tpo' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->

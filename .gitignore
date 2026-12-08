@@ -21,3 +21,6 @@ desktop.ini
 *.zip
 **/Admin.txt
 **/credenciales*
+
+# Paquetes para subir a WordPress (se generan, no se versionan)
+dist/

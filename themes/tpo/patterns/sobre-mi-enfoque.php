@@ -10,7 +10,7 @@
 
 $tpo_base = array(
 	__( 'Una estructura bien pensada', 'tpo' ),
-	__( 'Buen rendimiento', 'tpo' ),
+	sprintf( __( '<a href="%s">Buen rendimiento</a>', 'tpo' ), esc_url( home_url( '/velocidad-web-pierde-clientes/' ) ) ),
 	__( 'Seguridad', 'tpo' ),
 	__( 'Claridad para quien la usa', 'tpo' ),
 );
@@ -33,7 +33,7 @@ $tpo_foto_url = $tpo_foto_id ? wp_get_attachment_image_url( $tpo_foto_id, 'large
 	<div class="wp-block-group tpo-yo">
 		<?php if ( $tpo_foto_url ) : ?>
 		<!-- wp:image {"id":<?php echo (int) $tpo_foto_id; ?>,"sizeSlug":"large","linkDestination":"none","className":"tpo-retrato tpo-retrato--sin-pie tpo-revelar"} -->
-		<figure class="wp-block-image size-large tpo-retrato tpo-retrato--sin-pie tpo-revelar"><img src="<?php echo esc_url( $tpo_foto_url ); ?>" alt="<?php esc_attr_e( 'Juan Pablo Righi trabajando en un proyecto web con su portátil', 'tpo' ); ?>" class="wp-image-<?php echo (int) $tpo_foto_id; ?>"/></figure>
+		<figure class="wp-block-image size-large tpo-retrato tpo-retrato--sin-pie tpo-revelar"><img src="<?php echo esc_url( $tpo_foto_url ); ?>" alt="<?php esc_attr_e( 'Juan Pablo Righi, desarrollador web freelance, trabajando en un proyecto con su portátil', 'tpo' ); ?>" class="wp-image-<?php echo (int) $tpo_foto_id; ?>"/></figure>
 		<!-- /wp:image -->
 		<?php endif; ?>
 
@@ -48,7 +48,7 @@ $tpo_foto_url = $tpo_foto_id ? wp_get_attachment_image_url( $tpo_foto_id, 'large
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Para mí, un sitio web es una herramienta clave.', 'tpo' ); ?></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Como desarrollador WordPress, para mí un sitio web es una herramienta clave.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
@@ -62,7 +62,7 @@ $tpo_foto_url = $tpo_foto_id ? wp_get_attachment_image_url( $tpo_foto_id, 'large
 			<!-- wp:list {"className":"tpo-flechas"} -->
 			<ul class="wp-block-list tpo-flechas">
 				<?php foreach ( $tpo_base as $tpo_item ) : ?>
-				<!-- wp:list-item --><li><?php echo esc_html( $tpo_item ); ?></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><?php echo wp_kses_post( $tpo_item ); ?></li><!-- /wp:list-item -->
 				<?php endforeach; ?>
 			</ul>
 			<!-- /wp:list -->

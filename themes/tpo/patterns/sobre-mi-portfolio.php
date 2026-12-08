@@ -18,7 +18,7 @@
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'Sitios realizados', 'tpo' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'Sitios realizados como desarrollador web freelance', 'tpo' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->

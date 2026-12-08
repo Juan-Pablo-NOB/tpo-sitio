@@ -20,13 +20,13 @@
 
 	<!-- wp:navigation {"overlayMenu":"mobile","hasIcon":false,"overlayBackgroundColor":"end","overlayTextColor":"end-ink","className":"tpo-nav","layout":{"type":"flex","justifyContent":"center"}} -->
 		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Inicio', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
-		<!-- wp:navigation-submenu {"label":"<?php echo esc_attr__( 'Servicios', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/servicios/' ) ); ?>","kind":"custom"} -->
-			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Web estratégica', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/servicios/web-estrategica/' ) ); ?>","kind":"custom","description":"<?php echo esc_attr__( 'Una base web clara y funcional para empezar bien.', 'tpo' ); ?>"} /-->
-			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Web con estructura', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/servicios/web-con-estructura/' ) ); ?>","kind":"custom","description":"<?php echo esc_attr__( 'Orden, confianza y profesionalismo para comunicar más.', 'tpo' ); ?>"} /-->
+		<!-- wp:navigation-submenu {"label":"<?php echo esc_attr__( 'Servicios', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/servicios-de-diseno-web/' ) ); ?>","kind":"custom"} -->
+			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Web estratégica', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/pagina-web-para-emprendedores/' ) ); ?>","kind":"custom","description":"<?php echo esc_attr__( 'Una base web clara y funcional para empezar bien.', 'tpo' ); ?>"} /-->
+			<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Web con estructura', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/pagina-web-para-empresas/' ) ); ?>","kind":"custom","description":"<?php echo esc_attr__( 'Orden, confianza y profesionalismo para comunicar más.', 'tpo' ); ?>"} /-->
 		<!-- /wp:navigation-submenu -->
-		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Sobre mí', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/sobre-mi/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
-		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Contactos', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/contactos/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
-		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Blog', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/blog/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Sobre mí', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/desarrollador-web-freelance/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Contactos', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/presupuesto-de-pagina-web/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation-link {"label":"<?php echo esc_attr__( 'Blog', 'tpo' ); ?>","url":"<?php echo esc_url( home_url( '/blog-de-diseno-web/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 	<!-- /wp:navigation -->
 
 	<!-- wp:group {"className":"tpo-header__acciones","layout":{"type":"flex","flexWrap":"nowrap"}} -->

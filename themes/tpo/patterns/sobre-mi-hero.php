@@ -20,7 +20,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":1} -->
-			<h1 class="wp-block-heading"><?php esc_html_e( 'Soy Juan Pablo,', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'desarrollador web', 'tpo' ); ?></mark></h1>
+			<h1 class="wp-block-heading"><?php esc_html_e( 'Soy Juan Pablo,', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'desarrollador web freelance', 'tpo' ); ?></mark></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:group {"className":"tpo-hero__bajada","layout":{"type":"default"}} -->
@@ -31,6 +31,9 @@
 
 				<!-- wp:paragraph -->
 				<p><?php esc_html_e( 'No se trata solo de hacer una web, sino de que tenga sentido, sea confiable y pueda crecer en el tiempo.', 'tpo' ); ?></p>
+				<!-- /wp:paragraph -->
+				<!-- wp:paragraph -->
+				<p><?php esc_html_e( 'Soy desarrollador web en Almería (Roquetas de Mar) y trabajo en remoto con clientes de España y Latinoamérica.', 'tpo' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

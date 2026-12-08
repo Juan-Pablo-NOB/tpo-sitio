@@ -24,3 +24,12 @@ function tpo_core_sin_emojis() {
 	add_filter( 'emoji_svg_url', '__return_false' );
 }
 add_action( 'init', 'tpo_core_sin_emojis' );
+
+/**
+ * Oculta la versión de WordPress del código de las páginas y del feed.
+ */
+function tpo_core_sin_version_wp() {
+	remove_action( 'wp_head', 'wp_generator' );
+	add_filter( 'the_generator', '__return_empty_string' );
+}
+add_action( 'init', 'tpo_core_sin_version_wp' );

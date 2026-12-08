@@ -18,7 +18,7 @@
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'Webs que ya', 'tpo' ); ?><br><?php esc_html_e( 'están trabajando', 'tpo' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'Sitios web profesionales', 'tpo' ); ?><br><?php esc_html_e( 'que ya están trabajando', 'tpo' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->
@@ -28,11 +28,11 @@
 	<!-- wp:group {"className":"tpo-nota tpo-nota--chica","layout":{"type":"default"}} -->
 	<div class="wp-block-group tpo-nota tpo-nota--chica">
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'Estudios jurídicos, empresas de servicios y contratistas de Argentina y España.', 'tpo' ); ?></p>
+		<p><?php esc_html_e( 'Páginas web profesionales para estudios jurídicos, empresas de servicios y contratistas de Argentina y España.', 'tpo' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->
-		<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/sobre-mi/' ) ); ?>"><?php esc_html_e( 'Ver todos los sitios realizados', 'tpo' ); ?></a></p>
+		<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/desarrollador-web-freelance/' ) ); ?>"><?php esc_html_e( 'Ver todos los sitios realizados', 'tpo' ); ?></a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

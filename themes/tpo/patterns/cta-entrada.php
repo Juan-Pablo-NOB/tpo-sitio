@@ -4,7 +4,8 @@
  * Slug: tpo/cta-entrada
  * Categories: call-to-action
  *
- * Cierre de cada entrada: invitación a escribir por WhatsApp.
+ * Cierre de cada entrada: invitación a escribir por WhatsApp y enlaces
+ * a servicios y presupuesto (enlazado interno desde todas las entradas).
  *
  * @package TPO
  */
@@ -24,6 +25,19 @@
 
 		<!-- wp:paragraph -->
 		<p><?php esc_html_e( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ); ?></p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:paragraph {"className":"tpo-cta-entrada__enlaces"} -->
+		<p class="tpo-cta-entrada__enlaces">
+		<?php
+		printf(
+			/* translators: 1: URL de servicios, 2: URL de presupuesto. */
+			wp_kses_post( __( 'Podés ver mis <a href="%1$s">servicios de diseño web</a> o <a href="%2$s">pedir un presupuesto de página web</a> sin compromiso.', 'tpo' ) ),
+			esc_url( home_url( '/servicios-de-diseno-web/' ) ),
+			esc_url( home_url( '/presupuesto-de-pagina-web/' ) )
+		);
+		?>
+		</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

@@ -10,7 +10,7 @@
 
 $tpo_lista = array(
 	__( 'Estás lanzando tu emprendimiento', 'tpo' ),
-	__( 'Necesitás tu primera web profesional', 'tpo' ),
+	sprintf( __( 'Necesitás tu <a href="%s">primera web profesional</a>', 'tpo' ), esc_url( home_url( '/que-se-necesita-para-hacer-una-pagina-web/' ) ) ),
 	__( 'Querés un sitio claro y fácil de entender', 'tpo' ),
 	__( 'Preferís no ocuparte de lo técnico', 'tpo' ),
 	__( 'Buscás una base sólida para crecer', 'tpo' ),
@@ -27,7 +27,7 @@ $tpo_lista = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Este servicio es ideal para vos si:', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Para quién es la web estratégica', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->
@@ -37,17 +37,21 @@ $tpo_lista = array(
 			<!-- wp:list {"className":"tpo-flechas tpo-flechas--grande"} -->
 			<ul class="wp-block-list tpo-flechas tpo-flechas--grande">
 				<?php foreach ( $tpo_lista as $tpo_item ) : ?>
-				<!-- wp:list-item --><li><?php echo esc_html( $tpo_item ); ?></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><?php echo wp_kses_post( $tpo_item ); ?></li><!-- /wp:list-item -->
 				<?php endforeach; ?>
 			</ul>
 			<!-- /wp:list -->
+
+			<!-- wp:paragraph {"className":"tpo-nota-enlace"} -->
+			<p class="tpo-nota-enlace"><?php printf( wp_kses_post( __( 'Si todavía dudás entre una sola página y una web con varias secciones, te lo explico en <a href="%s">landing page o página web</a>.', 'tpo' ) ), esc_url( home_url( '/landing-page-o-pagina-web/' ) ) ); ?></p>
+			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
 			<p><?php esc_html_e( 'Si te sentís identificado con estas situaciones, este servicio puede ser un buen punto de partida para tu proyecto.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Si tu proyecto necesita más secciones o contenido,', 'tpo' ); ?> <a href="<?php echo esc_url( home_url( '/servicios/web-con-estructura/' ) ); ?>"><?php esc_html_e( 'conocé el servicio de Web con estructura', 'tpo' ); ?></a>.</p>
+			<p><?php esc_html_e( 'Si tu proyecto necesita más secciones o contenido,', 'tpo' ); ?> <a href="<?php echo esc_url( home_url( '/pagina-web-para-empresas/' ) ); ?>"><?php esc_html_e( 'conocé el servicio de Web con estructura', 'tpo' ); ?></a>.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

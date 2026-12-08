@@ -100,3 +100,18 @@ function tpo_minutos_lectura( $post_id ) {
 
 	return max( 1, (int) ceil( $palabras / 200 ) );
 }
+
+/**
+ * Rank Math: el índice "En este artículo" de las entradas lo dibuja el tema (bloque tpo/indice),
+ * así que su prueba "usar tabla de contenidos" debe darlo por cumplido sin agregar su bloque
+ * (habría dos índices). Rank Math reconoce el índice por un plugin activo: se registra TPO Core,
+ * que va siempre junto a este tema.
+ *
+ * @param array $plugins Plugins de índice que reconoce Rank Math (ruta => nombre).
+ * @return array
+ */
+function tpo_rank_math_indice( $plugins ) {
+	$plugins['tpo-core/tpo-core.php'] = 'TPO (índice del tema)';
+	return $plugins;
+}
+add_filter( 'rank_math/researches/toc_plugins', 'tpo_rank_math_indice' );

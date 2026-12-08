@@ -19,7 +19,7 @@ $tpo_correo = 'juanpablo@tuprofesiononline.com';
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'Cómo contactar a tu desarrollador web freelance', 'tpo' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'Cómo pedir tu presupuesto de página web', 'tpo' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->
@@ -37,7 +37,7 @@ $tpo_correo = 'juanpablo@tuprofesiononline.com';
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'La forma más directa de contactar a tu desarrollador web freelance. Escribime y charlamos enseguida sobre tu proyecto; si hace falta, coordinamos una llamada para resolver dudas puntuales o mostrarte ejemplos de trabajos anteriores.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'La forma más directa de pedir tu presupuesto web. Escribime y charlamos enseguida sobre tu proyecto; si hace falta, coordinamos una llamada para resolver dudas puntuales o mostrarte ejemplos de trabajos anteriores.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->

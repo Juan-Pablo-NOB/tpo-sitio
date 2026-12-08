@@ -9,10 +9,10 @@
  */
 
 $tpo_caracts = array(
-	array( __( 'No tener web', 'tpo' ), __( 'Muchos proyectos comienzan sin una web clara, perdiendo oportunidades desde el inicio.', 'tpo' ) ),
+	array( __( 'Todavía no tenés tu primera web profesional', 'tpo' ), __( 'Muchos proyectos comienzan sin una web clara, perdiendo oportunidades desde el inicio.', 'tpo' ) ),
 	array( __( 'Web que no representa tu proyecto', 'tpo' ), __( 'A veces la web existe, pero no transmite confianza ni refleja lo que hacés.', 'tpo' ) ),
 	array( __( 'No saber por dónde empezar', 'tpo' ), __( 'Lo técnico puede generar confusión y frenar decisiones importantes.', 'tpo' ) ),
-	array( __( 'Web que no aporta al proyecto', 'tpo' ), __( 'Un sitio mal planteado no acompaña el crecimiento del proyecto.', 'tpo' ) ),
+	array( __( 'Web que no aporta al proyecto', 'tpo' ), sprintf( __( '<a href="%s">Un sitio mal planteado</a> no acompaña el crecimiento del proyecto.', 'tpo' ), esc_url( home_url( '/mejorar-tu-pagina-web/' ) ) ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"tpo-seccion tpo-seccion--alt","layout":{"type":"constrained","contentSize":"1320px"}} -->
@@ -43,7 +43,7 @@ $tpo_caracts = array(
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php echo esc_html( $tpo_c[1] ); ?></p>
+			<p><?php echo wp_kses_post( $tpo_c[1] ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

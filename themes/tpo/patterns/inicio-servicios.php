@@ -32,7 +32,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Por eso, te ofrezco dos formas de trabajar tu web según el nivel de desarrollo que necesitás.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Dos opciones de diseño web profesional, según en qué punto está tu proyecto.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -60,7 +60,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->
-			<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/servicios/web-estrategica/' ) ); ?>"><?php esc_html_e( 'Ver detalles del servicio', 'tpo' ); ?></a></p>
+			<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/pagina-web-para-emprendedores/' ) ); ?>"><?php esc_html_e( 'Ver detalles del servicio', 'tpo' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -80,7 +80,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->
-			<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/servicios/web-con-estructura/' ) ); ?>"><?php esc_html_e( 'Ver detalles del servicio', 'tpo' ); ?></a></p>
+			<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/pagina-web-para-empresas/' ) ); ?>"><?php esc_html_e( 'Ver detalles del servicio', 'tpo' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

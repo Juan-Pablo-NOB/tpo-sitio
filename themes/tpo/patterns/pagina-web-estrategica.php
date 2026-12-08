@@ -19,4 +19,5 @@
 <!-- wp:pattern {"slug":"tpo/web-estrategica-para-vos"} /-->
 <!-- wp:pattern {"slug":"tpo/web-estrategica-enfoque"} /-->
 <!-- wp:pattern {"slug":"tpo/web-estrategica-proceso"} /-->
+<!-- wp:pattern {"slug":"tpo/web-estrategica-faq"} /-->
 <!-- wp:pattern {"slug":"tpo/web-estrategica-cierre"} /-->

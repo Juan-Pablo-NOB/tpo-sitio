@@ -17,7 +17,7 @@ body {
 }
 
 /* Foco visible y consistente para teclado (WCAG 2.4.7). */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--wp--preset--color--accent);
 	outline-offset: 3px;
 	border-radius: 2px;
@@ -459,6 +459,7 @@ a {
 
 .tpo-footer__titulo {
 	margin: 0 0 12px;
+	line-height: 1.4;
 	font-family: var(--wp--preset--font-family--fira-code);
 	font-size: 0.7rem;
 	font-weight: 400;
@@ -1113,4 +1114,28 @@ body:not(.paged) .tpo-lista > li:first-child .tpo-item__titulo {
 
 .tpo-prosa .tpo-cta-interna > h2:first-child {
 	margin-top: 0;
+}
+
+/* =========================================================
+   Accesibilidad en el celular (auditoría v2)
+   ========================================================= */
+
+@media (max-width: 600px) {
+	/* Texto base de 16 px en pantallas chicas (15 px en escritorio). */
+	body {
+		--wp--preset--font-size--medium: 1rem;
+	}
+
+	/* Zonas de toque de al menos 24 px de alto (WCAG 2.5.8). */
+	.tpo-nav .wp-block-navigation-item__content,
+	.tpo-footer__lista a,
+	.tpo-footer__legales a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 24px;
+	}
+
+	.tpo-footer__lista {
+		gap: 10px;
+	}
 }

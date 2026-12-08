@@ -28,11 +28,11 @@
 		<!-- wp:group {"className":"tpo-pila tpo-revelar","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-pila tpo-revelar">
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Mi base está en la programación y el desarrollo web.', 'tpo' ); ?></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Antes de trabajar como desarrollador web freelance, construí mi base en la programación y el desarrollo web.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Me formé en estructuras HTML, maquetación con CSS y JavaScript en', 'tpo' ); ?> <span class="tpo-texto-fuerte"><?php esc_html_e( 'Educación IT (Argentina)', 'tpo' ); ?></span><?php esc_html_e( ', lo que me permitió entender cómo funciona un sitio web desde adentro.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Me formé en estructuras HTML, maquetación con CSS y JavaScript en', 'tpo' ); ?> <span class="tpo-texto-fuerte"><?php esc_html_e( 'Educación IT (Argentina)', 'tpo' ); ?></span><?php esc_html_e( ', lo que me permitió entender cómo funciona un sitio web desde adentro.', 'tpo' ); ?> <?php esc_html_e( 'Hoy desarrollo en WordPress con temas de bloques y plugins propios, escritos en PHP y JavaScript, incluido React para los bloques del editor.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

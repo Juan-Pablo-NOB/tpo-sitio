@@ -26,7 +26,7 @@ $tpo_etiquetas = array(
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'Una base bien definida para desarrollar tu web con criterio', 'tpo' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'Una página web para pymes con una base bien definida', 'tpo' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->

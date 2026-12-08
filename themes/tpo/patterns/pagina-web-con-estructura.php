@@ -18,4 +18,5 @@
 <!-- wp:pattern {"slug":"tpo/web-con-estructura-incluye"} /-->
 <!-- wp:pattern {"slug":"tpo/web-con-estructura-ideal"} /-->
 <!-- wp:pattern {"slug":"tpo/web-con-estructura-proceso"} /-->
+<!-- wp:pattern {"slug":"tpo/web-con-estructura-faq"} /-->
 <!-- wp:pattern {"slug":"tpo/web-con-estructura-cierre"} /-->

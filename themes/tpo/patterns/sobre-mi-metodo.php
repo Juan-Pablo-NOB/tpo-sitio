@@ -10,7 +10,7 @@
 
 $tpo_items = array(
 	array( __( 'Orden desde el inicio', 'tpo' ), __( 'Cada proyecto tiene un proceso claro, con pasos definidos y objetivos concretos.', 'tpo' ) ),
-	array( __( 'Base técnica sólida', 'tpo' ), __( 'Trabajo sobre la estructura, el rendimiento y la seguridad del sitio para que funcione correctamente.', 'tpo' ) ),
+	array( __( 'Base técnica sólida', 'tpo' ), __( 'Como desarrollador web freelance, trabajo sobre la estructura, el rendimiento y la seguridad del sitio para que funcione correctamente.', 'tpo' ) ),
 	array( __( 'Claridad en todo el proceso', 'tpo' ), __( 'Explico lo necesario de forma simple, sin tecnicismos ni confusiones.', 'tpo' ) ),
 	array( __( 'Acompañamiento real', 'tpo' ), __( 'Durante el desarrollo sabés qué se está haciendo y en qué etapa estamos.', 'tpo' ) ),
 );

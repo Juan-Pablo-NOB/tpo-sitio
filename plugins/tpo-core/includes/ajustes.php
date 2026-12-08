@@ -35,6 +35,10 @@ function tpo_core_ajustes_predeterminados() {
 		'nombre'            => get_bloginfo( 'name' ),
 		'descripcion'       => get_bloginfo( 'description' ),
 		'tipo_servicio'     => '',
+		'fundador'          => '',
+		'fundador_url'      => '',
+		'calle'             => '',
+		'codigo_postal'     => '',
 		'localidad'         => '',
 		'region'            => '',
 		'pais'              => '',
@@ -132,6 +136,10 @@ function tpo_core_registrar_ajustes() {
 		'nombre'            => array( 'tpo_core_negocio', __( 'Nombre del negocio', 'tpo-core' ), 'text', '' ),
 		'descripcion'       => array( 'tpo_core_negocio', __( 'Descripción', 'tpo-core' ), 'textarea', __( 'Una o dos frases sobre qué hacés.', 'tpo-core' ) ),
 		'tipo_servicio'     => array( 'tpo_core_negocio', __( 'Tipo de servicio', 'tpo-core' ), 'text', __( 'Ej.: Desarrollo de sitios web.', 'tpo-core' ) ),
+		'fundador'          => array( 'tpo_core_negocio', __( 'Nombre del fundador', 'tpo-core' ), 'text', __( 'Persona detrás del negocio. Ej.: Juan Pablo Righi.', 'tpo-core' ) ),
+		'fundador_url'      => array( 'tpo_core_negocio', __( 'Página del fundador', 'tpo-core' ), 'url', __( 'Dirección completa de la página «Sobre mí».', 'tpo-core' ) ),
+		'calle'             => array( 'tpo_core_negocio', __( 'Calle y número', 'tpo-core' ), 'text', __( 'Solo si atendés en un local. Vacío: se publica como empresa sin dirección física (lo correcto si trabajás desde casa).', 'tpo-core' ) ),
+		'codigo_postal'     => array( 'tpo_core_negocio', __( 'Código postal', 'tpo-core' ), 'text', '' ),
 		'localidad'         => array( 'tpo_core_negocio', __( 'Localidad', 'tpo-core' ), 'text', '' ),
 		'region'            => array( 'tpo_core_negocio', __( 'Provincia o región', 'tpo-core' ), 'text', '' ),
 		'pais'              => array( 'tpo_core_negocio', __( 'País', 'tpo-core' ), 'text', __( 'Código de dos letras: ES, AR, MX…', 'tpo-core' ) ),
@@ -257,10 +265,11 @@ function tpo_core_sanitizar_ajustes( $entrada ) {
 	$salida['whatsapp_flotante'] = ! empty( $entrada['whatsapp_flotante'] );
 	$salida['schema_activo']     = ! empty( $entrada['schema_activo'] );
 
-	foreach ( array( 'nombre', 'tipo_servicio', 'localidad', 'region' ) as $clave ) {
+	foreach ( array( 'nombre', 'tipo_servicio', 'fundador', 'calle', 'codigo_postal', 'localidad', 'region' ) as $clave ) {
 		$salida[ $clave ] = sanitize_text_field( $entrada[ $clave ] ?? '' );
 	}
-	$salida['descripcion'] = sanitize_textarea_field( $entrada['descripcion'] ?? '' );
+	$salida['descripcion']  = sanitize_textarea_field( $entrada['descripcion'] ?? '' );
+	$salida['fundador_url'] = esc_url_raw( $entrada['fundador_url'] ?? '', array( 'http', 'https' ) );
 
 	$pais           = strtoupper( sanitize_text_field( $entrada['pais'] ?? '' ) );
 	$salida['pais'] = preg_match( '/^[A-Z]{2}$/', $pais ) ? $pais : '';

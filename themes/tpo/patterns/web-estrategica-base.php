@@ -54,7 +54,7 @@ $tpo_lista = array(
 			<!-- /wp:list -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'La idea es que tu web te ayude desde el primer momento, sin complicaciones técnicas y con una base sólida para crecer.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Funciona igual como página web para autónomos o para un emprendimiento: la idea es que te ayude desde el primer momento, sin complicaciones técnicas y con una base sólida para crecer.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

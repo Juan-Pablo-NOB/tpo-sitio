@@ -11,7 +11,7 @@
 $tpo_pasos = array(
 	array( __( 'Diagnóstico', 'tpo' ), __( 'Antes de tocar una sola línea de código, conversamos sobre tu negocio: qué información necesitás mostrar, cómo está organizada hoy y qué objetivo tiene que cumplir tu web con estructura. Con esa información armo una propuesta concreta de secciones, jerarquía de contenido y prioridades, para que cada parte del sitio tenga un propósito claro. Si querés arrancar con esta etapa, agendamos una charla inicial.', 'tpo' ) ),
 	array( __( 'Diseño', 'tpo' ), __( 'Traduzco esa estructura en un diseño visual claro, pensado para que cada sección se entienda de un vistazo y guíe al visitante hacia el contacto. Cuido la jerarquía tipográfica, los espacios en blanco y la coherencia con tu marca, evitando sumar elementos que no aporten a la experiencia. El resultado es una interfaz ordenada, coherente y fácil de recorrer.', 'tpo' ) ),
-	array( __( 'Desarrollo', 'tpo' ), __( 'Construyo el sitio con código personalizado sobre WordPress, priorizando velocidad de carga, seguridad y buenas prácticas técnicas desde la base. Cada sección queda maquetada para que la navegación funcione igual de bien en computadora, tablet y celular. También configuro lo básico de SEO técnico para que Google pueda leer e indexar correctamente cada página.', 'tpo' ) ),
+	array( __( 'Desarrollo', 'tpo' ), sprintf( __( 'Construyo el sitio con código personalizado sobre WordPress, priorizando <a href="%s">velocidad de carga</a>, seguridad y buenas prácticas técnicas desde la base. Cada sección queda maquetada para que la navegación funcione igual de bien en computadora, tablet y celular. También configuro lo básico de SEO técnico para que Google pueda leer e indexar correctamente cada página.', 'tpo' ), esc_url( home_url( '/velocidad-web-pierde-clientes/' ) ) ) ),
 	array( __( 'Publicación y soporte', 'tpo' ), __( 'Publico el sitio en un hosting confiable —trabajo con Hostinger— y reviso que todo funcione correctamente antes de la entrega: enlaces, formularios y velocidad de carga. Después del lanzamiento te acompaño para resolver dudas, hacer ajustes y asegurarnos de que la web siga funcionando como corresponde con el tiempo.', 'tpo' ) ),
 );
 ?>
@@ -47,7 +47,7 @@ $tpo_pasos = array(
 					<!-- /wp:heading -->
 
 					<!-- wp:paragraph -->
-					<p><?php echo esc_html( $tpo_paso[1] ); ?></p>
+					<p><?php echo wp_kses_post( $tpo_paso[1] ); ?></p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:group -->

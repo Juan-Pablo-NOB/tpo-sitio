@@ -30,15 +30,15 @@
 
 		<!-- wp:group {"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
-			<!-- wp:heading {"level":2,"className":"tpo-footer__titulo"} -->
-			<h2 class="wp-block-heading tpo-footer__titulo"><?php esc_html_e( 'Servicios', 'tpo' ); ?></h2>
-			<!-- /wp:heading -->
+			<!-- wp:paragraph {"className":"tpo-footer__titulo"} -->
+			<p class="tpo-footer__titulo"><?php esc_html_e( 'Servicios', 'tpo' ); ?></p>
+			<!-- /wp:paragraph -->
 
 			<!-- wp:list {"className":"tpo-footer__lista"} -->
 			<ul class="wp-block-list tpo-footer__lista">
-				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/servicios/' ) ); ?>"><?php esc_html_e( 'Servicios', 'tpo' ); ?></a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/servicios/web-estrategica/' ) ); ?>"><?php esc_html_e( 'Web estratégica', 'tpo' ); ?></a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/servicios/web-con-estructura/' ) ); ?>"><?php esc_html_e( 'Web con estructura', 'tpo' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/servicios-de-diseno-web/' ) ); ?>"><?php esc_html_e( 'Servicios', 'tpo' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/pagina-web-para-emprendedores/' ) ); ?>"><?php esc_html_e( 'Web estratégica', 'tpo' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/pagina-web-para-empresas/' ) ); ?>"><?php esc_html_e( 'Web con estructura', 'tpo' ); ?></a></li><!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
 		</div>
@@ -46,15 +46,15 @@
 
 		<!-- wp:group {"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
-			<!-- wp:heading {"level":2,"className":"tpo-footer__titulo"} -->
-			<h2 class="wp-block-heading tpo-footer__titulo"><?php esc_html_e( 'Sitio', 'tpo' ); ?></h2>
-			<!-- /wp:heading -->
+			<!-- wp:paragraph {"className":"tpo-footer__titulo"} -->
+			<p class="tpo-footer__titulo"><?php esc_html_e( 'Sitio', 'tpo' ); ?></p>
+			<!-- /wp:paragraph -->
 
 			<!-- wp:list {"className":"tpo-footer__lista"} -->
 			<ul class="wp-block-list tpo-footer__lista">
-				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/sobre-mi/' ) ); ?>"><?php esc_html_e( 'Sobre mí', 'tpo' ); ?></a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/contactos/' ) ); ?>"><?php esc_html_e( 'Contactos', 'tpo' ); ?></a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'tpo' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/desarrollador-web-freelance/' ) ); ?>"><?php esc_html_e( 'Sobre mí', 'tpo' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/presupuesto-de-pagina-web/' ) ); ?>"><?php esc_html_e( 'Contactos', 'tpo' ); ?></a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="<?php echo esc_url( home_url( '/blog-de-diseno-web/' ) ); ?>"><?php esc_html_e( 'Blog', 'tpo' ); ?></a></li><!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
 		</div>
@@ -62,9 +62,9 @@
 
 		<!-- wp:group {"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
-			<!-- wp:heading {"level":2,"className":"tpo-footer__titulo"} -->
-			<h2 class="wp-block-heading tpo-footer__titulo"><?php esc_html_e( 'Redes', 'tpo' ); ?></h2>
-			<!-- /wp:heading -->
+			<!-- wp:paragraph {"className":"tpo-footer__titulo"} -->
+			<p class="tpo-footer__titulo"><?php esc_html_e( 'Redes', 'tpo' ); ?></p>
+			<!-- /wp:paragraph -->
 
 			<!-- wp:list {"className":"tpo-footer__lista"} -->
 			<ul class="wp-block-list tpo-footer__lista">

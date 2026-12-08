@@ -16,17 +16,17 @@
 		<!-- wp:group {"className":"tpo-hero__texto tpo-revelar","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-hero__texto tpo-revelar">
 			<!-- wp:paragraph {"className":"tpo-etiqueta"} -->
-			<p class="tpo-etiqueta"><a href="<?php echo esc_url( home_url( '/servicios/' ) ); ?>"><?php esc_html_e( 'Servicios', 'tpo' ); ?></a> / <?php esc_html_e( 'Web con estructura', 'tpo' ); ?></p>
+			<p class="tpo-etiqueta"><a href="<?php echo esc_url( home_url( '/servicios-de-diseno-web/' ) ); ?>"><?php esc_html_e( 'Servicios', 'tpo' ); ?></a> / <?php esc_html_e( 'Web con estructura', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":1} -->
-			<h1 class="wp-block-heading"><?php esc_html_e( 'Una web con estructura para organizar todo tu contenido y', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'facilitar el contacto', 'tpo' ); ?></mark></h1>
+			<h1 class="wp-block-heading"><?php esc_html_e( 'Web con estructura: la página web para empresas', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'con mucho para contar', 'tpo' ); ?></mark></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:group {"className":"tpo-hero__bajada","layout":{"type":"default"}} -->
 			<div class="wp-block-group tpo-hero__bajada">
 				<!-- wp:paragraph -->
-				<p><?php esc_html_e( 'Una web con estructura es la base que necesitás si buscás organizar más contenido, dar una imagen más sólida y generar más contactos.', 'tpo' ); ?></p>
+				<p><?php esc_html_e( 'Una web con estructura es la página web para empresas y profesionales que ofrecen varios servicios: ordena más contenido, da una imagen más sólida y genera más contactos.', 'tpo' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

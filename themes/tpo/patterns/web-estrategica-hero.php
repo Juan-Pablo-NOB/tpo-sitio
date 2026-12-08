@@ -16,17 +16,17 @@
 		<!-- wp:group {"className":"tpo-hero__texto tpo-revelar","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-hero__texto tpo-revelar">
 			<!-- wp:paragraph {"className":"tpo-etiqueta"} -->
-			<p class="tpo-etiqueta"><a href="<?php echo esc_url( home_url( '/servicios/' ) ); ?>"><?php esc_html_e( 'Servicios', 'tpo' ); ?></a> / <?php esc_html_e( 'Web estratégica', 'tpo' ); ?></p>
+			<p class="tpo-etiqueta"><a href="<?php echo esc_url( home_url( '/servicios-de-diseno-web/' ) ); ?>"><?php esc_html_e( 'Servicios', 'tpo' ); ?></a> / <?php esc_html_e( 'Web estratégica', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":1} -->
-			<h1 class="wp-block-heading"><?php esc_html_e( 'Web estratégica para mostrar lo importante y', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'generar contactos', 'tpo' ); ?></mark></h1>
+			<h1 class="wp-block-heading"><?php esc_html_e( 'Web estratégica: la página web para emprendedores que', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'muestra lo importante', 'tpo' ); ?></mark></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:group {"className":"tpo-hero__bajada","layout":{"type":"default"}} -->
 			<div class="wp-block-group tpo-hero__bajada">
 				<!-- wp:paragraph -->
-				<p><?php esc_html_e( 'Una web estratégica cumple un rol clave: mostrar los servicios que brindás de forma clara y ordenada para generar confianza y facilitar el contacto.', 'tpo' ); ?></p>
+				<p><?php esc_html_e( 'La web estratégica es una página web para emprendedores y proyectos que recién arrancan: muestra los servicios que brindás de forma clara y ordenada, genera confianza y facilita el contacto.', 'tpo' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

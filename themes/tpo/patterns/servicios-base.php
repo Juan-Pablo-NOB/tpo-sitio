@@ -30,7 +30,7 @@ $tpo_base = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Más allá del tipo de web, hay una base que siempre está', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Todos mis servicios de diseño web incluyen la misma base', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->

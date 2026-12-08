@@ -9,8 +9,8 @@
  */
 
 $tpo_rutas = array(
-	array( __( 'Si necesitás empezar a mostrar tu servicio de forma clara y generar consultas', 'tpo' ), __( 'Web estratégica', 'tpo' ), '/servicios/web-estrategica/' ),
-	array( __( 'Si necesitás una presencia más desarrollada, con más contenido y mejor posicionamiento', 'tpo' ), __( 'Web con estructura', 'tpo' ), '/servicios/web-con-estructura/' ),
+	array( __( 'Si necesitás empezar a mostrar tu servicio de forma clara y generar consultas', 'tpo' ), __( 'Web estratégica', 'tpo' ), '/pagina-web-para-emprendedores/' ),
+	array( __( 'Si necesitás una presencia más desarrollada, con más contenido y mejor posicionamiento', 'tpo' ), __( 'Web con estructura', 'tpo' ), '/pagina-web-para-empresas/' ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"tpo-seccion tpo-seccion--alt","layout":{"type":"constrained","contentSize":"1320px"}} -->

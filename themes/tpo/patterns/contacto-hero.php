@@ -20,13 +20,13 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":1} -->
-			<h1 class="wp-block-heading"><?php esc_html_e( 'Contacto', 'tpo' ); ?></h1>
+			<h1 class="wp-block-heading"><?php esc_html_e( 'Contacto y', 'tpo' ); ?> <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'presupuesto de página web', 'tpo' ); ?></mark></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:group {"className":"tpo-hero__bajada","layout":{"type":"default"}} -->
 			<div class="wp-block-group tpo-hero__bajada">
 				<!-- wp:paragraph -->
-				<p><strong><?php esc_html_e( 'Este es tu contacto directo con un desarrollador web freelance: contame tu proyecto y veamos si puedo ayudarte, sin ningún compromiso.', 'tpo' ); ?></strong></p>
+				<p><strong><?php esc_html_e( 'Contame tu proyecto y te preparo un presupuesto de página web sin compromiso.', 'tpo' ); ?></strong></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->

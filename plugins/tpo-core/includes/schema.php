@@ -1,10 +1,11 @@
 <?php
 /**
- * Datos estructurados del negocio (ProfessionalService) en la portada.
+ * Datos estructurados del negocio (ProfessionalService u Organization) y de cada servicio.
  *
  * Los datos salen de Ajustes → TPO Core. Con Rank Math activo se suman a su grafo
- * (filtro rank_math/json_ld): un solo bloque JSON-LD, sin repetir la Organization que
- * Rank Math ya publica. Sin Rank Math se imprimen aparte.
+ * (filtro rank_math/json_ld): un solo bloque JSON-LD. Si el negocio es Organization, los
+ * datos se agregan a la Organization que Rank Math ya publica, en lugar de repetirla.
+ * Sin Rank Math se imprimen aparte.
  *
  * @package TPO_Core
  */
@@ -12,6 +13,77 @@
 // Evita el acceso directo al archivo.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+/**
+ * Fundador como persona propia (nombre y página), o vacío si no está cargado.
+ *
+ * @return array
+ */
+function tpo_core_nodo_fundador() {
+	$ajustes = tpo_core_ajuste();
+	if ( '' === $ajustes['fundador'] ) {
+		return array();
+	}
+
+	return array_filter(
+		array(
+			'@type' => 'Person',
+			'@id'   => home_url( '/' ) . '#fundador',
+			'name'  => $ajustes['fundador'],
+			'url'   => $ajustes['fundador_url'],
+		)
+	);
+}
+
+/**
+ * Servicio de la página actual: la línea de Ajustes → Servicios cuya dirección coincide.
+ *
+ * @return array Nodo Service, o vacío si la página no es de servicio.
+ */
+function tpo_core_nodo_servicio_pagina() {
+	if ( ! is_page() ) {
+		return array();
+	}
+
+	$actual  = untrailingslashit( (string) get_permalink() );
+	$ajustes = tpo_core_ajuste();
+
+	foreach ( tpo_core_lineas( $ajustes['servicios'] ) as $linea ) {
+		$partes = array_map( 'trim', explode( '|', $linea ) );
+		if ( empty( $partes[2] ) || untrailingslashit( $partes[2] ) !== $actual ) {
+			continue;
+		}
+
+		$nodo = array(
+			'@type'       => 'Service',
+			'@id'         => get_permalink() . '#service',
+			'name'        => $partes[0],
+			'description' => $partes[1] ?? '',
+			'url'         => get_permalink(),
+			'serviceType' => $ajustes['tipo_servicio'],
+		);
+
+		$areas = tpo_core_lineas( $ajustes['areas'] );
+		if ( $areas ) {
+			$nodo['areaServed'] = array_map(
+				static fn( $pais ) => array(
+					'@type' => 'Country',
+					'name'  => $pais,
+				),
+				$areas
+			);
+		}
+
+		/**
+		 * Permite ajustar el nodo de servicio sin tocar el plugin.
+		 *
+		 * @param array $nodo Datos del Service.
+		 */
+		return apply_filters( 'tpo_core_schema_servicio_pagina', array_filter( $nodo ) );
+	}
+
+	return array();
 }
 
 /**
@@ -23,20 +95,27 @@ function tpo_core_nodo_servicio() {
 	$ajustes = tpo_core_ajuste();
 	$inicio  = home_url( '/' );
 
+	// Con calle: negocio local (ProfessionalService). Sin calle (trabajo desde casa o remoto):
+	// Organization, porque Google exige la calle a todo LocalBusiness y marcaría el dato como inválido.
+	$es_local = '' !== $ajustes['calle'];
+
 	$nodo = array(
-		'@type'       => 'ProfessionalService',
+		'@type'       => $es_local ? 'ProfessionalService' : 'Organization',
 		'@id'         => $inicio . '#servicio',
 		'name'        => $ajustes['nombre'] ? $ajustes['nombre'] : get_bloginfo( 'name' ),
 		'url'         => $inicio,
 		'description' => $ajustes['descripcion'],
-		'serviceType' => $ajustes['tipo_servicio'],
+		// serviceType solo existe en los negocios locales; en Organization no es válido.
+		'serviceType' => $es_local ? $ajustes['tipo_servicio'] : '',
 		'telephone'   => $ajustes['whatsapp'] ? '+' . $ajustes['whatsapp'] : '',
 		'email'       => $ajustes['correo'],
-		'founder'     => array( '@id' => $inicio . '#person' ),
+		'founder'     => tpo_core_nodo_fundador(),
 	);
 
 	$direccion = array_filter(
 		array(
+			'streetAddress'   => $ajustes['calle'],
+			'postalCode'      => $ajustes['codigo_postal'],
 			'addressLocality' => $ajustes['localidad'],
 			'addressRegion'   => $ajustes['region'],
 			'addressCountry'  => $ajustes['pais'],
@@ -92,8 +171,8 @@ function tpo_core_nodo_servicio() {
 		$nodo['image'] = $logo;
 	}
 
-	// Quita los textos vacíos (descripción, teléfono…) para no publicar campos en blanco.
-	$nodo = array_filter( $nodo, static fn( $valor ) => '' !== $valor );
+	// Quita los textos y listas vacíos para no publicar campos en blanco.
+	$nodo = array_filter( $nodo, static fn( $valor ) => '' !== $valor && array() !== $valor );
 
 	/**
 	 * Permite ajustar el nodo sin tocar el plugin.
@@ -110,9 +189,49 @@ function tpo_core_nodo_servicio() {
  * @return array
  */
 function tpo_core_schema_rank_math( $datos ) {
-	if ( is_front_page() && tpo_core_ajuste( 'schema_activo' ) ) {
-		$datos['ProfessionalService'] = tpo_core_nodo_servicio();
+	if ( ! tpo_core_ajuste( 'schema_activo' ) ) {
+		return $datos;
 	}
+
+	$inicio  = home_url( '/' );
+	$editora = $datos['publisher'] ?? array();
+	$es_org  = isset( $editora['@type'] ) && in_array( 'Organization', (array) $editora['@type'], true );
+
+	if ( is_front_page() ) {
+		$nodo = tpo_core_nodo_servicio();
+
+		if ( 'Organization' === $nodo['@type'] && $es_org ) {
+			// Completa la Organization de Rank Math (mismo @id) en lugar de publicar otra.
+			unset( $nodo['@id'], $nodo['@type'] );
+			$datos['publisher'] = array_merge( $editora, $nodo );
+		} else {
+			$datos['ProfessionalService'] = $nodo;
+		}
+	}
+
+	$servicio = tpo_core_nodo_servicio_pagina();
+	if ( $servicio ) {
+		// El prestador es la Organization de Rank Math si existe; si no, el nodo propio.
+		$servicio['provider'] = array( '@id' => $es_org && ! empty( $editora['@id'] ) ? $editora['@id'] : $inicio . '#servicio' );
+
+		// Si la página ya tiene un Service cargado en Rank Math, se completa ese (solo los datos
+		// que le faltan) en lugar de publicar un segundo Service.
+		$existente = null;
+		foreach ( $datos as $clave => $nodo ) {
+			if ( is_array( $nodo ) && isset( $nodo['@type'] ) && in_array( 'Service', (array) $nodo['@type'], true ) ) {
+				$existente = $clave;
+				break;
+			}
+		}
+
+		if ( null !== $existente ) {
+			unset( $servicio['@id'], $servicio['@type'], $servicio['name'], $servicio['description'], $servicio['serviceType'] );
+			$datos[ $existente ] = array_merge( $servicio, $datos[ $existente ] );
+		} else {
+			$datos['TPOServicio'] = $servicio;
+		}
+	}
+
 	return $datos;
 }
 add_filter( 'rank_math/json_ld', 'tpo_core_schema_rank_math', 99 );
@@ -126,7 +245,6 @@ function tpo_core_schema_sin_rank_math() {
 	}
 
 	$nodo = array_merge( array( '@context' => 'https://schema.org' ), tpo_core_nodo_servicio() );
-	unset( $nodo['founder'] ); // Sin Rank Math no existe el nodo #person al que apunta.
 
 	printf(
 		'<script type="application/ld+json">%s</script>' . "\n",

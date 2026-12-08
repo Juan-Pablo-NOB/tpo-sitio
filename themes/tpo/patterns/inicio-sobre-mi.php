@@ -26,7 +26,7 @@ $tpo_foto_url = $tpo_foto_id ? wp_get_attachment_image_url( $tpo_foto_id, 'large
 	<div class="wp-block-group tpo-yo">
 		<?php if ( $tpo_foto_url ) : ?>
 		<!-- wp:image {"id":<?php echo (int) $tpo_foto_id; ?>,"sizeSlug":"large","linkDestination":"none","className":"tpo-retrato tpo-revelar"} -->
-		<figure class="wp-block-image size-large tpo-retrato tpo-revelar"><img src="<?php echo esc_url( $tpo_foto_url ); ?>" alt="<?php esc_attr_e( 'Juan Pablo Righi, desarrollador web freelance', 'tpo' ); ?>" class="wp-image-<?php echo (int) $tpo_foto_id; ?>"/><figcaption class="wp-element-caption"><?php esc_html_e( 'Juan Pablo · Desarrollador web freelance', 'tpo' ); ?></figcaption></figure>
+		<figure class="wp-block-image size-large tpo-retrato tpo-revelar"><img src="<?php echo esc_url( $tpo_foto_url ); ?>" loading="lazy" decoding="async" fetchpriority="low" alt="<?php esc_attr_e( 'Juan Pablo Righi, desarrollador web freelance', 'tpo' ); ?>" class="wp-image-<?php echo (int) $tpo_foto_id; ?>"/><figcaption class="wp-element-caption"><?php esc_html_e( 'Detrás de cada sitio hay una persona que entiende tu negocio.', 'tpo' ); ?></figcaption></figure>
 		<!-- /wp:image -->
 		<?php endif; ?>
 
@@ -37,15 +37,15 @@ $tpo_foto_url = $tpo_foto_id ? wp_get_attachment_image_url( $tpo_foto_id, 'large
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"className":"tpo-yo__titulo"} -->
-			<h2 class="wp-block-heading tpo-yo__titulo"><?php esc_html_e( 'Soy Juan Pablo, desarrollo sitios webs claros, funcionales y pensados para tu negocio', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading tpo-yo__titulo"><?php esc_html_e( 'Soy Juan Pablo, desarrollador web freelance', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Mi forma de trabajar se basa en el orden, la claridad y el acompañamiento. Me encargo de la parte técnica y te explico cada paso en un lenguaje simple, para que entiendas cómo funciona tu sitio y puedas gestionarlo con tranquilidad.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Mi forma de trabajar en diseño web profesional se basa en el orden, la claridad y el acompañamiento.', 'tpo' ); ?> <?php esc_html_e( 'Trabajo como desarrollador web freelance desde 2024, con clientes en España y Argentina.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->
-			<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/sobre-mi/' ) ); ?>"><?php esc_html_e( 'Conocé más sobre mi forma de trabajar', 'tpo' ); ?></a></p>
+			<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/desarrollador-web-freelance/' ) ); ?>"><?php esc_html_e( 'Conocé más sobre mí como desarrollador web freelance', 'tpo' ); ?></a></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:group {"className":"tpo-cifra","layout":{"type":"default"}} -->

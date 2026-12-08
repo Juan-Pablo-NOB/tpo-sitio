@@ -20,7 +20,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Un primer contacto simple', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Un presupuesto a medida y sin compromiso', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->
@@ -28,7 +28,7 @@
 		<!-- wp:group {"className":"tpo-pila tpo-revelar","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-pila tpo-revelar">
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Escribirme no implica ningún compromiso.', 'tpo' ); ?></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Pedir un presupuesto de diseño web no implica ningún compromiso.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
@@ -37,6 +37,10 @@
 
 			<!-- wp:paragraph -->
 			<p><?php esc_html_e( 'No hace falta que tengas el proyecto definido al 100%: podemos partir de una idea general e ir ordenando los detalles juntos a medida que avanzamos.', 'tpo' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph -->
+			<p><?php printf( wp_kses_post( __( 'Cada presupuesto de página web es a medida: depende de <a href="%s">cuántas secciones necesitás</a>, del contenido que ya tenés y de funciones extra, como reservas o formularios. Por eso primero escucho el proyecto y después te paso el número.', 'tpo' ) ), esc_url( home_url( '/servicios-de-diseno-web/' ) ) ); ?></p>
 			<!-- /wp:paragraph -->
 
 		</div>

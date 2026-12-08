@@ -20,7 +20,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Pensada para dar el primer paso con seguridad', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Una página web para emprendedores que están dando el primer paso', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->
@@ -42,5 +42,8 @@
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
+	<!-- wp:image {"sizeSlug":"full","linkDestination":"none","align":"wide","className":"tpo-placa tpo-revelar"} -->
+	<figure class="wp-block-image alignwide size-full tpo-placa tpo-revelar"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/pagina-web-para-emprendedores.webp' ) ); ?>" alt="<?php esc_attr_e( 'Página web para emprendedores: esquema de una sola página con mensaje, servicios, confianza y contacto', 'tpo' ); ?>" width="1600" height="1000" loading="lazy" decoding="async"/></figure>
+	<!-- /wp:image -->
 </section>
 <!-- /wp:group -->

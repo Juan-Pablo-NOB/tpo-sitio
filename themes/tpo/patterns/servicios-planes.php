@@ -17,7 +17,7 @@ $tpo_planes = array(
 		'resuelve' => array( __( 'Falta de claridad al comunicar lo que hacés', 'tpo' ), __( 'Información desordenada o poco enfocada', 'tpo' ), __( 'Dificultad para generar consultas', 'tpo' ) ),
 		'como'     => array( __( 'Estructura enfocada en lo esencial', 'tpo' ), __( 'Información organizada por prioridad', 'tpo' ), __( 'Mensajes claros y directos', 'tpo' ), __( 'Recorrido simple para el usuario', 'tpo' ), __( 'Preparada para facilitar el contacto', 'tpo' ) ),
 		'obtenes'  => __( 'Una web profesional, clara y funcional, donde lo importante se entiende rápido y donde el usuario sabe qué hacer: contactarte.', 'tpo' ),
-		'url'      => '/servicios/web-estrategica/',
+		'url'      => '/pagina-web-para-emprendedores/',
 	),
 	array(
 		'num'      => '(02)',
@@ -27,7 +27,7 @@ $tpo_planes = array(
 		'resuelve' => array( __( 'Necesidad de mostrar más contenido', 'tpo' ), __( 'Falta de estructura en webs más grandes', 'tpo' ), __( 'Dificultad para transmitir confianza y profesionalidad', 'tpo' ) ),
 		'como'     => array( __( 'Múltiples secciones bien organizadas', 'tpo' ), __( 'Desarrollo más profundo del contenido', 'tpo' ), __( 'Mejor jerarquía de la información', 'tpo' ), __( 'Estructura pensada para escalar', 'tpo' ), __( 'Preparada para facilitar el contacto', 'tpo' ) ),
 		'obtenes'  => __( 'Una web más completa a nivel estratégico, preparada para acompañar el crecimiento de tu negocio y mejorar cómo te perciben.', 'tpo' ),
-		'url'      => '/servicios/web-con-estructura/',
+		'url'      => '/pagina-web-para-empresas/',
 	),
 );
 ?>
@@ -42,7 +42,7 @@ $tpo_planes = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Elegí entre nuestros servicios de desarrollo web según tu tipo de proyecto', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Elegí entre mis servicios de diseño web según tu proyecto', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->

@@ -226,3 +226,31 @@ function tpo_core_scripts_admin( $pantalla ) {
 	);
 }
 add_action( 'admin_enqueue_scripts', 'tpo_core_scripts_admin' );
+
+/**
+ * Texto alternativo de la captura de un proyecto: el cargado en Medios.
+ * Si está vacío devuelve cadena vacía (imagen decorativa: el nombre del proyecto ya está al lado).
+ *
+ * @param WP_Post|int $proyecto Proyecto.
+ * @return string
+ */
+function tpo_core_alt_captura( $proyecto ) {
+	$id = get_post_thumbnail_id( $proyecto );
+	return $id ? trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) : '';
+}
+
+/**
+ * Indica si la dirección de un proyecto es del propio sitio (por ejemplo, un caso de estudio):
+ * esos enlaces se abren en la misma pestaña.
+ *
+ * @param string $url Dirección del proyecto.
+ * @return bool
+ */
+function tpo_core_es_interna( $url ) {
+	$host = wp_parse_url( (string) $url, PHP_URL_HOST );
+	if ( ! $host ) {
+		return '' !== (string) $url; // Ruta relativa: es del sitio.
+	}
+	$propio = wp_parse_url( home_url(), PHP_URL_HOST );
+	return preg_replace( '#^www\.#', '', strtolower( $host ) ) === preg_replace( '#^www\.#', '', strtolower( (string) $propio ) );
+}

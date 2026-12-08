@@ -28,7 +28,17 @@
 		<!-- wp:group {"className":"tpo-cabecera__intro","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-cabecera__intro">
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Trabajé con estudios jurídicos, empresas de servicios y contratistas de Argentina y España. Rubros distintos, objetivos distintos y en cada caso una web construida para que funcione de verdad.', 'tpo' ); ?></p>
+			<p>
+			<?php
+			echo wp_kses_post(
+				sprintf(
+					/* translators: %s: URL del caso de estudio. */
+					__( 'Desarrollé webs para estudios jurídicos, empresas de servicios, reformas y gastronomía de Argentina y España. Rubros distintos, objetivos distintos y en cada caso una web construida para que funcione de verdad. Y si querés ver un proyecto completo, de punta a punta, mirá el <a href="%s">caso de estudio de mi propia web</a>.', 'tpo' ),
+					esc_url( home_url( '/caso-de-estudio-wordpress/' ) )
+				)
+			);
+			?>
+			</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

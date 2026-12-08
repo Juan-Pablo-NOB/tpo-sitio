@@ -28,7 +28,7 @@
 		<!-- wp:group {"className":"tpo-pila tpo-revelar","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-pila tpo-revelar">
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'La idea no es hacer una web por salir del paso.', 'tpo' ); ?></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'La idea no es hacer una página web para emprendedores por salir del paso.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

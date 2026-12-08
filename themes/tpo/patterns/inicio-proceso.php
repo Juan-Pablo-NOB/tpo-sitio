@@ -31,7 +31,7 @@ $tpo_pasos = array(
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Para que no tengas que preocuparte por nada técnico, todo está pensado para que el proceso sea sencillo y acompañado en cada paso.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Para que no tengas que preocuparte por nada técnico, el diseño de páginas web está pensado para que el proceso sea sencillo y acompañado en cada paso.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

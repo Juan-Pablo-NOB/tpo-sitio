@@ -9,9 +9,9 @@
  */
 
 $tpo_si = array(
-	__( 'Tenés varios servicios o líneas de trabajo', 'tpo' ),
-	__( 'Necesitás una estructura más clara y organizada', 'tpo' ),
-	__( 'Querés transmitir orden y confianza', 'tpo' ),
+	__( 'Tenés una pyme o un estudio con varios servicios o líneas de trabajo', 'tpo' ),
+	sprintf( __( 'Necesitás una <a href="%s">estructura más clara</a> y organizada', 'tpo' ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ),
+	__( 'Querés una web corporativa que transmita orden y confianza', 'tpo' ),
 	__( 'Necesitás un sitio fácil de usar', 'tpo' ),
 	__( 'Buscás una base preparada para crecer', 'tpo' ),
 );
@@ -32,13 +32,13 @@ $tpo_no = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"className":"tpo-h2-medio"} -->
-			<h2 class="wp-block-heading tpo-h2-medio"><?php esc_html_e( 'Este servicio es ideal para vos si:', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading tpo-h2-medio"><?php esc_html_e( 'Para quién es la web con estructura', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:list {"className":"tpo-flechas"} -->
 			<ul class="wp-block-list tpo-flechas">
 				<?php foreach ( $tpo_si as $tpo_item ) : ?>
-				<!-- wp:list-item --><li><?php echo esc_html( $tpo_item ); ?></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><?php echo wp_kses_post( $tpo_item ); ?></li><!-- /wp:list-item -->
 				<?php endforeach; ?>
 			</ul>
 			<!-- /wp:list -->
@@ -52,19 +52,19 @@ $tpo_no = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"className":"tpo-h2-medio"} -->
-			<h2 class="wp-block-heading tpo-h2-medio"><?php esc_html_e( 'No es la mejor opción si:', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading tpo-h2-medio"><?php esc_html_e( 'Cuándo no es la mejor opción', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:list {"className":"tpo-flechas tpo-flechas--no"} -->
 			<ul class="wp-block-list tpo-flechas tpo-flechas--no">
 				<?php foreach ( $tpo_no as $tpo_item ) : ?>
-				<!-- wp:list-item --><li><?php echo esc_html( $tpo_item ); ?></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><?php echo wp_kses_post( $tpo_item ); ?></li><!-- /wp:list-item -->
 				<?php endforeach; ?>
 			</ul>
 			<!-- /wp:list -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'En ese caso, una', 'tpo' ); ?> <a href="<?php echo esc_url( home_url( '/servicios/web-estrategica/' ) ); ?>"><?php esc_html_e( 'Web estratégica', 'tpo' ); ?></a> <?php esc_html_e( 'es más adecuada.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'En ese caso, una', 'tpo' ); ?> <a href="<?php echo esc_url( home_url( '/pagina-web-para-emprendedores/' ) ); ?>"><?php esc_html_e( 'Web estratégica', 'tpo' ); ?></a> <?php esc_html_e( 'es más adecuada.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

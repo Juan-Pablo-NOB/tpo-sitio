@@ -26,7 +26,7 @@ $tpo_caracts = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'La clave del desarrollo de sitios web profesionales: que funcione', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Diseño web en WordPress pensado para conseguir clientes', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 		</div>
 		<!-- /wp:group -->
@@ -42,7 +42,7 @@ $tpo_caracts = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Creo webs pensadas para ser claras, rápidas y útiles desde el primer momento.', 'tpo' ); ?></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Creo páginas web profesionales pensadas para ser claras, rápidas y útiles desde el primer momento.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

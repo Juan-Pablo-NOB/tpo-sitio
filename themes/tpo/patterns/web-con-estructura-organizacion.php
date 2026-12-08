@@ -24,7 +24,7 @@ $tpo_caracts = array(
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'Una web con la información bien estructurada y organizada, facilita decisiones', 'tpo' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'Una página web para empresas con la información en su lugar facilita decidir', 'tpo' ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph -->
