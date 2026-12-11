@@ -14,6 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Índice de contenidos y tiempo de lectura de las entradas.
 require_once get_theme_file_path( 'inc/entradas.php' );
+require_once get_theme_file_path( 'inc/faq.php' );
+require_once get_theme_file_path( 'inc/schema-paginas.php' );
 
 /**
  * Versión de un archivo del tema según su fecha de modificación.

@@ -8,13 +8,7 @@
  * @package TPO
  */
 
-$tpo_preguntas = array(
-	array( __( '¿Qué necesito para empezar el proyecto?', 'tpo' ), __( 'Una vez confirmado el proyecto, te envío por correo la información necesaria para comenzar: contenidos, imágenes y datos básicos del sitio. El desarrollo empieza cuando recibo ese material y el pago inicial.', 'tpo' ) ),
-	array( __( '¿Cuánto tiempo tarda el desarrollo?', 'tpo' ), __( 'Depende del servicio. Las páginas web profesionales que hago tienen dos plazos: la web estratégica está lista en 7 a 10 días hábiles y la web con estructura, en 20 a 24, contados desde que recibo todo el material.', 'tpo' ) ),
-	array( __( '¿Incluye posicionamiento en Google?', 'tpo' ), __( 'Los sitios web profesionales que entrego tienen una estructura técnica preparada para SEO. El posicionamiento luego depende del contenido y de la estrategia digital.', 'tpo' ) ),
-	array( __( '¿Voy a poder editar mi sitio?', 'tpo' ), __( 'Sí. Trabajo con WordPress para que puedas gestionar tu contenido. Al finalizar el proyecto recibís un manual de uso para editar tu sitio fácilmente cuando lo necesites.', 'tpo' ) ),
-	array( __( '¿Ofrecés mantenimiento?', 'tpo' ), __( 'Sí. Podés contratar mantenimiento para asegurar rendimiento, seguridad y actualizaciones del sitio.', 'tpo' ) ),
-);
+$tpo_preguntas = tpo_preguntas( 'inicio' );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"tpo-seccion tpo-seccion--alt","layout":{"type":"constrained","contentSize":"1320px"}} -->
 <section class="wp-block-group alignfull tpo-seccion tpo-seccion--alt">

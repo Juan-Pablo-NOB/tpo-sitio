@@ -17,7 +17,7 @@
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph {"className":"tpo-autor__datos"} -->
-	<p class="tpo-autor__datos"><strong>Juan Pablo Righi</strong><br><?php esc_html_e( 'Desarrollador web freelance · Tu Profesión OnLine', 'tpo' ); ?></p>
+	<p class="tpo-autor__datos"><strong>Juan Pablo Righi</strong><br><?php esc_html_e( 'Desarrollador web freelance · Tu Profesión Online', 'tpo' ); ?></p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

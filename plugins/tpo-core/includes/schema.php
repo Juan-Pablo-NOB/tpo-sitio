@@ -252,3 +252,39 @@ function tpo_core_schema_sin_rank_math() {
 	);
 }
 add_action( 'wp_head', 'tpo_core_schema_sin_rank_math', 30 );
+
+/**
+ * Corrige og:image:type cuando la imagen social es WebP (Rank Math a veces informa image/png).
+ * El tipo se deduce de la extensión del archivo.
+ *
+ * @param string $tipo Tipo MIME que calculó Rank Math.
+ * @return string
+ */
+function tpo_core_tipo_imagen_social( $tipo ) {
+	// Imagen social en orden de prioridad: la de Rank Math en la página, la destacada
+	// y, por último, la imagen OpenGraph por defecto de Rank Math (ajustes globales).
+	$id     = (int) get_queried_object_id();
+	$imagen = (string) get_post_meta( $id, 'rank_math_facebook_image', true );
+	if ( '' === $imagen && $id ) {
+		$imagen = (string) get_the_post_thumbnail_url( $id, 'full' );
+	}
+	if ( '' === $imagen ) {
+		$ajustes = get_option( 'rank-math-options-titles', array() );
+		$imagen  = is_array( $ajustes ) && ! empty( $ajustes['open_graph_image'] ) ? (string) $ajustes['open_graph_image'] : '';
+	}
+	if ( '' === $imagen ) {
+		return $tipo;
+	}
+	$tipos = array(
+		'webp' => 'image/webp',
+		'avif' => 'image/avif',
+		'png'  => 'image/png',
+		'jpg'  => 'image/jpeg',
+		'jpeg' => 'image/jpeg',
+	);
+	$ext   = strtolower( (string) pathinfo( (string) wp_parse_url( $imagen, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+
+	return $tipos[ $ext ] ?? $tipo;
+}
+add_filter( 'rank_math/opengraph/facebook/og_image_type', 'tpo_core_tipo_imagen_social' );
+

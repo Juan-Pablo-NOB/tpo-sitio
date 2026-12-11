@@ -126,11 +126,11 @@ $tpo_planes = array(
 	<!-- wp:group {"className":"tpo-nota tpo-revelar","layout":{"type":"default"}} -->
 	<div class="wp-block-group tpo-nota tpo-revelar">
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'Si no estás seguro de cuál elegir, podés escribirme y te ayudo a definirlo.', 'tpo' ); ?></p>
+		<p><?php esc_html_e( 'Cada presupuesto se arma a medida, según lo que necesita tu proyecto, y sin compromiso. Si no estás seguro de cuál elegir, contame tu caso y te ayudo a definirlo.', 'tpo' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->
-		<p class="tpo-tlink tpo-tlink--flecha"><a href="https://wa.me/34605518874" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Escribime', 'tpo' ); ?></a></p>
+		<p class="tpo-tlink tpo-tlink--flecha"><a href="<?php echo esc_url( home_url( '/presupuesto-de-pagina-web/' ) ); ?>"><?php esc_html_e( 'Pedir presupuesto sin compromiso', 'tpo' ); ?></a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
