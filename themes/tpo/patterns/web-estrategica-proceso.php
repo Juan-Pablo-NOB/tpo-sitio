@@ -10,7 +10,7 @@
 
 $tpo_pasos = array(
 	array( __( 'Diagnóstico', 'tpo' ), __( 'Revisamos tu idea, tus objetivos y qué necesita tu web, agendamos una charla.', 'tpo' ) ),
-	array( __( 'Diseño', 'tpo' ), __( 'Armamos una estructura y diseño claro, alineado con tu proyecto.', 'tpo' ) ),
+	array( __( 'Diseño', 'tpo' ), __( 'Diseñamos el orden de las secciones y el recorrido del sitio, alineados con tu proyecto.', 'tpo' ) ),
 	array( __( 'Desarrollo', 'tpo' ), __( 'Construimos el sitio optimizado, adaptable a celulares y listo para crecer.', 'tpo' ) ),
 	array( __( 'Publicación y soporte', 'tpo' ), __( 'Publicamos el sitio y te explico cómo usarlo sin complicaciones.', 'tpo' ) ),
 );

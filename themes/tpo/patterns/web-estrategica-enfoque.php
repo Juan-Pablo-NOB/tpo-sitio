@@ -32,7 +32,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Es crear una base profesional que te represente bien, transmita confianza y te permita empezar con claridad, sin gastar de más ni complicarte con cosas que todavía no necesitás.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Es crear una base profesional que te represente bien, transmita confianza y te permita empezar con foco, sin gastar de más ni complicarte con cosas que todavía no necesitás.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

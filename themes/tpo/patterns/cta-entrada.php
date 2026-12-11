@@ -24,7 +24,7 @@
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ); ?></p>
+		<p><?php esc_html_e( 'Si necesitás una web que se entienda de un vistazo, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"tpo-cta-entrada__enlaces"} -->

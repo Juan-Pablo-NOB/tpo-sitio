@@ -32,7 +32,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'En algunos casos alcanza con una estructura clara, directa y enfocada en mostrar lo importante.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'En algunos casos alcanza con una estructura simple, directa y enfocada en mostrar lo importante.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

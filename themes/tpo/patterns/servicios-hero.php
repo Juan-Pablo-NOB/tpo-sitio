@@ -30,7 +30,7 @@
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->
-				<p><?php printf( wp_kses_post( __( 'Hago todo el desarrollo web: diseño web en WordPress, <a href="%s">contenidos ordenados</a> y una base técnica rápida y segura.', 'tpo' ) ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ); ?></p>
+				<p><?php printf( wp_kses_post( __( 'Hago todo el desarrollo web: diseño funcional en WordPress, <a href="%s">contenidos ordenados</a> y una base técnica rápida y segura.', 'tpo' ) ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->

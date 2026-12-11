@@ -41,7 +41,7 @@ $tpo_foto_url = $tpo_foto_id ? wp_get_attachment_image_url( $tpo_foto_id, 'large
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Mi forma de trabajar en diseño web profesional se basa en el orden, la claridad y el acompañamiento.', 'tpo' ); ?> <?php esc_html_e( 'Trabajo como desarrollador web freelance desde 2024, con clientes en España y Argentina.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Mi forma de trabajar en diseño web profesional se basa en el orden, la sencillez y el acompañamiento.', 'tpo' ); ?> <?php esc_html_e( 'Trabajo como desarrollador web freelance desde 2024, con clientes en España y Argentina.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->

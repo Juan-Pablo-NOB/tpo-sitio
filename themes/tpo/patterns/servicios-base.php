@@ -9,10 +9,10 @@
  */
 
 $tpo_base = array(
-	__( 'Estructura clara del sitio', 'tpo' ),
+	__( 'Estructura organizada del sitio', 'tpo' ),
 	__( 'Buen rendimiento y velocidad', 'tpo' ),
 	__( 'Sitio seguro y protegido', 'tpo' ),
-	__( 'Navegación simple y clara', 'tpo' ),
+	__( 'Navegación simple e intuitiva', 'tpo' ),
 	__( 'Adaptación a todos los dispositivos móviles', 'tpo' ),
 	__( 'Enfoque en facilitar el contacto', 'tpo' ),
 	__( 'Panel fácil de gestionar', 'tpo' ),
@@ -39,6 +39,10 @@ $tpo_base = array(
 		<div class="wp-block-group tpo-cabecera__intro">
 			<!-- wp:paragraph -->
 			<p><?php esc_html_e( 'Estos servicios de desarrollo web incluyen una base técnica sólida: velocidad de carga optimizada, compatibilidad con dispositivos móviles y buenas prácticas de SEO técnico desde el primer día.', 'tpo' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph -->
+			<p><?php esc_html_e( 'El diseño que incluyo es el de la estructura del sitio: cómo se ordena la información, cómo se recorre y qué se ve primero, respetando el logo y los colores que me envíes. Si todavía no tenés logo, colores o tipografías, o necesitás un diseño visual a medida, lo presupuesto aparte.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

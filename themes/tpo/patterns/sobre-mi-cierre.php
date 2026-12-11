@@ -11,7 +11,7 @@
 tpo_patron_cierre(
 	array(
 		'titulo'  => __( 'Trabajemos en una web bien hecha', 'tpo' ),
-		'texto'   => __( 'Conocé mis servicios y, si necesitás un desarrollador WordPress para un sitio claro, funcional y confiable, escribime y vemos tu proyecto.', 'tpo' ),
+		'texto'   => __( 'Conocé mis servicios y, si necesitás un desarrollador WordPress para un sitio sólido, funcional y confiable, escribime y vemos tu proyecto.', 'tpo' ),
 		'texto_2' => sprintf(
 			/* translators: %s: URL del caso de estudio. */
 			__( 'Si querés ver cómo trabajo por dentro, el <a href="%s">caso de estudio de mi web</a> lo cuenta paso a paso.', 'tpo' ),

@@ -19,7 +19,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"tpo-hero__bajada"} -->
-	<p class="tpo-hero__bajada"><?php esc_html_e( 'En este blog de diseño web hay guías claras sobre páginas web, WordPress y presencia online, para profesionales y negocios que quieren entender qué necesita su web sin tecnicismos. Son consejos de diseño web pensados para conseguir clientes.', 'tpo' ); ?></p>
+	<p class="tpo-hero__bajada"><?php esc_html_e( 'En este blog de diseño web hay guías prácticas sobre páginas web, WordPress y presencia online, para profesionales y negocios que quieren entender qué necesita su web sin tecnicismos. Son consejos de diseño web pensados para conseguir clientes.', 'tpo' ); ?></p>
 	<!-- /wp:paragraph -->
 </header>
 <!-- /wp:group -->

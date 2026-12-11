@@ -11,7 +11,7 @@
 $tpo_lista = array(
 	__( 'Hay más servicios o propuestas para mostrar', 'tpo' ),
 	__( 'Necesitás ordenar mejor el contenido', 'tpo' ),
-	__( 'Transmitir mayor claridad', 'tpo' ),
+	__( 'Comunicar mejor lo que hacés', 'tpo' ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"tpo-seccion","layout":{"type":"constrained","contentSize":"1320px"}} -->

@@ -30,7 +30,7 @@
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->
-				<p><?php esc_html_e( 'Me encargo del diseño de páginas web y del desarrollo completo: tu web es tu presencia digital, lo primero que ve un cliente antes de escribirte.', 'tpo' ); ?></p>
+				<p><?php esc_html_e( 'Me encargo del diseño de la estructura de tu página web y del desarrollo completo: tu web es tu presencia digital, lo primero que ve un cliente antes de escribirte.', 'tpo' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->

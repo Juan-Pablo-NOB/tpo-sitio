@@ -10,7 +10,7 @@
 
 $tpo_dolores = array(
 	array( __( 'No tenés una web o no refleja lo que hacés', 'tpo' ), __( 'No dejes pasar oportunidades.', 'tpo' ) ),
-	array( __( 'No queda claro a quién ayudás ni cómo', 'tpo' ), __( 'Tu mensaje no es efectivo.', 'tpo' ) ),
+	array( __( 'No se entiende a quién ayudás ni cómo', 'tpo' ), __( 'Tu mensaje no es efectivo.', 'tpo' ) ),
 	array( __( 'Terminás dependiendo del boca a boca', 'tpo' ), __( 'Tu alcance se ve limitado.', 'tpo' ) ),
 	array( __( 'No transmite profesionalidad', 'tpo' ), __( 'No genera confianza en tu negocio.', 'tpo' ) ),
 	array( __( 'No genera contactos ni oportunidades', 'tpo' ), __( 'Perdés potenciales clientes.', 'tpo' ) ),

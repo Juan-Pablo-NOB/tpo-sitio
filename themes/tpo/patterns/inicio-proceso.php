@@ -10,7 +10,7 @@
 
 $tpo_pasos = array(
 	__( 'Analizo tu proyecto y el objetivo del sitio', 'tpo' ),
-	__( 'Defino una estructura clara y funcional para el sitio', 'tpo' ),
+	__( 'Defino una estructura lógica y funcional para el sitio', 'tpo' ),
 	__( 'Optimizo velocidad y seguridad para un funcionamiento estable', 'tpo' ),
 	__( 'Implemento y configuro el sitio', 'tpo' ),
 	__( 'Entrego la web funcionando y explicada para que puedas gestionarla', 'tpo' ),
@@ -27,7 +27,7 @@ $tpo_pasos = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading -->
-			<h2 class="wp-block-heading"><?php esc_html_e( 'Un proceso claro, sin complicaciones', 'tpo' ); ?></h2>
+			<h2 class="wp-block-heading"><?php esc_html_e( 'Un proceso simple, paso a paso', 'tpo' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->

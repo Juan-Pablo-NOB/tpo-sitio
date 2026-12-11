@@ -11,7 +11,7 @@
 $tpo_lista = array(
 	__( 'Estás lanzando tu emprendimiento', 'tpo' ),
 	sprintf( __( 'Necesitás tu <a href="%s">primera web profesional</a>', 'tpo' ), esc_url( home_url( '/que-se-necesita-para-hacer-una-pagina-web/' ) ) ),
-	__( 'Querés un sitio claro y fácil de entender', 'tpo' ),
+	__( 'Querés un sitio simple y fácil de entender', 'tpo' ),
 	__( 'Preferís no ocuparte de lo técnico', 'tpo' ),
 	__( 'Buscás una base sólida para crecer', 'tpo' ),
 );

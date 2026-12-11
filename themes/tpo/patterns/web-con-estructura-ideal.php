@@ -10,14 +10,14 @@
 
 $tpo_si = array(
 	__( 'Tenés una pyme o un estudio con varios servicios o líneas de trabajo', 'tpo' ),
-	sprintf( __( 'Necesitás una <a href="%s">estructura más clara</a> y organizada', 'tpo' ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ),
+	sprintf( __( 'Necesitás una <a href="%s">estructura más ordenada</a> y fácil de recorrer', 'tpo' ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ),
 	__( 'Querés una web corporativa que transmita orden y confianza', 'tpo' ),
 	__( 'Necesitás un sitio fácil de usar', 'tpo' ),
 	__( 'Buscás una base preparada para crecer', 'tpo' ),
 );
 $tpo_no = array(
 	__( 'Necesitás algo más simple y directo', 'tpo' ),
-	__( 'Todavía no tenés claro qué comunicar', 'tpo' ),
+	__( 'Todavía no sabés bien qué comunicar', 'tpo' ),
 	__( 'Buscás una solución mínima para empezar', 'tpo' ),
 );
 ?>

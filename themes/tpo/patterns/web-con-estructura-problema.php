@@ -28,7 +28,7 @@
 		<!-- wp:group {"className":"tpo-pila tpo-revelar","layout":{"type":"default"}} -->
 		<div class="wp-block-group tpo-pila tpo-revelar">
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Cuando la información no está bien organizada, no se entiende bien lo que ofrecés, el usuario no encuentra lo que busca, el recorrido no es claro y pierde confianza.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Cuando la información no está bien organizada, no se entiende bien lo que ofrecés, el usuario no encuentra lo que busca, el recorrido se vuelve confuso y pierde confianza.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-texto-fuerte"} -->

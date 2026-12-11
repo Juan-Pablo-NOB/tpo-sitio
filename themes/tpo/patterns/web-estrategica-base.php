@@ -9,7 +9,7 @@
  */
 
 $tpo_lista = array(
-	__( 'Tenga una estructura clara y fácil de navegar', 'tpo' ),
+	__( 'Tenga una estructura lógica y fácil de navegar', 'tpo' ),
 	__( 'Funcione de forma rápida y estable', 'tpo' ),
 	__( 'Transmita confianza a quien lo visita', 'tpo' ),
 	__( 'Sea simple de entender y utilizar', 'tpo' ),

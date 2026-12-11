@@ -26,7 +26,7 @@
 			<!-- wp:group {"className":"tpo-hero__bajada","layout":{"type":"default"}} -->
 			<div class="wp-block-group tpo-hero__bajada">
 				<!-- wp:paragraph -->
-				<p><?php esc_html_e( 'Como desarrollador web freelance, trabajo con un enfoque claro:', 'tpo' ); ?> <strong><?php esc_html_e( 'crear sitios bien construidos desde la base, que funcionen correctamente y acompañen los objetivos de cada proyecto.', 'tpo' ); ?></strong></p>
+				<p><?php esc_html_e( 'Como desarrollador web freelance, trabajo con un objetivo concreto:', 'tpo' ); ?> <strong><?php esc_html_e( 'crear sitios bien construidos desde la base, que funcionen correctamente y acompañen los objetivos de cada proyecto.', 'tpo' ); ?></strong></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->

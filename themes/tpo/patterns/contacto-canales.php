@@ -93,7 +93,7 @@ $tpo_correo = 'juanpablo@tuprofesiononline.com';
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Completá el formulario con los datos básicos de tu proyecto. Es la vía más simple si todavía no tenés claro por dónde empezar, y me permite entender tu caso antes de la primera charla.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Completá el formulario con los datos básicos de tu proyecto. Es la vía más simple si todavía no sabés bien por dónde empezar, y me permite entender tu caso antes de la primera charla.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:tpo/formulario /-->

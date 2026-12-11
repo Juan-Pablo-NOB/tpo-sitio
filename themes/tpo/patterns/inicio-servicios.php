@@ -52,7 +52,7 @@
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"tpo-plan__sub"} -->
-			<p class="tpo-plan__sub"><?php esc_html_e( 'Una base web clara y funcional para empezar bien.', 'tpo' ); ?></p>
+			<p class="tpo-plan__sub"><?php esc_html_e( 'Una base web simple y funcional para empezar bien.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
@@ -76,7 +76,7 @@
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"tpo-plan__sub"} -->
-			<p class="tpo-plan__sub"><?php esc_html_e( 'Sitios pensados para transmitir orden, confianza y profesionalismo, con una estructura clara que facilite el contacto con nuevos clientes.', 'tpo' ); ?></p>
+			<p class="tpo-plan__sub"><?php esc_html_e( 'Sitios pensados para transmitir orden, confianza y profesionalismo, con una estructura bien jerarquizada que facilite el contacto con nuevos clientes.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-tlink tpo-tlink--flecha"} -->

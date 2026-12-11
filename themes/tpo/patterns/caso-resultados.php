@@ -3,7 +3,7 @@
  * Title: Caso de estudio · Resultados
  * Slug: tpo/caso-resultados
  * Categories: tpo-secciones
- * Description: Resultados medidos del rediseño: PageSpeed antes y después y fecha de publicación.
+ * Description: Resultados medidos del rediseño: PageSpeed antes y después, auditoría técnica y fecha de publicación.
  *
  * @package TPO
  */
@@ -11,6 +11,7 @@
 $tpo_cifras = array(
 	array( '94 → 100', __( 'Rendimiento en el celular (PageSpeed Insights, página de inicio)', 'tpo' ) ),
 	array( '100', __( 'Accesibilidad, prácticas recomendadas y SEO, en celular y en computadora', 'tpo' ) ),
+	array( '95/100', __( 'Salud técnica en la auditoría de SE Ranking, sin errores (diciembre de 2026)', 'tpo' ) ),
 	array( '25/11/2026', __( 'Publicación del sitio nuevo', 'tpo' ) ),
 );
 ?>
@@ -52,6 +53,10 @@ $tpo_cifras = array(
 
 			<!-- wp:paragraph -->
 			<p><?php esc_html_e( 'El sitio anterior había llegado a 94 en rendimiento en el celular después de una optimización completa, a fuerza de parches sobre el constructor. Con código propio, la página de inicio llega a 100 en las cuatro categorías de PageSpeed Insights, en celular y en computadora.', 'tpo' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph -->
+			<p><?php esc_html_e( 'En la auditoría técnica de SE Ranking el sitio obtiene 95 sobre 100 y ningún error: indexación, enlaces internos, estructura de encabezados y datos estructurados en orden. Los avisos que quedan son decisiones tomadas a propósito, como no indexar las páginas legales ni las categorías del blog.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

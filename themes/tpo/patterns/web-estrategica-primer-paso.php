@@ -32,7 +32,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Una web mal armada puede generar dudas.', 'tpo' ); ?><br><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'Una web clara y confiable puede abrir oportunidades.', 'tpo' ); ?></mark></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Una web mal armada puede generar dudas.', 'tpo' ); ?><br><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><?php esc_html_e( 'Una web bien armada y confiable puede abrir oportunidades.', 'tpo' ); ?></mark></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

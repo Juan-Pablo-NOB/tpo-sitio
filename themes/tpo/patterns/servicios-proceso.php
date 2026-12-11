@@ -11,7 +11,7 @@
 $tpo_pasos = array(
 	array( __( 'Entiendo tu negocio', 'tpo' ), __( 'Qué ofrecés y qué necesitás conseguir', 'tpo' ) ),
 	array( __( 'Definimos la estructura', 'tpo' ), __( 'Qué páginas necesitás y cómo organizar la información', 'tpo' ) ),
-	array( __( 'Diseño y desarrollo', 'tpo' ), __( 'Web clara, funcional y optimizada', 'tpo' ) ),
+	array( __( 'Diseño estructural y desarrollo', 'tpo' ), __( 'Web prolija, funcional y optimizada', 'tpo' ) ),
 	array( __( 'Entrega y acompañamiento', 'tpo' ), __( 'Todo listo para usar, con explicación incluida', 'tpo' ) ),
 );
 ?>

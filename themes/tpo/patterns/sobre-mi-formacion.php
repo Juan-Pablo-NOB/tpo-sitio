@@ -40,7 +40,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-texto-fuerte"} -->
-			<p class="tpo-texto-fuerte"><?php esc_html_e( 'La base del trabajo sigue siendo la misma: una web bien construida, clara y confiable.', 'tpo' ); ?></p>
+			<p class="tpo-texto-fuerte"><?php esc_html_e( 'La base del trabajo sigue siendo la misma: una web bien construida, fácil de usar y confiable.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

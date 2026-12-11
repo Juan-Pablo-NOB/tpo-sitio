@@ -12,11 +12,11 @@ $tpo_planes = array(
 	array(
 		'num'      => '(01)',
 		'titulo'   => __( 'Web estratégica', 'tpo' ),
-		'sub'      => __( 'Una web clara, ordenada y enfocada en lo importante', 'tpo' ),
+		'sub'      => __( 'Una web ordenada y enfocada en lo importante', 'tpo' ),
 		'intro'    => __( 'Pensada para presentar tu servicio de forma profesional, organizar la información clave y facilitar el contacto.', 'tpo' ),
-		'resuelve' => array( __( 'Falta de claridad al comunicar lo que hacés', 'tpo' ), __( 'Información desordenada o poco enfocada', 'tpo' ), __( 'Dificultad para generar consultas', 'tpo' ) ),
-		'como'     => array( __( 'Estructura enfocada en lo esencial', 'tpo' ), __( 'Información organizada por prioridad', 'tpo' ), __( 'Mensajes claros y directos', 'tpo' ), __( 'Recorrido simple para el usuario', 'tpo' ), __( 'Preparada para facilitar el contacto', 'tpo' ) ),
-		'obtenes'  => __( 'Una web profesional, clara y funcional, donde lo importante se entiende rápido y donde el usuario sabe qué hacer: contactarte.', 'tpo' ),
+		'resuelve' => array( __( 'Un mensaje confuso sobre lo que hacés', 'tpo' ), __( 'Información desordenada o poco enfocada', 'tpo' ), __( 'Dificultad para generar consultas', 'tpo' ) ),
+		'como'     => array( __( 'Estructura enfocada en lo esencial', 'tpo' ), __( 'Información organizada por prioridad', 'tpo' ), __( 'Mensajes directos y sin vueltas', 'tpo' ), __( 'Recorrido simple para el usuario', 'tpo' ), __( 'Preparada para facilitar el contacto', 'tpo' ) ),
+		'obtenes'  => __( 'Una web profesional y funcional, donde lo importante se entiende rápido y donde el usuario sabe qué hacer: contactarte.', 'tpo' ),
 		'url'      => '/pagina-web-para-emprendedores/',
 	),
 	array(

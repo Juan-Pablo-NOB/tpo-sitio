@@ -42,7 +42,7 @@ $tpo_caracts = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"tpo-destacado tpo-destacado--chico"} -->
-			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Creo páginas web profesionales pensadas para ser claras, rápidas y útiles desde el primer momento.', 'tpo' ); ?></p>
+			<p class="tpo-destacado tpo-destacado--chico"><?php esc_html_e( 'Creo páginas web profesionales pensadas para ser fáciles de entender, rápidas y útiles desde el primer momento.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -74,7 +74,7 @@ $tpo_caracts = array(
 	<!-- wp:group {"className":"tpo-nota tpo-revelar","layout":{"type":"default"}} -->
 	<div class="wp-block-group tpo-nota tpo-revelar">
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'Me encargo de toda la parte técnica y te explico el proceso de forma simple, sin tecnicismos. El objetivo es que tu web sea confiable, clara y preparada para crecer.', 'tpo' ); ?></p>
+		<p><?php esc_html_e( 'Me encargo de toda la parte técnica y te explico el proceso de forma simple, sin tecnicismos. El objetivo es que tu web sea confiable, ordenada y preparada para crecer.', 'tpo' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

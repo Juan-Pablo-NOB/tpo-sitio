@@ -9,11 +9,11 @@
  */
 
 $tpo_caracts = array(
-	array( __( 'Estructura clara', 'tpo' ), __( 'El contenido se organiza de forma lógica para que el sitio sea fácil de entender y recorrer.', 'tpo' ) ),
+	array( __( 'Estructura organizada', 'tpo' ), __( 'El contenido se organiza de forma lógica para que el sitio sea fácil de entender y recorrer.', 'tpo' ) ),
 	array( __( 'Buen rendimiento', 'tpo' ), __( 'La web se optimiza para que cargue rápido y funcione correctamente en cualquier dispositivo.', 'tpo' ) ),
 	array( __( 'Configuración segura', 'tpo' ), __( 'Se aplican medidas básicas de seguridad para proteger el sitio y asegurar su funcionamiento.', 'tpo' ) ),
 	array( __( 'Escalable a futuro', 'tpo' ), __( 'La web queda lista para sumar nuevas secciones o funciones cuando tu proyecto lo necesite.', 'tpo' ) ),
-	array( __( 'Navegación simple', 'tpo' ), __( 'La estructura del sitio permite que el usuario encuentre lo que busca de forma rápida y clara.', 'tpo' ) ),
+	array( __( 'Navegación simple', 'tpo' ), __( 'La estructura del sitio permite que el usuario encuentre lo que busca rápido y sin vueltas.', 'tpo' ) ),
 	array( __( 'Entrega explicada', 'tpo' ), __( 'Recibís el sitio funcionando, con accesos y manual de uso para que puedas gestionarlo.', 'tpo' ) ),
 );
 ?>
@@ -56,7 +56,7 @@ $tpo_caracts = array(
 	<!-- wp:group {"className":"tpo-nota tpo-revelar","layout":{"type":"default"}} -->
 	<div class="wp-block-group tpo-nota tpo-revelar">
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'El objetivo es que tengas una web clara, bien construida y lista para acompañar el crecimiento de tu proyecto desde el inicio.', 'tpo' ); ?></p>
+		<p><?php esc_html_e( 'El objetivo es que tengas una web prolija, bien construida y lista para acompañar el crecimiento de tu proyecto desde el inicio.', 'tpo' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

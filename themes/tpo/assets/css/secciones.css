@@ -1740,8 +1740,9 @@
 }
 
 @media (min-width: 600px) {
+	/* Cuatro cifras: grilla de 2 × 2 en la columna de resultados. */
 	.tpo-caso-cifras {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 

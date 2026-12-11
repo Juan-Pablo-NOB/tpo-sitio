@@ -12,7 +12,7 @@ $tpo_caracts = array(
 	array( __( 'Estructura lógica', 'tpo' ), __( 'Ordenar el contenido con criterio', 'tpo' ) ),
 	array( __( 'Claridad en cada sección', 'tpo' ), __( 'Que cada parte se entienda sin esfuerzo', 'tpo' ) ),
 	array( __( 'Recorrido definido', 'tpo' ), __( 'Guiar al usuario de forma natural', 'tpo' ) ),
-	array( __( 'Acción clara', 'tpo' ), __( 'Facilitar que entienda qué hacer', 'tpo' ) ),
+	array( __( 'Acción concreta', 'tpo' ), __( 'Facilitar que entienda qué hacer', 'tpo' ) ),
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"tpo-seccion","layout":{"type":"constrained","contentSize":"1320px"}} -->

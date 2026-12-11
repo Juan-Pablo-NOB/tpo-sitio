@@ -11,7 +11,7 @@
 $tpo_etiquetas = array(
 	__( 'Estructura planteada según lo que necesitás mostrar', 'tpo' ),
 	__( 'Múltiples secciones organizadas con lógica', 'tpo' ),
-	__( 'Jerarquía clara de la información', 'tpo' ),
+	__( 'Jerarquía definida de la información', 'tpo' ),
 	__( 'Enfocada en contacto', 'tpo' ),
 	__( 'Optimización de rendimiento', 'tpo' ),
 	__( 'Acompañamiento directo', 'tpo' ),

@@ -184,7 +184,7 @@ function tpo_patron_cierre( $args = array() ) {
 		array(
 			'etiqueta' => __( 'Contacto', 'tpo' ),
 			'titulo'   => __( '¿Hablamos sobre tu proyecto web?', 'tpo' ),
-			'texto'    => __( 'Si necesitás una web clara, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ),
+			'texto'    => __( 'Si necesitás una web que se entienda de un vistazo, bien construida y pensada para cumplir un objetivo, escribime y lo vemos juntos.', 'tpo' ),
 			'boton'    => __( 'Hablemos sobre tu proyecto', 'tpo' ),
 			'url'      => '',
 			'nota'     => '',

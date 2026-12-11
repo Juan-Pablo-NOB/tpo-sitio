@@ -9,7 +9,7 @@
  */
 
 $tpo_caracts = array(
-	array( __( 'Todavía no tenés tu primera web profesional', 'tpo' ), __( 'Muchos proyectos comienzan sin una web clara, perdiendo oportunidades desde el inicio.', 'tpo' ) ),
+	array( __( 'Todavía no tenés tu primera web profesional', 'tpo' ), __( 'Muchos proyectos comienzan sin una web que los represente, perdiendo oportunidades desde el inicio.', 'tpo' ) ),
 	array( __( 'Web que no representa tu proyecto', 'tpo' ), __( 'A veces la web existe, pero no transmite confianza ni refleja lo que hacés.', 'tpo' ) ),
 	array( __( 'No saber por dónde empezar', 'tpo' ), __( 'Lo técnico puede generar confusión y frenar decisiones importantes.', 'tpo' ) ),
 	array( __( 'Web que no aporta al proyecto', 'tpo' ), sprintf( __( '<a href="%s">Un sitio mal planteado</a> no acompaña el crecimiento del proyecto.', 'tpo' ), esc_url( home_url( '/mejorar-tu-pagina-web/' ) ) ) ),
@@ -54,7 +54,7 @@ $tpo_caracts = array(
 	<!-- wp:group {"className":"tpo-nota tpo-revelar","layout":{"type":"default"}} -->
 	<div class="wp-block-group tpo-nota tpo-revelar">
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'Este servicio está pensado justamente para resolver estas situaciones y ayudarte a empezar con una base web clara y bien armada.', 'tpo' ); ?></p>
+		<p><?php esc_html_e( 'Este servicio está pensado justamente para resolver estas situaciones y ayudarte a empezar con una base web sólida y bien armada.', 'tpo' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
