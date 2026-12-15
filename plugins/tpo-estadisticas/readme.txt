@@ -4,7 +4,7 @@ Tags: estadísticas, analítica, contactos, whatsapp, sin cookies
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ TPO Core, Fluent Forms, Contact Form 7, WPForms, Gravity Forms, Elementor Pro, F
 3. Las estadísticas aparecen en el menú «Estadísticas» y en el Escritorio.
 
 == Changelog ==
+
+= 0.3.1 =
+* El script de medición queda fuera de las optimizaciones de LiteSpeed Cache, Cloudflare Rocket Loader y similares: si se retrasa hasta que la persona interactúa, las visitas que no tocan la página no se cuentan.
 
 = 0.3.0 =
 * Botón «Descargar PDF»: informe del período listo para guardar como PDF o imprimir (hoja A4, con los colores de la marca, sin menús del escritorio).

@@ -79,3 +79,65 @@ function tpoe_id_actual() {
 
 	return 0;
 }
+
+/**
+ * Atributos que piden a los optimizadores no tocar el script de medición:
+ * LiteSpeed Cache (no retrasarlo hasta que la persona interactúe), Cloudflare Rocket Loader
+ * y otros plugins de caché. Si se retrasa, las visitas que no tocan la página no se cuentan.
+ *
+ * @return array<string, string>
+ */
+function tpoe_atributos_sin_optimizar() {
+	return array(
+		'data-no-optimize' => '1',
+		'data-no-defer'    => '1',
+		'data-cfasync'     => 'false',
+	);
+}
+
+/**
+ * Agrega esos atributos al archivo del script.
+ *
+ * @param array $atributos Atributos de la etiqueta.
+ * @return array
+ */
+function tpoe_atributos_script( $atributos ) {
+	if ( isset( $atributos['id'] ) && 'tpoe-js' === $atributos['id'] ) {
+		$atributos = array_merge( $atributos, tpoe_atributos_sin_optimizar() );
+	}
+
+	return $atributos;
+}
+add_filter( 'wp_script_attributes', 'tpoe_atributos_script' );
+
+/**
+ * Y a los datos en línea que el script necesita (deben llegar antes que el script).
+ *
+ * @param array $atributos Atributos de la etiqueta.
+ * @return array
+ */
+function tpoe_atributos_script_en_linea( $atributos ) {
+	if ( isset( $atributos['id'] ) && 'tpoe-js-before' === $atributos['id'] ) {
+		$atributos = array_merge( $atributos, tpoe_atributos_sin_optimizar() );
+	}
+
+	return $atributos;
+}
+add_filter( 'wp_inline_script_attributes', 'tpoe_atributos_script_en_linea' );
+
+/**
+ * Respaldo por si algún optimizador o versión no usa los filtros de atributos:
+ * revisa la etiqueta final (script y datos en línea) y agrega lo que falte.
+ *
+ * @param string $etiqueta Etiquetas <script> que imprime WordPress.
+ * @param string $handle   Nombre del script.
+ * @return string
+ */
+function tpoe_etiqueta_script( $etiqueta, $handle ) {
+	if ( 'tpoe' !== $handle || false !== strpos( $etiqueta, 'data-no-optimize' ) ) {
+		return $etiqueta;
+	}
+
+	return str_replace( '<script ', '<script data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $etiqueta );
+}
+add_filter( 'script_loader_tag', 'tpoe_etiqueta_script', 10, 2 );

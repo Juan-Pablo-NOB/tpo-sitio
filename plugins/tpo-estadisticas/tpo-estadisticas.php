@@ -3,7 +3,7 @@
  * Plugin Name:       TPO Estadísticas
  * Plugin URI:        https://tuprofesiononline.com
  * Description:       Estadísticas simples para el escritorio de WordPress: llamadas, WhatsApp, formularios, visitas y más. Sin cookies y sin guardar datos de las personas que visitan el sitio.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Juan Pablo Righi · Tu Profesión Online
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPOE_VERSION', '0.3.0' );
+define( 'TPOE_VERSION', '0.3.1' );
 define( 'TPOE_ARCHIVO', __FILE__ );
 define( 'TPOE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPOE_URL', plugin_dir_url( __FILE__ ) );
