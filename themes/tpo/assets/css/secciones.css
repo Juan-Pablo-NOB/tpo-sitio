@@ -1718,6 +1718,11 @@
 	.tpo-caso-bloques {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+
+	/* Si la cantidad de bloques es impar, el último ocupa todo el ancho. */
+	.tpo-caso-bloque:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
 }
 
 .tpo-caso-bloque {
