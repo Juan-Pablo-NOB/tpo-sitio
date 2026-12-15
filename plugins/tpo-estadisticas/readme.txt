@@ -4,7 +4,7 @@ Tags: estadísticas, analítica, contactos, whatsapp, sin cookies
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 0.3.1
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,19 @@ TPO Core, Fluent Forms, Contact Form 7, WPForms, Gravity Forms, Elementor Pro, F
 3. Las estadísticas aparecen en el menú «Estadísticas» y en el Escritorio.
 
 == Changelog ==
+
+= 0.4.1 =
+* Logo del informe: se elige desde la biblioteca de medios, con vista previa y explicación.
+* Botón flotante de WhatsApp: se elige de una lista con los botones de WhatsApp encontrados en el sitio (o se deja la detección automática).
+* El informe se puede descargar en PDF: enlace en el correo y botón en los ajustes. Abre el mismo diseño en una hoja A4.
+* La búsqueda de botones ignora los avisos de cookies (Complianz y similares) y lista una sola vez los botones que se repiten en casi todas las páginas.
+
+= 0.4.0 =
+* Botones a medir: el plugin busca los botones de cada página publicada y los muestra agrupados por página (los de cabecera y pie, una sola vez) para activarlos o desactivarlos con casillas. La búsqueda se repite sola cada semana. Los selectores CSS quedan como opción avanzada.
+* Informe mensual rediseñado: logo, colores y tipografía de la marca, saludo nuevo, número principal con la comparación, lo más destacado del mes, tortas (imágenes PNG) y barras con tonos de rojo, y botón con el color de la marca. Si no hay mes anterior, lo explica en vez de mostrar un guion.
+* Métricas nuevas: tiempo en la página (por tramos, con promedio aproximado), clics en enlaces a otras webs (solo el dominio) y personas que copian el teléfono o el correo.
+* Las métricas nuevas quedan activas también en los sitios que ya tenían los ajustes guardados.
+* Panel: botones con la página donde se tocaron, tiempo medio por página en Lectura.
 
 = 0.3.1 =
 * El script de medición queda fuera de las optimizaciones de LiteSpeed Cache, Cloudflare Rocket Loader y similares: si se retrasa hasta que la persona interactúa, las visitas que no tocan la página no se cuentan.

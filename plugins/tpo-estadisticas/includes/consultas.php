@@ -42,9 +42,147 @@ function tpoe_nombre_tipo( $tipo ) {
 		'campania'      => __( 'Campañas', 'tpo-estadisticas' ),
 		'404'           => __( 'Páginas no encontradas', 'tpo-estadisticas' ),
 		'lectura'       => __( 'Lectura', 'tpo-estadisticas' ),
+		'copia'         => __( 'Copiaron tu teléfono o correo', 'tpo-estadisticas' ),
+		'salida'        => __( 'Enlaces a otras webs', 'tpo-estadisticas' ),
+		'tiempo'        => __( 'Tiempo en la página', 'tpo-estadisticas' ),
 	);
 
 	return $nombres[ $tipo ] ?? $tipo;
+}
+
+/**
+ * Tramos de tiempo en la página: clave → nombre y segundos que representa (el punto medio del tramo,
+ * para calcular un promedio aproximado sin guardar tiempos individuales).
+ *
+ * @return array<string, array{nombre: string, corto: string, segundos: int}>
+ */
+function tpoe_tramos_tiempo() {
+	return array(
+		'0-10'    => array(
+			'nombre'   => __( 'Menos de 10 s', 'tpo-estadisticas' ),
+			'corto'    => __( '< 10 s', 'tpo-estadisticas' ),
+			'segundos' => 5,
+		),
+		'10-30'   => array(
+			'nombre'   => __( '10 a 30 s', 'tpo-estadisticas' ),
+			'corto'    => __( '10–30 s', 'tpo-estadisticas' ),
+			'segundos' => 20,
+		),
+		'30-60'   => array(
+			'nombre'   => __( '30 s a 1 min', 'tpo-estadisticas' ),
+			'corto'    => __( '30–60 s', 'tpo-estadisticas' ),
+			'segundos' => 45,
+		),
+		'60-180'  => array(
+			'nombre'   => __( '1 a 3 min', 'tpo-estadisticas' ),
+			'corto'    => __( '1–3 min', 'tpo-estadisticas' ),
+			'segundos' => 120,
+		),
+		'180-600' => array(
+			'nombre'   => __( '3 a 10 min', 'tpo-estadisticas' ),
+			'corto'    => __( '3–10 min', 'tpo-estadisticas' ),
+			'segundos' => 360,
+		),
+		'600+'    => array(
+			'nombre'   => __( 'Más de 10 min', 'tpo-estadisticas' ),
+			'corto'    => __( '+10 min', 'tpo-estadisticas' ),
+			'segundos' => 720,
+		),
+	);
+}
+
+/**
+ * Tiempo medio aproximado a partir de los totales por tramo.
+ *
+ * @param array<string, int> $por_tramo Tramo → cantidad.
+ * @return int|null Segundos, o null si no hay datos.
+ */
+function tpoe_tiempo_medio( $por_tramo ) {
+	$tramos   = tpoe_tramos_tiempo();
+	$cantidad = 0;
+	$segundos = 0;
+	foreach ( $por_tramo as $tramo => $n ) {
+		if ( isset( $tramos[ $tramo ] ) ) {
+			$cantidad += (int) $n;
+			$segundos += (int) $n * $tramos[ $tramo ]['segundos'];
+		}
+	}
+
+	return $cantidad > 0 ? (int) round( $segundos / $cantidad ) : null;
+}
+
+/**
+ * Duración legible: «45 s», «1 min 20 s».
+ *
+ * @param int|null $segundos Segundos.
+ * @return string
+ */
+function tpoe_duracion( $segundos ) {
+	if ( null === $segundos ) {
+		return '—';
+	}
+	if ( $segundos < 60 ) {
+		/* translators: %d: segundos. */
+		return sprintf( __( '%d s', 'tpo-estadisticas' ), $segundos );
+	}
+
+	$minutos = intdiv( $segundos, 60 );
+	$resto   = $segundos % 60;
+
+	return $resto
+		/* translators: 1: minutos, 2: segundos. */
+		? sprintf( __( '%1$d min %2$d s', 'tpo-estadisticas' ), $minutos, $resto )
+		/* translators: %d: minutos. */
+		: sprintf( __( '%d min', 'tpo-estadisticas' ), $minutos );
+}
+
+/**
+ * Totales agrupados por dos columnas a la vez (por ejemplo, botón y página).
+ *
+ * @param string[] $tipos  Tipos de evento.
+ * @param string   $desde  Fecha inicial.
+ * @param string   $hasta  Fecha final.
+ * @param string   $campo1 Primera columna.
+ * @param string   $campo2 Segunda columna.
+ * @param int      $limite Máximo de filas (0 = todas).
+ * @return array<int, array{a: string, b: string, n: int}>
+ */
+function tpoe_agrupar_doble( $tipos, $desde, $hasta, $campo1, $campo2, $limite = 0 ) {
+	global $wpdb;
+
+	$campos = array( 'detalle', 'objeto', 'dispositivo', 'pais', 'tipo' );
+	$tipos  = array_values( (array) $tipos );
+	if ( ! in_array( $campo1, $campos, true ) || ! in_array( $campo2, $campos, true ) || ! $tipos ) {
+		return array();
+	}
+
+	$tabla   = tpoe_tabla();
+	$tope    = $limite > 0 ? ' LIMIT ' . (int) $limite : '';
+	$valores = array_merge( $tipos, array( $desde, $hasta ) );
+
+	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Tabla, columnas y tope salen de listas cerradas; los marcadores se arman según la cantidad de tipos.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabla propia.
+	$filas = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT {$campo1} AS a, {$campo2} AS b, SUM(total) AS n FROM {$tabla}
+			WHERE tipo IN (" . tpoe_marcadores( $tipos ) . ") AND dia BETWEEN %s AND %s
+			GROUP BY {$campo1}, {$campo2} ORDER BY n DESC{$tope}",
+			$valores
+		),
+		ARRAY_A
+	);
+	// phpcs:enable
+
+	$resultado = array();
+	foreach ( (array) $filas as $fila ) {
+		$resultado[] = array(
+			'a' => (string) $fila['a'],
+			'b' => (string) $fila['b'],
+			'n' => (int) $fila['n'],
+		);
+	}
+
+	return $resultado;
 }
 
 /**
@@ -133,7 +271,7 @@ function tpoe_agrupar( $tipos, $desde, $hasta, $campo, $limite = 0 ) {
  *
  * @param string $desde Fecha inicial.
  * @param string $hasta Fecha final.
- * @return array<string, array{vistas: int, 50: int, 100: int}>
+ * @return array<string, array{vistas: int, 50: int, 100: int, tiempo: array<string, int>}>
  */
 function tpoe_lectura_por_pagina( $desde, $hasta ) {
 	global $wpdb;
@@ -144,7 +282,7 @@ function tpoe_lectura_por_pagina( $desde, $hasta ) {
 		$wpdb->prepare(
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- El nombre de la tabla sale de $wpdb->prefix.
 			"SELECT objeto, tipo, detalle, SUM(total) AS n FROM {$tabla}
-			WHERE tipo IN ('vista', 'lectura') AND dia BETWEEN %s AND %s
+			WHERE tipo IN ('vista', 'lectura', 'tiempo') AND dia BETWEEN %s AND %s
 			GROUP BY objeto, tipo, detalle",
 			$desde,
 			$hasta
@@ -160,21 +298,24 @@ function tpoe_lectura_por_pagina( $desde, $hasta ) {
 				'vistas' => 0,
 				'50'     => 0,
 				'100'    => 0,
+				'tiempo' => array(),
 			);
 		}
 
 		if ( 'vista' === $fila['tipo'] ) {
 			$paginas[ $objeto ]['vistas'] += (int) $fila['n'];
+		} elseif ( 'tiempo' === $fila['tipo'] ) {
+			$paginas[ $objeto ]['tiempo'][ $fila['detalle'] ] = ( $paginas[ $objeto ]['tiempo'][ $fila['detalle'] ] ?? 0 ) + (int) $fila['n'];
 		} elseif ( isset( $paginas[ $objeto ][ $fila['detalle'] ] ) ) {
 			$paginas[ $objeto ][ $fila['detalle'] ] += (int) $fila['n'];
 		}
 	}
 
-	// Solo páginas con lectura medida, ordenadas por vistas.
+	// Solo páginas con lectura o tiempo medidos, ordenadas por vistas.
 	$paginas = array_filter(
 		$paginas,
 		static function ( $p ) {
-			return $p['50'] > 0 || $p['100'] > 0;
+			return $p['50'] > 0 || $p['100'] > 0 || $p['tiempo'];
 		}
 	);
 	uasort(

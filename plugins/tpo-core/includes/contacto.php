@@ -246,6 +246,8 @@ function tpo_core_procesar_contacto() {
 				'tpo_email'      => $email,
 				'tpo_consentido' => current_time( 'mysql' ),
 				'tpo_correo_ok'  => 0,
+				// Se cuenta como «sin leer» hasta que alguien la abre (ver consultas-aviso.php).
+				'tpo_sin_leer'   => 1,
 			),
 		),
 		true

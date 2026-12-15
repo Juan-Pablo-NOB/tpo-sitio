@@ -22,6 +22,7 @@ function tpoe_tipos() {
 		'form_envio'    => 'formularios',
 		'form_abandono' => 'formularios',
 		'boton'         => 'botones',
+		'copia'         => 'copias',
 		'red'           => 'redes',
 		'mapa'          => 'mapas',
 		'descarga'      => 'descargas',
@@ -30,6 +31,8 @@ function tpoe_tipos() {
 		'campania'      => 'campanias',
 		'404'           => 'error404',
 		'lectura'       => 'lectura',
+		'salida'        => 'salidas',
+		'tiempo'        => 'tiempo',
 	);
 }
 

@@ -33,7 +33,7 @@ function tpoe_registrar_ruta() {
 				't' => array(
 					'type'     => 'string',
 					'required' => true,
-					'enum'     => array( 'llamar', 'whatsapp', 'email', 'form_abandono', 'boton', 'red', 'mapa', 'descarga', 'vista', 'entrada', 'campania', '404', 'lectura' ),
+					'enum'     => array( 'llamar', 'whatsapp', 'email', 'form_abandono', 'boton', 'red', 'mapa', 'descarga', 'vista', 'entrada', 'campania', '404', 'lectura', 'copia', 'salida', 'tiempo' ),
 				),
 				'd' => array(
 					'type'      => 'string',
@@ -179,6 +179,18 @@ function tpoe_validar_detalle( $tipo, $detalle, $origen ) {
 
 		case 'lectura':
 			return in_array( $detalle, array( '50', '100' ), true ) ? $detalle : null;
+
+		case 'tiempo':
+			return array_key_exists( $detalle, tpoe_tramos_tiempo() ) ? $detalle : null;
+
+		case 'copia':
+			return in_array( $detalle, array( 'telefono', 'email' ), true ) ? $detalle : null;
+
+		case 'salida':
+			// Solo el dominio de destino, nunca la dirección completa.
+			$dominio = strtolower( (string) preg_replace( '/[^a-zA-Z0-9.\-]/', '', $detalle ) );
+			$dominio = (string) preg_replace( '/^www\./', '', $dominio );
+			return '' !== $dominio && false !== strpos( $dominio, '.' ) ? mb_substr( $dominio, 0, 100 ) : null;
 
 		case 'descarga':
 			$archivo = sanitize_file_name( wp_basename( $detalle ) );

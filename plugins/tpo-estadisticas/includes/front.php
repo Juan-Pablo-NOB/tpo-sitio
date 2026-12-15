@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function tpoe_metricas_navegador() {
-	$navegador = array( 'llamar', 'whatsapp', 'email', 'formularios', 'botones', 'redes', 'mapas', 'descargas', 'vistas', 'origen', 'campanias', 'error404', 'lectura' );
+	$navegador = array( 'llamar', 'whatsapp', 'email', 'formularios', 'botones', 'copias', 'redes', 'mapas', 'descargas', 'vistas', 'origen', 'campanias', 'error404', 'salidas', 'lectura', 'tiempo' );
 
 	return array_values( array_filter( $navegador, 'tpoe_metrica_activa' ) );
 }
@@ -44,13 +44,15 @@ function tpoe_cargar_script() {
 		)
 	);
 
+	$id    = tpoe_id_actual();
 	$datos = array(
 		// Dirección relativa: funciona igual si la página se abre por http o https, con o sin www.
 		'url'      => esc_url_raw( wp_make_link_relative( rest_url( 'tpoe/v1/evento' ) ) ),
-		'id'       => tpoe_id_actual(),
+		'id'       => $id,
 		'es404'    => is_404(),
 		'metricas' => $metricas,
 		'botones'  => tpoe_botones(),
+		'elegidos' => tpoe_botones_elegidos( $id ),
 		'flotante' => (string) tpoe_ajuste( 'selector_flot' ),
 	);
 

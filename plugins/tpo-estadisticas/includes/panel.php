@@ -714,7 +714,7 @@ function tpoe_seccion_contactos( $rango ) {
 	?>
 	<div class="tpoe-tarjetas tpoe-tarjetas--chicas">
 		<?php
-		foreach ( array_merge( $contacto, array( 'form_abandono', 'boton', 'red', 'mapa', 'descarga' ) ) as $tipo ) {
+		foreach ( array_merge( $contacto, array( 'form_abandono', 'copia', 'boton', 'red', 'mapa', 'descarga' ) ) as $tipo ) {
 			tpoe_tarjeta( tpoe_nombre_tipo( $tipo ), $actual[ $tipo ] ?? 0, $anterior[ $tipo ] ?? 0 );
 		}
 		?>
@@ -802,7 +802,34 @@ function tpoe_seccion_contactos( $rango ) {
 
 		<section class="tpoe-bloque">
 			<h2><?php esc_html_e( 'Botones', 'tpo-estadisticas' ); ?></h2>
-			<?php tpoe_ranking( tpoe_filas( tpoe_agrupar( array( 'boton' ), $desde, $hasta, 'detalle' ) ), __( 'Botón', 'tpo-estadisticas' ), __( 'Clics', 'tpo-estadisticas' ), __( 'Sin clics en este período, o todavía no elegiste botones en los ajustes.', 'tpo-estadisticas' ) ); ?>
+			<?php
+			$botones = array();
+			foreach ( tpoe_agrupar_doble( array( 'boton' ), $desde, $hasta, 'detalle', 'objeto', 20 ) as $fila ) {
+				$botones[] = array(
+					'nombre' => $fila['a'],
+					'extra'  => tpoe_pagina( $fila['b'] )['titulo'],
+					'n'      => $fila['n'],
+				);
+			}
+			tpoe_ranking( $botones, __( 'Botón y página', 'tpo-estadisticas' ), __( 'Clics', 'tpo-estadisticas' ), __( 'Sin clics en este período, o todavía no elegiste botones en los ajustes.', 'tpo-estadisticas' ) );
+			?>
+		</section>
+
+		<section class="tpoe-bloque">
+			<h2><?php esc_html_e( 'Copiaron tu teléfono o correo', 'tpo-estadisticas' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Personas que seleccionaron y copiaron el dato en vez de tocar el enlace: suelen escribirte desde otra aplicación.', 'tpo-estadisticas' ); ?></p>
+			<?php
+			tpoe_ranking(
+				tpoe_filas(
+					tpoe_agrupar( array( 'copia' ), $desde, $hasta, 'detalle' ),
+					static function ( $valor ) {
+						return 'email' === $valor ? __( 'Correo', 'tpo-estadisticas' ) : __( 'Teléfono', 'tpo-estadisticas' );
+					}
+				),
+				__( 'Dato copiado', 'tpo-estadisticas' ),
+				__( 'Veces', 'tpo-estadisticas' )
+			);
+			?>
 		</section>
 
 		<section class="tpoe-bloque">
@@ -863,6 +890,33 @@ function tpoe_seccion_visitas( $rango ) {
 			?>
 		</section>
 
+		<?php if ( tpoe_metrica_activa( 'tiempo' ) ) : ?>
+			<section class="tpoe-bloque">
+				<h2><?php esc_html_e( 'Cuánto tiempo se quedan', 'tpo-estadisticas' ); ?></h2>
+				<?php
+				$por_tramo = tpoe_agrupar( array( 'tiempo' ), $desde, $hasta, 'detalle' );
+				$medio     = tpoe_tiempo_medio( $por_tramo );
+				if ( null !== $medio ) {
+					printf(
+						'<p class="tpoe-dato">%s</p>',
+						esc_html(
+							sprintf(
+								/* translators: %s: duración. */
+								__( 'Tiempo medio en cada página: %s (aproximado).', 'tpo-estadisticas' ),
+								tpoe_duracion( $medio )
+							)
+						)
+					);
+				}
+				$serie = array();
+				foreach ( tpoe_tramos_tiempo() as $clave => $tramo ) {
+					$serie[ $tramo['corto'] ] = $por_tramo[ $clave ] ?? 0;
+				}
+				tpoe_grafico( $serie, __( 'Vistas según el tiempo en la página', 'tpo-estadisticas' ), array( __( 'vista', 'tpo-estadisticas' ), __( 'vistas', 'tpo-estadisticas' ) ) );
+				?>
+			</section>
+		<?php endif; ?>
+
 		<section class="tpoe-bloque">
 			<h2><?php esc_html_e( 'Páginas más vistas', 'tpo-estadisticas' ); ?></h2>
 			<?php tpoe_ranking( tpoe_filas_paginas( tpoe_agrupar( array( 'vista' ), $desde, $hasta, 'objeto', 15 ) ), __( 'Página', 'tpo-estadisticas' ), __( 'Vistas', 'tpo-estadisticas' ) ); ?>
@@ -907,6 +961,11 @@ function tpoe_seccion_visitas( $rango ) {
 		<?php endif; ?>
 
 		<section class="tpoe-bloque">
+			<h2><?php esc_html_e( 'Enlaces a otras webs', 'tpo-estadisticas' ); ?></h2>
+			<?php tpoe_ranking( tpoe_filas( tpoe_agrupar( array( 'salida' ), $desde, $hasta, 'detalle', 15 ) ), __( 'Web de destino', 'tpo-estadisticas' ), __( 'Clics', 'tpo-estadisticas' ), __( 'Nadie salió del sitio por un enlace en este período.', 'tpo-estadisticas' ) ); ?>
+		</section>
+
+		<section class="tpoe-bloque">
 			<h2><?php esc_html_e( 'Páginas no encontradas (404)', 'tpo-estadisticas' ); ?></h2>
 			<?php tpoe_ranking( tpoe_filas( tpoe_agrupar( array( '404' ), $desde, $hasta, 'objeto', 20 ) ), __( 'Dirección pedida', 'tpo-estadisticas' ), __( 'Veces', 'tpo-estadisticas' ), __( 'Ninguna en este período.', 'tpo-estadisticas' ) ); ?>
 		</section>
@@ -924,7 +983,7 @@ function tpoe_seccion_lectura( $rango ) {
 	?>
 	<section class="tpoe-bloque tpoe-bloque--ancho">
 		<h2><?php esc_html_e( 'Hasta dónde leen', 'tpo-estadisticas' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'Porcentaje de las vistas de cada página que llegaron a la mitad y al final. Las páginas muy cortas no se miden.', 'tpo-estadisticas' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Porcentaje de las vistas de cada página que llegaron a la mitad y al final, y tiempo medio aproximado con la página a la vista. En las páginas muy cortas no se mide hasta dónde leen.', 'tpo-estadisticas' ); ?></p>
 
 		<?php if ( ! $paginas ) : ?>
 			<p class="tpoe-vacio"><?php esc_html_e( 'Todavía no hay datos en este período.', 'tpo-estadisticas' ); ?></p>
@@ -936,6 +995,7 @@ function tpoe_seccion_lectura( $rango ) {
 						<th scope="col" class="tpoe-num"><?php esc_html_e( 'Vistas', 'tpo-estadisticas' ); ?></th>
 						<th scope="col" class="tpoe-num"><?php esc_html_e( 'Llegan a la mitad', 'tpo-estadisticas' ); ?></th>
 						<th scope="col" class="tpoe-num"><?php esc_html_e( 'Llegan al final', 'tpo-estadisticas' ); ?></th>
+						<th scope="col" class="tpoe-num"><?php esc_html_e( 'Tiempo medio', 'tpo-estadisticas' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -955,6 +1015,7 @@ function tpoe_seccion_lectura( $rango ) {
 							<td class="tpoe-num"><?php echo esc_html( tpoe_numero( $datos['vistas'] ) ); ?></td>
 							<td class="tpoe-num"><?php echo esc_html( min( 100, round( $datos['50'] / $vistas * 100 ) ) . '%' ); ?></td>
 							<td class="tpoe-num"><?php echo esc_html( min( 100, round( $datos['100'] / $vistas * 100 ) ) . '%' ); ?></td>
+							<td class="tpoe-num"><?php echo esc_html( tpoe_duracion( tpoe_tiempo_medio( $datos['tiempo'] ) ) ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>

@@ -21,6 +21,20 @@ $wpdb->query( "DROP TABLE IF EXISTS {$tpoe_tabla}" );
 delete_option( 'tpoe_ajustes' );
 delete_option( 'tpoe_version_bd' );
 delete_option( 'tpoe_informe_enviado' );
+delete_option( 'tpoe_botones_detectados' );
+delete_option( 'tpoe_metricas_conocidas' );
+
+// Gráficos de los informes guardados en wp-content/uploads/tpo-estadisticas.
+$tpoe_subidas = wp_upload_dir( null, false );
+$tpoe_carpeta = trailingslashit( $tpoe_subidas['basedir'] ) . 'tpo-estadisticas';
+if ( is_dir( $tpoe_carpeta ) ) {
+	foreach ( (array) glob( $tpoe_carpeta . '/*' ) as $tpoe_archivo ) {
+		if ( is_string( $tpoe_archivo ) && is_file( $tpoe_archivo ) ) {
+			wp_delete_file( $tpoe_archivo );
+		}
+	}
+	rmdir( $tpoe_carpeta ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Carpeta propia, ya vacía.
+}
 
 wp_clear_scheduled_hook( 'tpoe_tarea_diaria' );
 

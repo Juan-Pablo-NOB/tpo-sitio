@@ -8,9 +8,9 @@ Lo desarrollé para [tuprofesiononline.com](https://tuprofesiononline.com) y par
 
 | Grupo | Métricas |
 |---|---|
-| Contactos | Clics en WhatsApp (botón flotante y enlaces del texto, por separado), llamadas, email, formularios enviados y abandonados, botones elegidos, redes sociales, «Cómo llegar» y descargas |
-| Visitas | Páginas vistas, visitas, de dónde llegan (buscadores, redes, asistentes de IA, otras webs), campañas con `utm`, celular o computadora, país (con Cloudflare) y páginas 404 |
-| Lectura | Qué porcentaje llega a la mitad y al final de cada página |
+| Contactos | Clics en WhatsApp (botón flotante y enlaces del texto, por separado), llamadas, email, formularios enviados y abandonados, botones elegidos, personas que copian el teléfono o el correo, redes sociales, «Cómo llegar» y descargas |
+| Visitas | Páginas vistas, visitas, de dónde llegan (buscadores, redes, asistentes de IA, otras webs), campañas con `utm`, celular o computadora, país (con Cloudflare), enlaces a otras webs y páginas 404 |
+| Lectura | Qué porcentaje llega a la mitad y al final de cada página, y cuánto tiempo se quedan (por tramos, con la pestaña a la vista) |
 | Estado del sitio | Actualizaciones pendientes, versión de PHP, HTTPS, visibilidad en buscadores, última copia de seguridad y entradas publicadas |
 
 De cada contacto se registra en qué página ocurrió, el día, la hora y el dispositivo. Así se ve qué páginas generan consultas y en qué momentos llegan.
@@ -21,9 +21,9 @@ De cada contacto se registra en qué página ocurrió, el día, la hora y el dis
 - **Menú «Estadísticas»** con cinco pestañas (Resumen, Contactos, Visitas, Lectura y Estado del sitio), filtro de fechas y comparación con el período anterior.
 - **Gráficos de barras hechos con HTML y CSS**, accesibles y sin librerías.
 - **Exportación** a Excel (CSV) y a PDF (informe A4 listo para imprimir).
-- **Informe mensual por email** automático, con botón de prueba.
+- **Informe mensual por email** automático, con el logo y los colores de la marca, tortas y barras, y botón de prueba.
 
-Cada sitio se configura en Ajustes → TPO Estadísticas: qué medir, qué botones seguir, qué roles no se cuentan, quién ve el panel y cuántos meses se guardan los datos.
+Cada sitio se configura en Ajustes → TPO Estadísticas: qué medir, qué botones seguir (el plugin los busca en cada página y se eligen con casillas), qué roles no se cuentan, quién ve el panel y cuántos meses se guardan los datos.
 
 ## Cómo está hecho
 
@@ -37,11 +37,14 @@ Cada sitio se configura en Ajustes → TPO Estadísticas: qué medir, qué boton
 | Exportaciones | CSV con `fputcsv` e informe imprimible | `includes/panel.php`, `includes/imprimir.php` |
 | Tareas programadas | WP-Cron: limpieza diaria e informe mensual | `includes/limpieza.php`, `includes/informe.php` |
 | Ajustes | Settings API | `includes/ajustes.php` |
+| Botones por página | Revisión de las páginas publicadas con `wp_remote_get` y `DOMDocument` | `includes/botones.php` |
+| Gráficos del informe | Barras con tablas HTML y tortas PNG dibujadas con GD | `includes/graficos.php`, `includes/informe.php` |
 
 ### Decisiones de diseño
 
 - **Totales, no visitas sueltas.** Cada evento suma 1 a una fila por combinación de día, hora, tipo, detalle, página, dispositivo y país, con `INSERT … ON DUPLICATE KEY UPDATE`. La tabla crece poco y las consultas del panel son rápidas.
 - **Medición en el navegador.** Así funciona aunque las páginas estén en caché (LiteSpeed, Cloudflare). El script queda fuera de los optimizadores que retrasan el JavaScript, para no perder visitas.
+- **Gráficos que se ven en cualquier correo.** Los programas de correo no ejecutan JavaScript ni muestran SVG: las barras son tablas HTML y las tortas, imágenes PNG con nombre imposible de adivinar.
 - **Formularios en el servidor.** Se cuentan cuando el plugin de formularios confirma el envío: no cuentan los intentos con errores y no se pueden falsear desde el navegador.
 
 ## Seguridad y privacidad

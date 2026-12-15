@@ -96,5 +96,34 @@ function tpoe_revisar_version() {
 	if ( ! wp_next_scheduled( 'tpoe_tarea_diaria' ) ) {
 		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'tpoe_tarea_diaria' );
 	}
+
+	tpoe_sumar_metricas_nuevas();
 }
 add_action( 'admin_init', 'tpoe_revisar_version' );
+
+/**
+ * Las métricas que agrega una actualización quedan activas también en los sitios
+ * que ya tenían los ajustes guardados (las que la persona desmarcó siguen desmarcadas).
+ */
+function tpoe_sumar_metricas_nuevas() {
+	$todas     = tpoe_claves_metricas();
+	$conocidas = get_option( 'tpoe_metricas_conocidas' );
+
+	if ( false === $conocidas ) {
+		// Las que existían hasta la versión 0.3.
+		$conocidas = array( 'llamar', 'whatsapp', 'email', 'formularios', 'botones', 'redes', 'mapas', 'descargas', 'vistas', 'origen', 'campanias', 'pais', 'error404', 'lectura' );
+	}
+
+	$nuevas = array_diff( $todas, (array) $conocidas );
+	if ( ! $nuevas ) {
+		return;
+	}
+
+	$ajustes = get_option( 'tpoe_ajustes' );
+	if ( is_array( $ajustes ) && isset( $ajustes['metricas'] ) ) {
+		$ajustes['metricas'] = array_values( array_unique( array_merge( (array) $ajustes['metricas'], $nuevas ) ) );
+		update_option( 'tpoe_ajustes', $ajustes );
+	}
+
+	update_option( 'tpoe_metricas_conocidas', $todas, false );
+}

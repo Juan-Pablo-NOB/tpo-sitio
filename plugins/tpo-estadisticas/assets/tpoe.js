@@ -109,6 +109,64 @@
 
 	var descargas = /\.(pdf|docx?|xlsx?|pptx?|odt|ods|zip|rar|7z|epub|csv|txt|mp3|mp4)$/i;
 
+	var sitio = window.location.hostname.replace( /^www\./, '' );
+
+	/**
+	 * Decodifica sin romperse con caracteres mal codificados.
+	 *
+	 * @param {string} texto Texto codificado.
+	 * @return {string}
+	 */
+	var decodificar = function ( texto ) {
+		try {
+			return decodeURIComponent( texto );
+		} catch ( e ) {
+			return texto;
+		}
+	};
+
+	/**
+	 * Texto de un botón como lo guarda el servidor al buscarlos (tpoe_normalizar_texto).
+	 *
+	 * @param {Element} elemento Botón.
+	 * @return {string}
+	 */
+	var textoBoton = function ( elemento ) {
+		var texto = ( elemento.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+		if ( ! texto ) {
+			texto = ( elemento.getAttribute( 'aria-label' ) || '' ).replace( /\s+/g, ' ' ).trim();
+		}
+		return texto.slice( 0, 100 );
+	};
+
+	/**
+	 * Destino de un botón como lo guarda el servidor (tpoe_normalizar_enlace).
+	 *
+	 * @param {Element} elemento Botón.
+	 * @return {string}
+	 */
+	var destinoBoton = function ( elemento ) {
+		var href = elemento.tagName === 'A' ? ( elemento.getAttribute( 'href' ) || '' ).trim() : '';
+		if ( ! href || href === '#' ) {
+			return '';
+		}
+
+		var url;
+		try {
+			url = new URL( elemento.href );
+		} catch ( e ) {
+			return '';
+		}
+
+		var host = url.hostname.replace( /^www\./, '' );
+		var ruta = decodificar( url.pathname ) || '/';
+		if ( ruta.length > 1 ) {
+			ruta = ruta.replace( /\/+$/, '' ) || '/';
+		}
+
+		return ( ( host === sitio ? '' : host ) + ruta + ( url.hash ? decodificar( url.hash ) : '' ) ).slice( 0, 200 );
+	};
+
 	/**
 	 * ¿Está el elemento dentro de algo fijo en la pantalla (un botón flotante)?
 	 *
@@ -166,11 +224,28 @@
 			return;
 		}
 
-		// Botones elegidos: atributo data-tpoe o selectores de los ajustes.
+		// Botones elegidos: atributo data-tpoe, botones marcados en los ajustes o selectores CSS.
 		if ( activa( 'botones' ) ) {
 			var marcado = objetivo.closest( '[data-tpoe]' );
+			var boton = objetivo.closest( 'a, button' );
+			var elegido = null;
+
+			if ( ! marcado && boton && datos.elegidos && datos.elegidos.length ) {
+				var texto = textoBoton( boton );
+				var destino = destinoBoton( boton );
+				datos.elegidos.some( function ( item ) {
+					if ( item.t === texto && item.e === destino ) {
+						elegido = item;
+						return true;
+					}
+					return false;
+				} );
+			}
+
 			if ( marcado ) {
 				enviar( 'boton', marcado.getAttribute( 'data-tpoe' ) );
+			} else if ( elegido ) {
+				enviar( 'boton', elegido.t );
 			} else {
 				( datos.botones || [] ).some( function ( boton ) {
 					try {
@@ -250,11 +325,46 @@
 
 		if ( activa( 'descargas' ) && ( enlace.hasAttribute( 'download' ) || descargas.test( url.pathname ) ) ) {
 			enviar( 'descarga', decodeURIComponent( url.pathname.split( '/' ).pop() || '' ) );
+			return;
+		}
+
+		// Enlaces a otras webs: solo el dominio de destino.
+		if ( activa( 'salidas' ) && /^https?:$/.test( url.protocol ) && host !== sitio && host.slice( -sitio.length - 1 ) !== '.' + sitio ) {
+			enviar( 'salida', host );
 		}
 	};
 
 	document.addEventListener( 'click', alHacerClic, true );
 	document.addEventListener( 'auxclick', alHacerClic, true );
+
+	/* ---------- Copian el teléfono o el correo ---------- */
+
+	if ( activa( 'copias' ) ) {
+		var copiado = { telefono: false, email: false };
+
+		document.addEventListener( 'copy', function () {
+			var texto = '';
+			try {
+				texto = String( window.getSelection() ).trim();
+			} catch ( e ) {
+				return;
+			}
+
+			// Solo se mira qué tipo de dato es; el texto copiado no se envía.
+			var tipo = '';
+			if ( /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( texto ) ) {
+				tipo = 'email';
+			} else if ( texto.length <= 30 && /^[+()\d\s.\-]+$/.test( texto ) && texto.replace( /\D/g, '' ).length >= 7 ) {
+				tipo = 'telefono';
+			}
+
+			// Una vez por página y tipo: copiar varias veces seguidas no suma de más.
+			if ( tipo && ! copiado[ tipo ] ) {
+				copiado[ tipo ] = true;
+				enviar( 'copia', tipo );
+			}
+		} );
+	}
 
 	/* ---------- Formularios abandonados ---------- */
 
@@ -298,6 +408,52 @@
 			// Si la página vuelve desde la caché del navegador, no se cuenta dos veces.
 			empezados = [];
 		} );
+	}
+
+	/* ---------- Tiempo en la página ---------- */
+
+	if ( activa( 'tiempo' ) && ! datos.es404 ) {
+		var visible = 0;
+		var desde = document.visibilityState === 'visible' ? Date.now() : 0;
+		var tiempoEnviado = false;
+
+		var tramo = function ( segundos ) {
+			if ( segundos < 10 ) {
+				return '0-10';
+			}
+			if ( segundos < 30 ) {
+				return '10-30';
+			}
+			if ( segundos < 60 ) {
+				return '30-60';
+			}
+			if ( segundos < 180 ) {
+				return '60-180';
+			}
+			return segundos < 600 ? '180-600' : '600+';
+		};
+
+		// Se cuenta solo el tiempo con la pestaña a la vista. Se envía al ocultarla por primera vez
+		// (cambiar de pestaña, cerrar o irse): es el momento más fiable, también en el celular.
+		var alOcultar = function () {
+			if ( desde ) {
+				visible += Date.now() - desde;
+				desde = 0;
+			}
+			if ( ! tiempoEnviado ) {
+				tiempoEnviado = true;
+				enviar( 'tiempo', tramo( Math.round( visible / 1000 ) ) );
+			}
+		};
+
+		document.addEventListener( 'visibilitychange', function () {
+			if ( document.visibilityState === 'hidden' ) {
+				alOcultar();
+			} else if ( ! desde ) {
+				desde = Date.now();
+			}
+		} );
+		window.addEventListener( 'pagehide', alOcultar );
 	}
 
 	/* ---------- Lectura ---------- */
