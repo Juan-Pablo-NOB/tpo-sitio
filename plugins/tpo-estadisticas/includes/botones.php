@@ -22,6 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function tpoe_normalizar_texto( $texto ) {
 	$texto = html_entity_decode( (string) $texto, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	$texto = trim( (string) preg_replace( '/\s+/u', ' ', $texto ) );
+	// Sin el aviso de «pestaña nueva» que se agrega para los lectores de pantalla.
+	$texto = trim( (string) preg_replace( '/\s*\(se abre[^)]*\)$/iu', '', $texto ) );
 
 	return mb_substr( $texto, 0, 100 );
 }
@@ -32,7 +34,7 @@ function tpoe_normalizar_texto( $texto ) {
  *
  * @param string $href Atributo href.
  * @param string $base Dirección de la página donde está el botón.
- * @return string|null Null si es un enlace que ya se mide solo (teléfono, correo, WhatsApp) o no es web.
+ * @return string|null Null si no es un enlace web ni de contacto (por ejemplo javascript:).
  */
 function tpoe_normalizar_enlace( $href, $base ) {
 	$href = trim( (string) $href );
@@ -40,7 +42,17 @@ function tpoe_normalizar_enlace( $href, $base ) {
 		return '';
 	}
 
-	if ( preg_match( '/^(tel|mailto|whatsapp|sms|javascript):/i', $href ) ) {
+	// Enlaces de contacto: se comparan por el número o la dirección.
+	if ( preg_match( '/^tel:(.*)$/i', $href, $m ) ) {
+		return 'tel:' . preg_replace( '/[^0-9+]/', '', rawurldecode( $m[1] ) );
+	}
+	if ( preg_match( '/^mailto:([^?]*)/i', $href, $m ) ) {
+		return 'mailto:' . strtolower( trim( rawurldecode( $m[1] ) ) );
+	}
+	if ( preg_match( '/^whatsapp:/i', $href ) ) {
+		return 'whatsapp';
+	}
+	if ( preg_match( '/^[a-z][a-z0-9+.-]*:/i', $href ) && ! preg_match( '/^https?:/i', $href ) ) {
 		return null;
 	}
 
@@ -50,11 +62,7 @@ function tpoe_normalizar_enlace( $href, $base ) {
 		return null;
 	}
 
-	$host = (string) preg_replace( '/^www\./', '', strtolower( $partes['host'] ) );
-	if ( preg_match( '/^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|chat\.whatsapp\.com)$/', $host ) ) {
-		return null;
-	}
-
+	$host  = (string) preg_replace( '/^www\./', '', strtolower( $partes['host'] ) );
 	$sitio = (string) preg_replace( '/^www\./', '', strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
 	$ruta  = rawurldecode( $partes['path'] ?? '/' );
 	$ruta  = '' === $ruta ? '/' : $ruta;
@@ -72,6 +80,26 @@ function tpoe_normalizar_enlace( $href, $base ) {
 }
 
 /**
+ * Tipo de contacto de un destino ya normalizado.
+ *
+ * @param string $enlace Destino normalizado.
+ * @return string whatsapp, telefono, email o vacío.
+ */
+function tpoe_tipo_enlace( $enlace ) {
+	if ( 0 === strpos( $enlace, 'tel:' ) ) {
+		return 'telefono';
+	}
+	if ( 0 === strpos( $enlace, 'mailto:' ) ) {
+		return 'email';
+	}
+	if ( 'whatsapp' === $enlace || preg_match( '#^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|chat\.whatsapp\.com)(/|$)#', $enlace ) ) {
+		return 'whatsapp';
+	}
+
+	return '';
+}
+
+/**
  * Identificador corto y estable de un botón.
  *
  * @param string $ambito «*» para cabecera y pie, «p:ID» para una página.
@@ -81,36 +109,6 @@ function tpoe_normalizar_enlace( $href, $base ) {
  */
 function tpoe_id_boton( $ambito, $texto, $enlace ) {
 	return substr( md5( $ambito . '|' . $texto . '|' . $enlace ), 0, 12 );
-}
-
-/**
- * Selector CSS corto para un elemento: su id, una clase propia (no las genéricas de WordPress)
- * o la de un contenedor cercano seguida de « a».
- *
- * @param DOMElement $nodo Elemento.
- * @return string Vacío si no hay nada estable para identificarlo.
- */
-function tpoe_selector_css( $nodo ) {
-	$genericas = '/^(wp-block-|wp-element-|has-|is-|alignwide|alignfull|aligncenter|screen-reader)/';
-	$sufijo    = '';
-
-	// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Propiedad de DOMDocument.
-	for ( $paso = 0; $nodo instanceof DOMElement && $paso < 4; $paso++, $nodo = $nodo->parentNode ) {
-		$id = trim( $nodo->getAttribute( 'id' ) );
-		if ( '' !== $id && preg_match( '/^[A-Za-z][\w-]*$/', $id ) ) {
-			return '#' . $id . $sufijo;
-		}
-
-		foreach ( preg_split( '/\s+/', trim( $nodo->getAttribute( 'class' ) ) ) as $clase ) {
-			if ( '' !== $clase && preg_match( '/^[A-Za-z_][\w-]*$/', $clase ) && ! preg_match( $genericas, $clase ) ) {
-				return '.' . $clase . $sufijo;
-			}
-		}
-
-		$sufijo = ' a';
-	}
-
-	return '';
 }
 
 /**
@@ -125,9 +123,8 @@ function tpoe_selector_css( $nodo ) {
  */
 function tpoe_botones_en_html( $html, $url ) {
 	$resultado = array(
-		'pagina'   => array(),
-		'global'   => array(),
-		'whatsapp' => array(),
+		'pagina' => array(),
+		'global' => array(),
 	);
 
 	if ( '' === trim( (string) $html ) || ! class_exists( 'DOMDocument' ) ) {
@@ -140,11 +137,13 @@ function tpoe_botones_en_html( $html, $url ) {
 	libxml_clear_errors();
 	libxml_use_internal_errors( $previo );
 
-	$xpath = new DOMXPath( $dom );
-	$clase = "contains(translate(@class, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '%s')";
-	$tiene = sprintf( $clase, 'button' ) . ' or ' . sprintf( $clase, 'boton' ) . ' or ' . sprintf( $clase, 'btn' );
-	// Fuera los avisos de cookies (Complianz, CookieYes, Cookiebot y otros): aparecen en todas las páginas y no son botones del sitio.
-	$minus   = "translate(%s, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')";
+	$xpath    = new DOMXPath( $dom );
+	$minus    = "translate(%s, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')";
+	$clase    = 'contains(' . sprintf( $minus, '@class' ) . ", '%s')";
+	$tiene    = sprintf( $clase, 'button' ) . ' or ' . sprintf( $clase, 'boton' ) . ' or ' . sprintf( $clase, 'btn' );
+	$contacto = "starts-with(@href, 'tel:') or starts-with(@href, 'mailto:') or starts-with(@href, 'whatsapp:') or contains(@href, 'wa.me/') or contains(@href, 'whatsapp.com/')";
+
+	// Fuera los avisos de cookies (Complianz, CookieYes, Cookiebot y otros): no son botones del sitio.
 	$cookies = array();
 	foreach ( array( 'cookie', 'cmplz', 'consent', 'cky-', 'gdpr' ) as $palabra ) {
 		$cookies[] = 'contains(' . sprintf( $minus, '@class' ) . ", '{$palabra}')";
@@ -152,7 +151,8 @@ function tpoe_botones_en_html( $html, $url ) {
 	}
 	$sin_cookies = 'not(ancestor-or-self::*[' . implode( ' or ', $cookies ) . '])';
 
-	$nodos = $xpath->query( "//a[{$tiene}][not(ancestor::form)][{$sin_cookies}] | //button[{$tiene}][not(ancestor::form)][{$sin_cookies}]" );
+	// Botones (por su clase) y todos los enlaces de WhatsApp, teléfono y correo.
+	$nodos = $xpath->query( "//a[{$tiene} or {$contacto}][not(ancestor::form)][{$sin_cookies}] | //button[{$tiene}][not(ancestor::form)][{$sin_cookies}]" );
 
 	if ( ! $nodos ) {
 		return $resultado;
@@ -173,7 +173,8 @@ function tpoe_botones_en_html( $html, $url ) {
 		if ( '' === $texto ) {
 			$texto = tpoe_normalizar_texto( $nodo->getAttribute( 'aria-label' ) );
 		}
-		if ( '' === $texto ) {
+		// Sin letras ni números (flechas de un carrusel, por ejemplo) no es un botón para medir.
+		if ( ! preg_match( '/[\p{L}\p{N}]/u', $texto ) ) {
 			continue;
 		}
 
@@ -188,44 +189,13 @@ function tpoe_botones_en_html( $html, $url ) {
 		$resultado[ $grupo ][ $texto . '|' . $enlace ] = array(
 			'texto'  => $texto,
 			'enlace' => $enlace,
-		);
-	}
-
-	// Enlaces de WhatsApp: candidatos para elegir cuál es el botón flotante.
-	$wa = $xpath->query( "//a[contains(@href, 'wa.me') or contains(@href, 'whatsapp.com') or starts-with(@href, 'whatsapp:')][{$sin_cookies}]" );
-	foreach ( $wa ? $wa : array() as $nodo ) {
-		if ( ! $nodo instanceof DOMElement ) {
-			continue;
-		}
-
-		$selector = tpoe_selector_css( $nodo );
-		if ( '' === $selector ) {
-			continue;
-		}
-
-		$texto = tpoe_normalizar_texto( $nodo->textContent );
-		if ( '' === $texto ) {
-			$texto = tpoe_normalizar_texto( $nodo->getAttribute( 'aria-label' ) );
-		}
-		// Sin el aviso de «pestaña nueva» que agregan los lectores de pantalla.
-		$texto = trim( (string) preg_replace( '/\s*\(se abre[^)]*\)\s*$/iu', '', $texto ) );
-
-		$marcas = strtolower( $selector . ' ' . $nodo->getAttribute( 'class' ) );
-		$lugar  = $xpath->evaluate( 'boolean(ancestor::header)', $nodo ) ? 'cabecera' : ( $xpath->evaluate( 'boolean(ancestor::footer)', $nodo ) ? 'pie' : 'pagina' );
-
-		$resultado['whatsapp'][ $selector ] = array(
-			'selector' => $selector,
-			'texto'    => '' !== $texto ? mb_substr( $texto, 0, 60 ) : 'WhatsApp',
-			'lugar'    => $lugar,
-			// Pista: los flotantes suelen llamarse así y no estar en la cabecera ni en el pie.
-			'flotante' => 'pagina' === $lugar && (bool) preg_match( '/flot|float|fixed|sticky|fijo|-wa\b|wa-/', $marcas ),
+			'tipo'   => tpoe_tipo_enlace( $enlace ),
 		);
 	}
 	// phpcs:enable
 
-	$resultado['whatsapp'] = array_values( $resultado['whatsapp'] );
-	$resultado['pagina']   = array_values( $resultado['pagina'] );
-	$resultado['global']   = array_values( $resultado['global'] );
+	$resultado['pagina'] = array_values( $resultado['pagina'] );
+	$resultado['global'] = array_values( $resultado['global'] );
 
 	return $resultado;
 }
@@ -281,7 +251,6 @@ function tpoe_buscar_botones() {
 	$paginas   = array();
 	$global    = array();
 	$errores   = array();
-	$whatsapp  = array();
 	$revisadas = 0;
 	$portada   = (int) get_option( 'page_on_front' );
 
@@ -305,12 +274,6 @@ function tpoe_buscar_botones() {
 		$encontrados = tpoe_botones_en_html( wp_remote_retrieve_body( $respuesta ), $url );
 		$clave       = 'p:' . $id;
 		++$revisadas;
-
-		foreach ( $encontrados['whatsapp'] as $candidato ) {
-			$previo                             = $whatsapp[ $candidato['selector'] ] ?? array( 'paginas' => 0 );
-			$candidato['paginas']               = $previo['paginas'] + 1;
-			$whatsapp[ $candidato['selector'] ] = $candidato;
-		}
 
 		foreach ( $encontrados['global'] as $boton ) {
 			$boton['id'] = tpoe_id_boton( '*', $boton['texto'], $boton['enlace'] );
@@ -364,23 +327,11 @@ function tpoe_buscar_botones() {
 		)
 	);
 
-	// WhatsApp: primero los que parecen flotantes y los que están en más páginas.
-	uasort(
-		$whatsapp,
-		static function ( $a, $b ) {
-			return array( $b['flotante'], $b['paginas'] ) <=> array( $a['flotante'], $a['paginas'] );
-		}
-	);
-	foreach ( $whatsapp as $selector => $candidato ) {
-		$whatsapp[ $selector ]['todas'] = $revisadas > 1 && $candidato['paginas'] >= $revisadas;
-	}
-
 	$datos = array(
-		'fecha'    => time(),
-		'global'   => array_values( $global ),
-		'paginas'  => $paginas,
-		'errores'  => $errores,
-		'whatsapp' => array_values( array_slice( $whatsapp, 0, 8 ) ),
+		'fecha'   => time(),
+		'global'  => array_values( $global ),
+		'paginas' => $paginas,
+		'errores' => $errores,
 	);
 
 	update_option( 'tpoe_botones_detectados', $datos, false );
@@ -399,25 +350,28 @@ function tpoe_botones_detectados() {
 	return wp_parse_args(
 		is_array( $datos ) ? $datos : array(),
 		array(
-			'fecha'    => 0,
-			'global'   => array(),
-			'paginas'  => array(),
-			'errores'  => array(),
-			'whatsapp' => array(),
+			'fecha'   => 0,
+			'global'  => array(),
+			'paginas' => array(),
+			'errores' => array(),
 		)
 	);
 }
 
 /**
- * ¿Está elegido el botón? Mientras no se guarden los ajustes de botones, se miden todos.
+ * ¿Está elegido el botón? Se miden todos salvo los que se desmarcaron en los ajustes.
  *
  * @param string $id Identificador del botón.
  * @return bool
  */
 function tpoe_boton_activo( $id ) {
 	$activos = tpoe_ajuste( 'botones_activos' );
+	if ( null === $activos || in_array( $id, (array) $activos, true ) ) {
+		return true;
+	}
 
-	return null === $activos || in_array( $id, (array) $activos, true );
+	// Un botón nuevo (que no estaba en la lista cuando se guardaron los ajustes) se mide hasta que se desmarque.
+	return ! in_array( $id, (array) tpoe_ajuste( 'botones_listados' ), true );
 }
 
 /**
@@ -503,13 +457,21 @@ function tpoe_campo_botones() {
 	$datos  = tpoe_botones_detectados();
 	$buscar = wp_nonce_url( admin_url( 'admin-post.php?action=tpoe_buscar_botones' ), 'tpoe_buscar_botones' );
 
-	$casilla = static function ( $boton ) {
+	$tipos = array(
+		'whatsapp' => __( 'WhatsApp', 'tpo-estadisticas' ),
+		'telefono' => __( 'Teléfono', 'tpo-estadisticas' ),
+		'email'    => __( 'Correo', 'tpo-estadisticas' ),
+	);
+
+	$casilla = static function ( $boton ) use ( $tipos ) {
+		$tipo    = $boton['tipo'] ?? tpoe_tipo_enlace( $boton['enlace'] );
 		$destino = '' === $boton['enlace'] ? '' : '→ ' . $boton['enlace'];
 		printf(
-			'<label class="tpoe-casilla tpoe-boton"><input type="checkbox" name="tpoe_ajustes[botones_activos][]" value="%1$s"%2$s> <span class="tpoe-boton__texto">%3$s</span> <span class="tpoe-boton__destino">%4$s</span></label>',
+			'<label class="tpoe-casilla tpoe-boton"><input type="hidden" name="tpoe_ajustes[botones_listados][]" value="%1$s"><input type="checkbox" name="tpoe_ajustes[botones_activos][]" value="%1$s"%2$s> <span class="tpoe-boton__texto">%3$s</span>%4$s <span class="tpoe-boton__destino">%5$s</span></label>',
 			esc_attr( $boton['id'] ),
 			checked( tpoe_boton_activo( $boton['id'] ), true, false ),
 			esc_html( $boton['texto'] ),
+			isset( $tipos[ $tipo ] ) ? ' <span class="tpoe-etiqueta tpoe-etiqueta--' . esc_attr( $tipo ) . '">' . esc_html( $tipos[ $tipo ] ) . '</span>' : '',
 			esc_html( $destino )
 		);
 	};
@@ -523,14 +485,14 @@ function tpoe_campo_botones() {
 		return;
 	}
 
-	echo '<p class="description">' . esc_html__( 'Marcá los botones que querés medir. Las llamadas, los correos y WhatsApp se miden solos y no aparecen aquí.', 'tpo-estadisticas' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Estos son los botones de cada página, incluidos los de WhatsApp, teléfono y correo. Marcá los que querés ver uno por uno en las estadísticas. Los clics en WhatsApp, teléfono y correo se cuentan siempre como contacto, estén marcados o no: marcarlos suma el detalle de qué botón fue. Las páginas sin botones no aparecen, pero sus visitas se miden igual.', 'tpo-estadisticas' ) . '</p>';
 
 	if ( ! $datos['global'] && ! $datos['paginas'] ) {
 		echo '<p class="tpoe-vacio">' . esc_html__( 'No se encontraron botones en las páginas publicadas.', 'tpo-estadisticas' ) . '</p>';
 	}
 
 	if ( $datos['global'] ) {
-		echo '<fieldset class="tpoe-grupo tpoe-grupo--botones"><legend><strong>' . esc_html__( 'En todas las páginas (cabecera y pie)', 'tpo-estadisticas' ) . '</strong></legend>';
+		echo '<fieldset class="tpoe-grupo tpoe-grupo--botones"><legend><strong>' . esc_html__( 'En todas las páginas (cabecera, pie y botón flotante)', 'tpo-estadisticas' ) . '</strong></legend>';
 		array_map( $casilla, $datos['global'] );
 		echo '</fieldset>';
 	}
@@ -572,63 +534,4 @@ function tpoe_campo_botones() {
 			)
 		);
 	}
-}
-
-/**
- * Opciones para el botón flotante de WhatsApp: detección automática o uno de los
- * enlaces de WhatsApp encontrados al buscar los botones.
- */
-function tpoe_campo_flotante() {
-	$datos      = tpoe_botones_detectados();
-	$actual     = (string) tpoe_ajuste( 'selector_flot' );
-	$candidatos = $datos['whatsapp'];
-	$conocido   = '' === $actual || in_array( $actual, array_column( $candidatos, 'selector' ), true );
-
-	$lugares = array(
-		'cabecera' => __( 'en la cabecera', 'tpo-estadisticas' ),
-		'pie'      => __( 'en el pie', 'tpo-estadisticas' ),
-		'pagina'   => __( 'en el contenido', 'tpo-estadisticas' ),
-	);
-	?>
-	<p class="description"><?php esc_html_e( 'Los clics en WhatsApp se separan en «botón flotante» y «enlaces en el texto». Elegí cuál de los botones de WhatsApp de tu sitio es el flotante (el que queda fijo en la pantalla).', 'tpo-estadisticas' ); ?></p>
-	<fieldset class="tpoe-grupo tpoe-grupo--botones">
-		<legend class="screen-reader-text"><?php esc_html_e( 'Botón flotante de WhatsApp', 'tpo-estadisticas' ); ?></legend>
-
-		<label class="tpoe-casilla tpoe-boton">
-			<input type="radio" name="tpoe_ajustes[selector_flot]" value="" <?php checked( '', $actual ); ?>>
-			<span class="tpoe-boton__texto"><?php esc_html_e( 'Detectarlo solo (recomendado)', 'tpo-estadisticas' ); ?></span>
-			<span class="tpoe-boton__destino"><?php esc_html_e( 'cuenta como flotante el que está fijo en la pantalla', 'tpo-estadisticas' ); ?></span>
-		</label>
-
-		<?php foreach ( $candidatos as $candidato ) : ?>
-			<label class="tpoe-casilla tpoe-boton">
-				<input type="radio" name="tpoe_ajustes[selector_flot]" value="<?php echo esc_attr( $candidato['selector'] ); ?>" <?php checked( $candidato['selector'], $actual ); ?>>
-				<span class="tpoe-boton__texto">«<?php echo esc_html( $candidato['texto'] ); ?>»</span>
-				<span class="tpoe-boton__destino">
-					<?php
-					echo esc_html(
-						( ! empty( $candidato['todas'] ) ? __( 'en todas las páginas', 'tpo-estadisticas' ) : $lugares[ $candidato['lugar'] ] ?? '' )
-						. ' · ' . $candidato['selector']
-					);
-					?>
-				</span>
-				<?php if ( ! empty( $candidato['flotante'] ) ) : ?>
-					<span class="tpoe-etiqueta"><?php esc_html_e( 'parece el flotante', 'tpo-estadisticas' ); ?></span>
-				<?php endif; ?>
-			</label>
-		<?php endforeach; ?>
-
-		<label class="tpoe-casilla tpoe-boton">
-			<input type="radio" name="tpoe_ajustes[selector_flot]" value="__otro" <?php checked( ! $conocido ); ?>>
-			<span class="tpoe-boton__texto"><?php esc_html_e( 'Otro (escribir el selector CSS)', 'tpo-estadisticas' ); ?></span>
-		</label>
-		<label for="tpoe-flotante-otro" class="screen-reader-text"><?php esc_html_e( 'Selector CSS del botón flotante', 'tpo-estadisticas' ); ?></label>
-		<input type="text" id="tpoe-flotante-otro" name="tpoe_ajustes[selector_flot_otro]" value="<?php echo esc_attr( $conocido ? '' : $actual ); ?>" class="regular-text code tpoe-otro" placeholder=".mi-boton-whatsapp">
-	</fieldset>
-	<?php if ( ! $datos['fecha'] ) : ?>
-		<p class="description"><?php esc_html_e( 'Buscá los botones del sitio (arriba) para ver aquí los botones de WhatsApp encontrados.', 'tpo-estadisticas' ); ?></p>
-	<?php elseif ( ! $candidatos ) : ?>
-		<p class="description"><?php esc_html_e( 'No se encontraron botones de WhatsApp en las páginas revisadas.', 'tpo-estadisticas' ); ?></p>
-	<?php endif; ?>
-	<?php
 }

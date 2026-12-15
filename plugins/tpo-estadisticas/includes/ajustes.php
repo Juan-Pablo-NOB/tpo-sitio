@@ -64,17 +64,18 @@ function tpoe_claves_metricas() {
  */
 function tpoe_ajustes_defecto() {
 	return array(
-		'metricas'        => tpoe_claves_metricas(),
-		'roles_excluidos' => array( 'administrator', 'editor' ),
-		'selector_flot'   => '',
-		'botones'         => '',
-		'botones_activos' => null,
-		'meses'           => 24,
-		'roles_ver'       => array( 'administrator' ),
-		'informe_activo'  => false,
-		'informe_correos' => '',
-		'informe_logo'    => '',
-		'informe_logo_id' => 0,
+		'metricas'         => tpoe_claves_metricas(),
+		'roles_excluidos'  => array( 'administrator', 'editor' ),
+		'selector_flot'    => '',
+		'botones'          => '',
+		'botones_activos'  => null,
+		'botones_listados' => array(),
+		'meses'            => 24,
+		'roles_ver'        => array( 'administrator' ),
+		'informe_activo'   => false,
+		'informe_correos'  => '',
+		'informe_logo'     => '',
+		'informe_logo_id'  => 0,
 	);
 }
 
@@ -161,11 +162,7 @@ function tpoe_sanear_ajustes( $entrada ) {
 		}
 	}
 
-	// Botón flotante: «Otro» usa el selector escrito a mano.
 	$flotante = (string) ( $entrada['selector_flot'] ?? '' );
-	if ( '__otro' === $flotante ) {
-		$flotante = (string) ( $entrada['selector_flot_otro'] ?? '' );
-	}
 
 	// Logo del informe: una imagen PNG, JPG o GIF de la biblioteca de medios.
 	$logo_id = absint( $entrada['informe_logo_id'] ?? 0 );
@@ -175,30 +172,38 @@ function tpoe_sanear_ajustes( $entrada ) {
 	$logo_url = $logo_id ? '' : trim( (string) ( $entrada['informe_logo'] ?? '' ) );
 
 	// Botones elegidos: solo si el formulario trajo la lista; si no, se conserva lo guardado.
-	$activos = tpoe_ajuste( 'botones_activos' );
-	if ( ! empty( $entrada['botones_lista'] ) ) {
-		$activos = array_values(
-			array_filter(
-				array_map( 'sanitize_key', (array) ( $entrada['botones_activos'] ?? array() ) ),
-				static function ( $id ) {
-					return (bool) preg_match( '/^[a-f0-9]{12}$/', $id );
-				}
+	$solo_ids = static function ( $lista ) {
+		return array_values(
+			array_unique(
+				array_filter(
+					array_map( 'sanitize_key', (array) $lista ),
+					static function ( $id ) {
+						return (bool) preg_match( '/^[a-f0-9]{12}$/', $id );
+					}
+				)
 			)
 		);
+	};
+	$activos  = tpoe_ajuste( 'botones_activos' );
+	$listados = (array) tpoe_ajuste( 'botones_listados' );
+	if ( ! empty( $entrada['botones_lista'] ) ) {
+		$activos  = $solo_ids( $entrada['botones_activos'] ?? array() );
+		$listados = $solo_ids( $entrada['botones_listados'] ?? array() );
 	}
 
 	return array(
-		'metricas'        => array_map( 'sanitize_key', $metricas ),
-		'roles_excluidos' => array_map( 'sanitize_key', $excluir ),
-		'selector_flot'   => mb_substr( trim( wp_strip_all_tags( $flotante ) ), 0, 200 ),
-		'botones'         => implode( "\n", array_slice( $botones, 0, 30 ) ),
-		'botones_activos' => $activos,
-		'meses'           => in_array( $meses, array( 6, 12, 24, 36 ), true ) ? $meses : 24,
-		'roles_ver'       => array_map( 'sanitize_key', $ver ),
-		'informe_activo'  => ! empty( $entrada['informe_activo'] ),
-		'informe_correos' => tpoe_sanear_correos( (string) ( $entrada['informe_correos'] ?? '' ) ),
-		'informe_logo'    => '' === $logo_url ? '' : esc_url_raw( $logo_url, array( 'https', 'http' ) ),
-		'informe_logo_id' => $logo_id,
+		'metricas'         => array_map( 'sanitize_key', $metricas ),
+		'roles_excluidos'  => array_map( 'sanitize_key', $excluir ),
+		'selector_flot'    => mb_substr( trim( wp_strip_all_tags( $flotante ) ), 0, 200 ),
+		'botones'          => implode( "\n", array_slice( $botones, 0, 30 ) ),
+		'botones_activos'  => $activos,
+		'botones_listados' => $listados,
+		'meses'            => in_array( $meses, array( 6, 12, 24, 36 ), true ) ? $meses : 24,
+		'roles_ver'        => array_map( 'sanitize_key', $ver ),
+		'informe_activo'   => ! empty( $entrada['informe_activo'] ),
+		'informe_correos'  => tpoe_sanear_correos( (string) ( $entrada['informe_correos'] ?? '' ) ),
+		'informe_logo'     => '' === $logo_url ? '' : esc_url_raw( $logo_url, array( 'https', 'http' ) ),
+		'informe_logo_id'  => $logo_id,
 	);
 }
 
@@ -342,13 +347,12 @@ function tpoe_pagina_ajustes() {
 							<p class="description" id="tpoe-botones-ayuda">
 								<?php esc_html_e( 'Para botones que no aparecen en la lista (por ejemplo, los que se agregan con JavaScript). Una línea por botón: selector CSS | nombre que se muestra. Ejemplo: .boton-presupuesto | Pedir presupuesto. También se mide cualquier elemento con el atributo data-tpoe="Nombre".', 'tpo-estadisticas' ); ?>
 							</p>
+							<p>
+								<label for="tpoe-flotante"><strong><?php esc_html_e( 'Botón flotante de WhatsApp', 'tpo-estadisticas' ); ?></strong></label><br>
+								<input type="text" id="tpoe-flotante" name="tpoe_ajustes[selector_flot]" value="<?php echo esc_attr( (string) $ajustes['selector_flot'] ); ?>" class="regular-text code" placeholder=".mi-boton-whatsapp" aria-describedby="tpoe-flotante-ayuda">
+							</p>
+							<p class="description" id="tpoe-flotante-ayuda"><?php esc_html_e( 'Los clics en WhatsApp se separan solos según dónde está el botón: cabecera, pie, contenido o botón flotante (el que queda fijo en la pantalla). Completá esto solo si el flotante no se reconoce bien.', 'tpo-estadisticas' ); ?></p>
 						</details>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Botón flotante de WhatsApp', 'tpo-estadisticas' ); ?></th>
-					<td>
-						<?php tpoe_campo_flotante(); ?>
 					</td>
 				</tr>
 				<tr>
@@ -503,7 +507,7 @@ function tpoe_estilos_ajustes( $pantalla ) {
 		. '.tpoe-boton__destino{color:#646970;font-family:"Fira Code",Consolas,monospace;font-size:12px;word-break:break-all}'
 		. '.tpoe-avanzado{max-width:760px;margin-top:8px}.tpoe-avanzado summary{cursor:pointer;color:#2271b1}.tpoe-avanzado textarea{margin-top:8px}'
 		. '.tpoe-etiqueta{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#801c16;color:#fff;font-size:11px;line-height:18px}'
-		. '.tpoe-otro{margin:0 0 8px 24px}'
+		. '.tpoe-etiqueta--telefono,.tpoe-etiqueta--email{background:#3a4f66}.tpoe-etiqueta--whatsapp{background:#1e7d45}'
 		. '.tpoe-logo{max-width:760px;margin-top:20px;padding:14px 16px;border:1px solid #dcdcde;border-left:4px solid #801c16;background:#fff}.tpoe-logo__titulo{margin:0 0 4px}'
 		. '.tpoe-logo__fila{display:flex;gap:16px;align-items:center;margin:12px 0 8px}.tpoe-logo__fila .button{margin-right:6px}'
 		. '.tpoe-logo__vista{display:flex;flex:0 0 72px;width:72px;height:72px;align-items:center;justify-content:center;border:1px dashed #c3c4c7;border-radius:8px;background:#f6f7f7;overflow:hidden;color:#646970;font-size:12px;text-align:center}'

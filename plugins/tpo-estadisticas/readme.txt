@@ -4,7 +4,7 @@ Tags: estadísticas, analítica, contactos, whatsapp, sin cookies
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,10 @@ TPO Core, Fluent Forms, Contact Form 7, WPForms, Gravity Forms, Elementor Pro, F
 3. Las estadísticas aparecen en el menú «Estadísticas» y en el Escritorio.
 
 == Changelog ==
+
+= 0.4.2 =
+* Botones a medir: ahora también lista los botones y enlaces de WhatsApp, teléfono y correo de cada página, con su etiqueta. Se ignoran los botones sin texto (flechas de carruseles). Los botones nuevos que aparecen en una búsqueda quedan marcados.
+* WhatsApp: los clics se separan solos en botón flotante, cabecera, pie y contenido. La elección del botón flotante pasa a la sección avanzada.
 
 = 0.4.1 =
 * Logo del informe: se elige desde la biblioteca de medios, con vista previa y explicación.

@@ -169,7 +169,7 @@ function tpoe_imprimir() {
 						tpoe_filas(
 							tpoe_agrupar( array( 'whatsapp' ), $desde, $hasta, 'detalle' ),
 							static function ( $valor ) {
-								return 'flotante' === $valor ? __( 'WhatsApp: botón flotante', 'tpo-estadisticas' ) : __( 'WhatsApp: enlaces en el texto', 'tpo-estadisticas' );
+								return __( 'WhatsApp:', 'tpo-estadisticas' ) . ' ' . tpoe_nombre_lugar_whatsapp( $valor );
 							}
 						),
 						__( 'Lugar', 'tpo-estadisticas' ),

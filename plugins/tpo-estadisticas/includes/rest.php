@@ -168,7 +168,7 @@ function tpoe_validar_detalle( $tipo, $detalle, $origen ) {
 			return $correo ? strtolower( $correo ) : '';
 
 		case 'whatsapp':
-			return in_array( $detalle, array( 'flotante', 'enlace' ), true ) ? $detalle : null;
+			return in_array( $detalle, array( 'flotante', 'cabecera', 'pie', 'contenido', 'enlace' ), true ) ? $detalle : null;
 
 		case 'red':
 			$redes = array( 'instagram', 'facebook', 'linkedin', 'tiktok', 'youtube', 'x', 'threads', 'pinterest' );

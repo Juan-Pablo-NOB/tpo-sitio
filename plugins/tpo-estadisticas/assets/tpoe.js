@@ -132,9 +132,13 @@
 	 * @return {string}
 	 */
 	var textoBoton = function ( elemento ) {
-		var texto = ( elemento.textContent || '' ).replace( /\s+/g, ' ' ).trim();
+		var limpiar = function ( valor ) {
+			// Igual que en el servidor: sin espacios de más ni el aviso de «pestaña nueva».
+			return ( valor || '' ).replace( /\s+/g, ' ' ).trim().replace( /\s*\(se abre[^)]*\)$/i, '' ).trim();
+		};
+		var texto = limpiar( elemento.textContent );
 		if ( ! texto ) {
-			texto = ( elemento.getAttribute( 'aria-label' ) || '' ).replace( /\s+/g, ' ' ).trim();
+			texto = limpiar( elemento.getAttribute( 'aria-label' ) );
 		}
 		return texto.slice( 0, 100 );
 	};
@@ -149,6 +153,18 @@
 		var href = elemento.tagName === 'A' ? ( elemento.getAttribute( 'href' ) || '' ).trim() : '';
 		if ( ! href || href === '#' ) {
 			return '';
+		}
+
+		var tel = /^tel:(.*)$/i.exec( href );
+		if ( tel ) {
+			return 'tel:' + decodificar( tel[ 1 ] ).replace( /[^0-9+]/g, '' );
+		}
+		var correo = /^mailto:([^?]*)/i.exec( href );
+		if ( correo ) {
+			return 'mailto:' + decodificar( correo[ 1 ] ).trim().toLowerCase();
+		}
+		if ( /^whatsapp:/i.test( href ) ) {
+			return 'whatsapp';
 		}
 
 		var url;
@@ -211,6 +227,22 @@
 		}
 
 		return '';
+	};
+
+	/**
+	 * Dónde está el botón de WhatsApp: flotante, cabecera, pie o contenido.
+	 *
+	 * @param {Element} enlace Enlace.
+	 * @return {string}
+	 */
+	var lugarWhatsapp = function ( enlace ) {
+		if ( esFlotante( enlace ) ) {
+			return 'flotante';
+		}
+		if ( enlace.closest( 'header' ) ) {
+			return 'cabecera';
+		}
+		return enlace.closest( 'footer' ) ? 'pie' : 'contenido';
 	};
 
 	var alHacerClic = function ( evento ) {
@@ -285,7 +317,7 @@
 
 		if ( protocolo === 'whatsapp' ) {
 			if ( activa( 'whatsapp' ) ) {
-				enviar( 'whatsapp', esFlotante( enlace ) ? 'flotante' : 'enlace' );
+				enviar( 'whatsapp', lugarWhatsapp( enlace ) );
 			}
 			return;
 		}
@@ -301,7 +333,7 @@
 
 		if ( /^(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|chat\.whatsapp\.com)$/.test( host ) ) {
 			if ( activa( 'whatsapp' ) ) {
-				enviar( 'whatsapp', esFlotante( enlace ) ? 'flotante' : 'enlace' );
+				enviar( 'whatsapp', lugarWhatsapp( enlace ) );
 			}
 			return;
 		}

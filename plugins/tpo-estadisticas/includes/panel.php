@@ -727,9 +727,7 @@ function tpoe_seccion_contactos( $rango ) {
 			tpoe_ranking(
 				tpoe_filas(
 					tpoe_agrupar( array( 'whatsapp' ), $desde, $hasta, 'detalle' ),
-					static function ( $valor ) {
-						return 'flotante' === $valor ? __( 'Botón flotante', 'tpo-estadisticas' ) : __( 'Enlaces en el texto', 'tpo-estadisticas' );
-					}
+					'tpoe_nombre_lugar_whatsapp'
 				),
 				__( 'Lugar', 'tpo-estadisticas' ),
 				__( 'Clics', 'tpo-estadisticas' )
@@ -860,6 +858,24 @@ function tpoe_seccion_contactos( $rango ) {
 		</section>
 	</div>
 	<?php
+}
+
+/**
+ * Nombre del lugar desde donde se tocó WhatsApp.
+ *
+ * @param string $valor Lugar guardado.
+ * @return string
+ */
+function tpoe_nombre_lugar_whatsapp( $valor ) {
+	$lugares = array(
+		'flotante'  => __( 'Botón flotante', 'tpo-estadisticas' ),
+		'cabecera'  => __( 'Cabecera (menú)', 'tpo-estadisticas' ),
+		'pie'       => __( 'Pie de página', 'tpo-estadisticas' ),
+		'contenido' => __( 'Botones y enlaces del contenido', 'tpo-estadisticas' ),
+		'enlace'    => __( 'Botones y enlaces del contenido', 'tpo-estadisticas' ),
+	);
+
+	return $lugares[ $valor ] ?? $valor;
 }
 
 /**
