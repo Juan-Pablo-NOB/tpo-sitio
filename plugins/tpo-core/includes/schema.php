@@ -144,8 +144,8 @@ function tpo_core_nodo_servicio() {
 	// Cada línea: "Nombre | Descripción | URL".
 	$ofertas = array();
 	foreach ( tpo_core_lineas( $ajustes['servicios'] ) as $linea ) {
-		$partes   = array_map( 'trim', explode( '|', $linea ) );
-		$servicio = array_filter(
+		$partes    = array_map( 'trim', explode( '|', $linea ) );
+		$servicio  = array_filter(
 			array(
 				'@type'       => 'Service',
 				'name'        => $partes[0] ?? '',
@@ -287,4 +287,3 @@ function tpo_core_tipo_imagen_social( $tipo ) {
 	return $tipos[ $ext ] ?? $tipo;
 }
 add_filter( 'rank_math/opengraph/facebook/og_image_type', 'tpo_core_tipo_imagen_social' );
-

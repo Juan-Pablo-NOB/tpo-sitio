@@ -9,7 +9,7 @@
  */
 
 // Busca el retrato en la biblioteca de medios por su nombre de archivo (slug del adjunto).
-$tpo_foto    = get_posts(
+$tpo_foto     = get_posts(
 	array(
 		'post_type'      => 'attachment',
 		'name'           => 'juan-pablo-disenador-web-freelance-en-tu-profesion-online',

@@ -24,3 +24,7 @@ desktop.ini
 
 # Paquetes para subir a WordPress (se generan, no se versionan)
 dist/
+
+# Instalador de Composer (se baja una vez, no se versiona)
+composer.phar
+composer-setup.php

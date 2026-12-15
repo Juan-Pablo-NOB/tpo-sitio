@@ -10,6 +10,7 @@
 
 $tpo_si = array(
 	__( 'Tenés una pyme o un estudio con varios servicios o líneas de trabajo', 'tpo' ),
+	/* translators: %s: dirección del enlace. */
 	sprintf( __( 'Necesitás una <a href="%s">estructura más ordenada</a> y fácil de recorrer', 'tpo' ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ),
 	__( 'Querés una web corporativa que transmita orden y confianza', 'tpo' ),
 	__( 'Necesitás un sitio fácil de usar', 'tpo' ),

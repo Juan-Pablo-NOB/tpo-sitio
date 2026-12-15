@@ -297,12 +297,12 @@ function tpo_core_sanitizar_ajustes( $entrada ) {
 		// rtrim quita los separadores sobrantes si faltan descripción o URL.
 		$servicios[] = rtrim(
 			implode(
-			' | ',
-			array(
-				$nombre,
-				sanitize_text_field( $partes[1] ?? '' ),
-				esc_url_raw( $partes[2] ?? '', array( 'http', 'https' ) ),
-			)
+				' | ',
+				array(
+					$nombre,
+					sanitize_text_field( $partes[1] ?? '' ),
+					esc_url_raw( $partes[2] ?? '', array( 'http', 'https' ) ),
+				)
 			),
 			' |'
 		);

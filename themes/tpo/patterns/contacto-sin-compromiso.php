@@ -40,7 +40,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php printf( wp_kses_post( __( 'Cada presupuesto de página web es a medida: depende de <a href="%s">cuántas secciones necesitás</a>, del contenido que ya tenés y de funciones extra, como reservas o formularios. Por eso primero escucho el proyecto y después te paso el número.', 'tpo' ) ), esc_url( home_url( '/servicios-de-diseno-web/' ) ) ); ?></p>
+			<p><?php /* translators: %s: dirección del enlace. */ printf( wp_kses_post( __( 'Cada presupuesto de página web es a medida: depende de <a href="%s">cuántas secciones necesitás</a>, del contenido que ya tenés y de funciones extra, como reservas o formularios. Por eso primero escucho el proyecto y después te paso el número.', 'tpo' ) ), esc_url( home_url( '/servicios-de-diseno-web/' ) ) ); ?></p>
 			<!-- /wp:paragraph -->
 
 		</div>

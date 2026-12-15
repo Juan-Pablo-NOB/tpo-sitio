@@ -1,0 +1,20 @@
+{
+	"name": "juan-pablo-nob/tpo-sitio",
+	"description": "Tema y plugins de Tu Profesión Online. Solo herramientas de desarrollo: no se sube al hosting.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"revisar": "phpcs",
+		"arreglar": "phpcbf"
+	}
+}

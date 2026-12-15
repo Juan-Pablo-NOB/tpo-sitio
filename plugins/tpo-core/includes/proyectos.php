@@ -137,7 +137,7 @@ function tpo_core_caja_proyecto_html( $post ) {
 	<div class="tpo-logo-campo">
 		<p><strong><?php esc_html_e( 'Logo del cliente', 'tpo-core' ); ?></strong></p>
 		<p><img class="tpo-logo-campo__vista" src="<?php echo esc_url( $logo_url ); ?>" alt="" style="max-width:200px;height:auto;<?php echo $logo_url ? '' : 'display:none;'; ?>"></p>
-		<input type="hidden" name="tpo_logo" class="tpo-logo-campo__id" value="<?php echo esc_attr( $logo_id ?: '' ); ?>">
+		<input type="hidden" name="tpo_logo" class="tpo-logo-campo__id" value="<?php echo esc_attr( $logo_id ? $logo_id : '' ); ?>">
 		<button type="button" class="button tpo-logo-campo__elegir"><?php esc_html_e( 'Elegir logo', 'tpo-core' ); ?></button>
 		<button type="button" class="button-link tpo-logo-campo__quitar" <?php echo $logo_id ? '' : 'hidden'; ?>><?php esc_html_e( 'Quitar', 'tpo-core' ); ?></button>
 	</div>

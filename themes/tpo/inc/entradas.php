@@ -41,7 +41,7 @@ function tpo_titulos_h2( $contenido ) {
 			$base = $id;
 			$n    = 2;
 			while ( isset( $usados[ $id ] ) ) {
-				$id = $base . '-' . $n++;
+				$id = $base . '-' . ( $n++ );
 			}
 		}
 

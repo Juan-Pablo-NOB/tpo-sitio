@@ -65,8 +65,9 @@ function tpo_core_url_privacidad() {
  */
 function tpo_core_no_cachear_pagina() {
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-		define( 'DONOTCACHEPAGE', true );
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Constante estándar que leen los plugins de caché.
 	}
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Acción propia de LiteSpeed Cache.
 	do_action( 'litespeed_control_set_nocache', 'tpo-core: formulario de contacto con nonce' );
 	if ( ! headers_sent() ) {
 		nocache_headers();

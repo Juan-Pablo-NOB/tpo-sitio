@@ -30,7 +30,7 @@ $tpo_pasos = array(
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"tpo-nota-enlace"} -->
-			<p class="tpo-nota-enlace"><?php printf( wp_kses_post( __( 'Si querés saber plazos reales, te cuento <a href="%s">cuánto tarda hacer una página web</a>.', 'tpo' ) ), esc_url( home_url( '/cuanto-tarda-hacer-una-pagina-web/' ) ) ); ?></p>
+			<p class="tpo-nota-enlace"><?php /* translators: %s: dirección del enlace. */ printf( wp_kses_post( __( 'Si querés saber plazos reales, te cuento <a href="%s">cuánto tarda hacer una página web</a>.', 'tpo' ) ), esc_url( home_url( '/cuanto-tarda-hacer-una-pagina-web/' ) ) ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

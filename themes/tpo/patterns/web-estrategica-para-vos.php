@@ -10,6 +10,7 @@
 
 $tpo_lista = array(
 	__( 'Estás lanzando tu emprendimiento', 'tpo' ),
+	/* translators: %s: dirección del enlace. */
 	sprintf( __( 'Necesitás tu <a href="%s">primera web profesional</a>', 'tpo' ), esc_url( home_url( '/que-se-necesita-para-hacer-una-pagina-web/' ) ) ),
 	__( 'Querés un sitio simple y fácil de entender', 'tpo' ),
 	__( 'Preferís no ocuparte de lo técnico', 'tpo' ),
@@ -43,7 +44,7 @@ $tpo_lista = array(
 			<!-- /wp:list -->
 
 			<!-- wp:paragraph {"className":"tpo-nota-enlace"} -->
-			<p class="tpo-nota-enlace"><?php printf( wp_kses_post( __( 'Si todavía dudás entre una sola página y una web con varias secciones, te lo explico en <a href="%s">landing page o página web</a>.', 'tpo' ) ), esc_url( home_url( '/landing-page-o-pagina-web/' ) ) ); ?></p>
+			<p class="tpo-nota-enlace"><?php /* translators: %s: dirección del enlace. */ printf( wp_kses_post( __( 'Si todavía dudás entre una sola página y una web con varias secciones, te lo explico en <a href="%s">landing page o página web</a>.', 'tpo' ) ), esc_url( home_url( '/landing-page-o-pagina-web/' ) ) ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->

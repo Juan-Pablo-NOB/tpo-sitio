@@ -12,6 +12,7 @@ $tpo_caracts = array(
 	array( __( 'Todavía no tenés tu primera web profesional', 'tpo' ), __( 'Muchos proyectos comienzan sin una web que los represente, perdiendo oportunidades desde el inicio.', 'tpo' ) ),
 	array( __( 'Web que no representa tu proyecto', 'tpo' ), __( 'A veces la web existe, pero no transmite confianza ni refleja lo que hacés.', 'tpo' ) ),
 	array( __( 'No saber por dónde empezar', 'tpo' ), __( 'Lo técnico puede generar confusión y frenar decisiones importantes.', 'tpo' ) ),
+	/* translators: %s: dirección del enlace. */
 	array( __( 'Web que no aporta al proyecto', 'tpo' ), sprintf( __( '<a href="%s">Un sitio mal planteado</a> no acompaña el crecimiento del proyecto.', 'tpo' ), esc_url( home_url( '/mejorar-tu-pagina-web/' ) ) ) ),
 );
 ?>

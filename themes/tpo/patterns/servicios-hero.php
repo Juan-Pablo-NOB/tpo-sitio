@@ -26,11 +26,11 @@
 			<!-- wp:group {"className":"tpo-hero__bajada","layout":{"type":"default"}} -->
 			<div class="wp-block-group tpo-hero__bajada">
 				<!-- wp:paragraph -->
-				<p><?php printf( wp_kses_post( __( 'Los servicios de diseño web que ofrezco no son todos iguales: cada proyecto necesita <a href="%s">un tipo distinto de sitio</a>, según el negocio y el objetivo que cumple.', 'tpo' ) ), esc_url( home_url( '/landing-page-o-pagina-web/' ) ) ); ?></p>
+				<p><?php /* translators: %s: dirección del enlace. */ printf( wp_kses_post( __( 'Los servicios de diseño web que ofrezco no son todos iguales: cada proyecto necesita <a href="%s">un tipo distinto de sitio</a>, según el negocio y el objetivo que cumple.', 'tpo' ) ), esc_url( home_url( '/landing-page-o-pagina-web/' ) ) ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->
-				<p><?php printf( wp_kses_post( __( 'Hago todo el desarrollo web: diseño funcional en WordPress, <a href="%s">contenidos ordenados</a> y una base técnica rápida y segura.', 'tpo' ) ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ); ?></p>
+				<p><?php /* translators: %s: dirección del enlace. */ printf( wp_kses_post( __( 'Hago todo el desarrollo web: diseño funcional en WordPress, <a href="%s">contenidos ordenados</a> y una base técnica rápida y segura.', 'tpo' ) ), esc_url( home_url( '/que-debe-tener-una-pagina-web-profesional/' ) ) ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph -->

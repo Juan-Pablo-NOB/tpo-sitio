@@ -10,6 +10,7 @@
 
 $tpo_base = array(
 	__( 'Una estructura bien pensada', 'tpo' ),
+	/* translators: %s: dirección del enlace. */
 	sprintf( __( '<a href="%s">Buen rendimiento</a>', 'tpo' ), esc_url( home_url( '/velocidad-web-pierde-clientes/' ) ) ),
 	__( 'Seguridad', 'tpo' ),
 	__( 'Claridad para quien la usa', 'tpo' ),

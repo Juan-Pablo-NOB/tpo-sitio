@@ -169,14 +169,12 @@ add_action( 'init', 'tpo_categoria_patrones' );
  * Imprime la sección de cierre (negra) con los textos de cada página.
  * La usan los patrones tpo/cierre y los cierres propios de cada página.
  *
- * @param array $args {
- *     @type string $etiqueta Texto chico de arriba.
- *     @type string $titulo   Título.
- *     @type string $texto    Párrafo.
- *     @type string $boton    Texto del botón (abre WhatsApp, salvo que se indique $url).
- *     @type string $url      Dirección completa opcional para el primer botón (se abre en pestaña nueva).
- *     @type string $nota     Texto chico opcional debajo del botón (admite enlaces).
- * }
+ * Claves de $args: etiqueta (texto chico de arriba), titulo, texto (párrafo),
+ * boton (abre WhatsApp, salvo que se indique url), url (dirección opcional del
+ * primer botón, se abre en pestaña nueva), nota (texto chico opcional, admite enlaces),
+ * texto_2 y boton_2 (segundo párrafo y segundo botón, opcionales).
+ *
+ * @param array $args Textos y enlaces de la sección.
  */
 function tpo_patron_cierre( $args = array() ) {
 	$args = wp_parse_args(
@@ -246,12 +244,10 @@ function tpo_patron_cierre( $args = array() ) {
  * Imprime una sección de preguntas frecuentes desplegables (mismo formato que la de Inicio).
  * La usan las preguntas frecuentes de las páginas de servicio.
  *
- * @param array $args {
- *     @type string $numero    Número de la etiqueta (ej. 08).
- *     @type string $titulo    Título H2.
- *     @type array  $preguntas Lista de pares [ pregunta, respuesta ].
- *     @type bool   $alt       Fondo alternativo (gris) o no.
- * }
+ * Claves de $args: numero (de la etiqueta, por ejemplo 08), titulo (H2),
+ * preguntas (lista de pares [ pregunta, respuesta ]) y alt (fondo gris o no).
+ *
+ * @param array $args Datos de la sección.
  */
 function tpo_patron_faq( $args = array() ) {
 	$args  = wp_parse_args(

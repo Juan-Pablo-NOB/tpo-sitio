@@ -1,0 +1,189 @@
+/* TPO Estadísticas: informe para imprimir o guardar como PDF (hoja A4). */
+
+@page {
+	size: A4;
+	margin: 12mm;
+}
+
+.tpoe-informe-cuerpo {
+	margin: 0;
+	background: #f2f5f7;
+	color: #192a3d;
+	font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+.tpoe-barra-impresion {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	padding: 12px 24px;
+	background: #000;
+	color: #fafbfc;
+}
+
+.tpoe-boton-imprimir {
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 4px;
+	background: #801c16;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tpoe-boton-imprimir:hover {
+	background: #5c120e;
+}
+
+.tpoe-boton-imprimir:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.tpoe-informe {
+	box-sizing: border-box;
+	max-width: 960px;
+	margin: 24px auto;
+	padding: 32px;
+	background: #fff;
+}
+
+.tpoe-informe *,
+.tpoe-informe *::before,
+.tpoe-informe *::after {
+	box-sizing: border-box;
+}
+
+.tpoe-informe__cabecera {
+	margin-bottom: 20px;
+	padding-bottom: 16px;
+	border-bottom: 3px solid #801c16;
+}
+
+.tpoe-informe__sitio {
+	margin: 0;
+	color: #801c16;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.tpoe-informe h1 {
+	margin: 4px 0 6px;
+	font-size: 26px;
+	color: #000;
+}
+
+.tpoe-informe__rango {
+	margin: 0;
+	color: #3a4f66;
+}
+
+/* En el informe los bloques van de a dos, también en pantallas chicas. */
+.tpoe-informe .tpoe-bloques {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tpoe-informe .tpoe-tarjetas {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tpoe-informe .tpoe-tarjetas--chicas {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tpoe-informe .tpoe-tarjeta__valor {
+	font-size: 28px;
+}
+
+.tpoe-informe .tpoe-tarjetas--chicas .tpoe-tarjeta__valor {
+	font-size: 22px;
+}
+
+.tpoe-informe .tpoe-grafico__area {
+	height: 170px;
+}
+
+.tpoe-informe .tpoe-ranking {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.tpoe-informe .tpoe-ranking th {
+	text-align: left;
+}
+
+.tpoe-informe .tpoe-ranking th.tpoe-num {
+	text-align: right;
+}
+
+.tpoe-informe .tpoe-ranking a {
+	color: #192a3d;
+	text-decoration: none;
+}
+
+.tpoe-informe .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.tpoe-dato--abajo {
+	margin: 12px 0 0;
+}
+
+.tpoe-informe .tpoe-pie {
+	font-size: 11px;
+}
+
+@media print {
+	.tpoe-informe-cuerpo {
+		background: #fff;
+		font-size: 11px;
+	}
+
+	.tpoe-barra-impresion {
+		display: none;
+	}
+
+	.tpoe-informe {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.tpoe-tarjeta,
+	.tpoe-bloque {
+		break-inside: avoid;
+	}
+
+	.tpoe-informe .tpoe-bloque,
+	.tpoe-informe .tpoe-tarjeta {
+		padding: 12px;
+	}
+}
+
+@media (max-width: 700px) {
+	.tpoe-informe {
+		margin: 0;
+		padding: 16px;
+	}
+
+	.tpoe-informe .tpoe-tarjetas,
+	.tpoe-informe .tpoe-tarjetas--chicas,
+	.tpoe-informe .tpoe-bloques {
+		grid-template-columns: 1fr;
+	}
+}

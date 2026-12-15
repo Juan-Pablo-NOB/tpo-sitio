@@ -31,7 +31,11 @@ $tpo_lineas = array(
 	<div class="tpo-terminal__barra"><i></i><i></i><i></i><span>tu-web.js</span></div>
 	<svg class="tpo-terminal__codigo" viewBox="0 0 330 250" focusable="false" xml:space="preserve">
 		<?php foreach ( $tpo_lineas as $tpo_n => $tpo_linea ) : ?>
-		<text x="20" y="<?php echo esc_attr( 32 + $tpo_n * 24 ); ?>"><?php foreach ( $tpo_linea as $tpo_trozo ) : ?><tspan<?php echo $tpo_trozo[0] ? ' class="' . esc_attr( $tpo_trozo[0] ) . '"' : ''; ?>><?php echo esc_html( $tpo_trozo[1] ); ?></tspan><?php endforeach; ?><?php echo ( count( $tpo_lineas ) - 1 === $tpo_n ) ? '<tspan class="tpo-terminal__cursor">▌</tspan>' : ''; ?></text>
+		<text x="20" y="<?php echo esc_attr( 32 + $tpo_n * 24 ); ?>">
+			<?php
+			foreach ( $tpo_linea as $tpo_trozo ) :
+				?>
+			<tspan<?php echo $tpo_trozo[0] ? ' class="' . esc_attr( $tpo_trozo[0] ) . '"' : ''; ?>><?php echo esc_html( $tpo_trozo[1] ); ?></tspan><?php endforeach; ?><?php echo ( count( $tpo_lineas ) - 1 === $tpo_n ) ? '<tspan class="tpo-terminal__cursor">▌</tspan>' : ''; ?></text>
 		<?php endforeach; ?>
 	</svg>
 </div>
