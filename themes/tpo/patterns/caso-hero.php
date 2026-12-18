@@ -28,7 +28,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Este es el único proyecto que hice de punta a punta, del primer boceto a la publicación, sin un brief ajeno de por medio. Por eso es el mejor caso de estudio WordPress que puedo mostrar: cada decisión técnica es mía y el código está publicado para que cualquiera lo revise.', 'tpo' ); ?></p>
+			<p><?php esc_html_e( 'Es mi propia web, hecha de punta a punta, del primer boceto a la publicación, sin un brief ajeno de por medio: cada decisión técnica es mía y el código está publicado para que cualquiera lo revise.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

@@ -32,8 +32,9 @@
 			<?php
 			echo wp_kses_post(
 				sprintf(
-					/* translators: %s: URL del caso de estudio. */
-					__( 'Desarrollé webs para estudios jurídicos, empresas de servicios, reformas y gastronomía de Argentina y España. Rubros distintos, objetivos distintos y en cada caso una web construida para que funcione de verdad. Y si querés ver un proyecto completo, de punta a punta, mirá el <a href="%s">caso de estudio de mi propia web</a>.', 'tpo' ),
+					/* translators: 1: URL del caso de estudio de Urgencias de Baterías, 2: URL del caso de estudio de tuprofesiononline.com. */
+					__( 'Desarrollé webs para estudios jurídicos, empresas de servicios, reformas y gastronomía de Argentina y España. Rubros distintos, objetivos distintos y en cada caso una web construida para que funcione de verdad. Y si querés ver proyectos completos, de punta a punta, mirá el <a href="%1$s">caso de estudio de Urgencias de Baterías</a> y el <a href="%2$s">de mi propia web</a>.', 'tpo' ),
+					esc_url( home_url( '/caso-de-estudio-urgencias-de-baterias/' ) ),
 					esc_url( home_url( '/caso-de-estudio-wordpress/' ) )
 				)
 			);

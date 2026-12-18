@@ -22,7 +22,31 @@ function tpo_core_campos_proyecto() {
 		'tpo_url'       => __( 'Dirección del sitio (URL)', 'tpo-core' ),
 		'tpo_ubicacion' => __( 'Ubicación (ej. Sevilla, ES)', 'tpo-core' ),
 		'tpo_tipo'      => __( 'Tipo de web (ej. Tres páginas · WhatsApp directo)', 'tpo-core' ),
+		'tpo_caso'      => __( 'Caso de estudio (opcional: dirección de una página de este sitio)', 'tpo-core' ),
 	);
+}
+
+/**
+ * Campos del proyecto que guardan una dirección.
+ *
+ * @param string $clave Clave del campo.
+ * @return bool
+ */
+function tpo_core_campo_es_url( $clave ) {
+	return in_array( $clave, array( 'tpo_url', 'tpo_caso' ), true );
+}
+
+/**
+ * Adónde lleva la tarjeta de un proyecto: al caso de estudio si lo tiene, si no al sitio.
+ * El carrusel de logos sigue usando la dirección del sitio.
+ *
+ * @param int $proyecto_id ID del proyecto.
+ * @return string
+ */
+function tpo_core_enlace_proyecto( $proyecto_id ) {
+	$caso = (string) get_post_meta( $proyecto_id, 'tpo_caso', true );
+
+	return '' !== $caso ? $caso : (string) get_post_meta( $proyecto_id, 'tpo_url', true );
 }
 
 /**
@@ -93,7 +117,7 @@ function tpo_core_registrar_proyectos() {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'sanitize_callback' => 'tpo_url' === $clave ? 'esc_url_raw' : 'sanitize_text_field',
+				'sanitize_callback' => tpo_core_campo_es_url( $clave ) ? 'esc_url_raw' : 'sanitize_text_field',
 				'auth_callback'     => static function () {
 					return current_user_can( 'edit_posts' );
 				},
@@ -125,7 +149,7 @@ function tpo_core_caja_proyecto_html( $post ) {
 			'<p><label for="%1$s"><strong>%2$s</strong></label><br><input type="%3$s" id="%1$s" name="%1$s" value="%4$s" class="widefat"></p>',
 			esc_attr( $clave ),
 			esc_html( $etiqueta ),
-			'tpo_url' === $clave ? 'url' : 'text',
+			tpo_core_campo_es_url( $clave ) ? 'url' : 'text',
 			esc_attr( $valor )
 		);
 	}
@@ -142,7 +166,7 @@ function tpo_core_caja_proyecto_html( $post ) {
 		<button type="button" class="button-link tpo-logo-campo__quitar" <?php echo $logo_id ? '' : 'hidden'; ?>><?php esc_html_e( 'Quitar', 'tpo-core' ); ?></button>
 	</div>
 	<?php
-	echo '<p class="description">' . esc_html__( 'La imagen destacada es la captura del sitio (16:10) y el extracto, la descripción del carrusel de Sobre mí. El sector se elige en el panel lateral y el orden en "Atributos".', 'tpo-core' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'La imagen destacada es la captura del sitio (16:10) y el extracto, la descripción del carrusel de Sobre mí. Si el proyecto tiene caso de estudio, la tarjeta lleva a esa página; si no, al sitio. El sector se elige en el panel lateral y el orden en "Atributos".', 'tpo-core' ) . '</p>';
 }
 
 /**
@@ -165,7 +189,7 @@ function tpo_core_guardar_proyecto( $post_id ) {
 		}
 
 		$valor = wp_unslash( $_POST[ $clave ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanitiza en la línea siguiente.
-		$valor = 'tpo_url' === $clave ? esc_url_raw( $valor ) : sanitize_text_field( $valor );
+		$valor = tpo_core_campo_es_url( $clave ) ? esc_url_raw( $valor ) : sanitize_text_field( $valor );
 
 		update_post_meta( $post_id, $clave, $valor );
 	}

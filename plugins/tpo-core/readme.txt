@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,9 @@ Para desarrollo: `npm install` y `npm run build` en la carpeta del plugin compil
 Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de datos.
 
 == Changelog ==
+
+= 0.6.1 =
+* Proyectos: campo «Caso de estudio». Si está completo, la tarjeta del proyecto lleva a esa página del sitio; el carrusel de logos sigue enlazando al sitio del cliente.
 
 = 0.6.0 =
 * Consultas sin leer: burbuja con el número en el menú, etiqueta «Nueva», vista «Sin leer» y acciones para marcarlas como leídas o no leídas.

@@ -19,6 +19,7 @@ themes/tpo/          Tema de bloques (presentación)
 plugins/tpo-core/    Plugin de funcionalidad (sobrevive a un cambio de tema)
   includes/          Ajustes, proyectos, formulario, WhatsApp, schema, imágenes, rendimiento
   src/               Bloques dinámicos con @wordpress/scripts (proyectos, formulario)
+plugins/tpo-estadisticas/  Plugin de estadísticas sin cookies para el escritorio (ver su README)
 docs/plan.md         Diagnóstico del sitio anterior, plan por fases, decisiones y avance
 dist/                Zips para subir (no se versionan)
 ```
@@ -34,7 +35,7 @@ dist/                Zips para subir (no se versionan)
 - Animaciones solo con CSS y `transform`, que respetan `prefers-reduced-motion` y no retrasan el LCP.
 
 **Plugin `tpo-core`** (ver `plugins/tpo-core/readme.txt`)
-- CPT `tpo_proyecto` con taxonomía de sectores, y bloque dinámico en tres estilos: lista, logos y carrusel accesible.
+- CPT `tpo_proyecto` con taxonomía de sectores, y bloque dinámico en tres estilos: lista, logos y carrusel accesible. Cada proyecto enlaza a su sitio y, si lo tiene, a su caso de estudio.
 - Formulario de contacto propio:
   - guarda cada consulta como entrada privada de solo lectura y avisa por correo;
   - se protege con nonce, campo trampa, tiempo mínimo y límite de envíos por persona;
@@ -42,6 +43,14 @@ dist/                Zips para subir (no se versionan)
 - Página **Ajustes → TPO Core** (Settings API) con correo, límite de envíos, WhatsApp y datos del negocio.
 - Schema `ProfessionalService` integrado en el grafo de Rank Math.
 - Imágenes subidas convertidas a WebP. Se quitan los scripts de emojis.
+
+**Plugin `tpo-estadisticas`** (ver [`plugins/tpo-estadisticas/README.md`](plugins/tpo-estadisticas/README.md))
+- Analítica sin cookies en el escritorio de WordPress: contactos por WhatsApp, llamadas y formularios, botones por página, origen de las visitas, lectura y tiempo en la página.
+- Endpoint REST propio, tabla personalizada, panel con gráficos, exportación CSV y PDF e informe mensual por email.
+
+## Otro proyecto completo
+
+[**urgencias-de-baterias**](https://github.com/Juan-Pablo-NOB/urgencias-de-baterias): rediseño y migración de [urgenciasdebaterias.com](https://urgenciasdebaterias.com), un servicio de baterías a domicilio en Rosario. Estudio de palabras clave, arquitectura de SEO local con una página por servicio y por localidad, tema de bloques y plugin propios sin plugins de terceros, y PageSpeed 100 en celular y computadora. Caso de estudio: [tuprofesiononline.com/caso-de-estudio-urgencias-de-baterias](https://tuprofesiononline.com/caso-de-estudio-urgencias-de-baterias/).
 
 ## Estándares
 

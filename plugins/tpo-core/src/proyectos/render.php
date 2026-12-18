@@ -46,8 +46,9 @@ if ( 'carrusel' === ( $attributes['estilo'] ?? 'lista' ) ) :
 	<ul class="tpo-carrusel__pista" tabindex="0" aria-label="<?php esc_attr_e( 'Sitios realizados', 'tpo-core' ); ?>">
 		<?php
 		foreach ( $tpo_proyectos as $tpo_i => $tpo_p ) :
-			$tpo_url     = get_post_meta( $tpo_p->ID, 'tpo_url', true );
-			$tpo_dominio = $tpo_url ? preg_replace( '#^www\.#', '', (string) wp_parse_url( $tpo_url, PHP_URL_HOST ) ) : '';
+			$tpo_sitio   = get_post_meta( $tpo_p->ID, 'tpo_url', true );
+			$tpo_url     = tpo_core_enlace_proyecto( $tpo_p->ID );
+			$tpo_dominio = $tpo_sitio ? preg_replace( '#^www\.#', '', (string) wp_parse_url( $tpo_sitio, PHP_URL_HOST ) ) : '';
 			$tpo_tag     = $tpo_url ? 'a' : 'div';
 			?>
 		<li class="tpo-diapo">
@@ -185,7 +186,7 @@ foreach ( $tpo_proyectos as $tpo_p ) {
 	<ul class="tpo-proyectos__lista">
 		<?php
 		foreach ( $tpo_proyectos as $tpo_i => $tpo_p ) :
-			$tpo_url       = get_post_meta( $tpo_p->ID, 'tpo_url', true );
+			$tpo_url       = tpo_core_enlace_proyecto( $tpo_p->ID );
 			$tpo_ubicacion = get_post_meta( $tpo_p->ID, 'tpo_ubicacion', true );
 			$tpo_tipo      = get_post_meta( $tpo_p->ID, 'tpo_tipo', true );
 			$tpo_terms     = get_the_terms( $tpo_p, 'tpo_sector' );
