@@ -31,8 +31,29 @@ function tpo_seo_datos_imagen( $id, $alt = '' ) {
 		'width'  => (int) $src[1],
 		'height' => (int) $src[2],
 		'alt'    => '' !== $alt_propio ? $alt_propio : $alt,
-		'type'   => (string) get_post_mime_type( $id ),
+		'type'   => tpo_seo_tipo_imagen( $src[0], (string) get_post_mime_type( $id ) ),
 	);
+}
+
+/**
+ * Tipo MIME según la extensión del archivo (la biblioteca a veces guarda uno equivocado, p. ej. WebP como PNG).
+ *
+ * @param string $url     Dirección de la imagen.
+ * @param string $defecto Tipo guardado en la biblioteca.
+ * @return string
+ */
+function tpo_seo_tipo_imagen( $url, $defecto ) {
+	$tipos = array(
+		'webp' => 'image/webp',
+		'avif' => 'image/avif',
+		'png'  => 'image/png',
+		'jpg'  => 'image/jpeg',
+		'jpeg' => 'image/jpeg',
+		'gif'  => 'image/gif',
+	);
+	$ext   = strtolower( (string) pathinfo( (string) wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+
+	return $tipos[ $ext ] ?? $defecto;
 }
 
 /**
@@ -75,12 +96,12 @@ function tpo_seo_etiquetas() {
 	$og = array(
 		'og:locale'      => get_locale(),
 		'og:type'        => $c['type'],
-		'og:title'       => $c['title'],
-		'og:description' => $c['description'],
+		'og:title'       => '' !== $c['red_titulo'] ? $c['red_titulo'] : $c['title'],
+		'og:description' => '' !== $c['red_desc'] ? $c['red_desc'] : $c['description'],
 		'og:url'         => $c['canonical'],
 		'og:site_name'   => get_bloginfo( 'name' ),
 	);
-	if ( $id && 'article' === $c['type'] ) {
+	if ( $id && ! is_home() ) {
 		$og['og:updated_time'] = get_post_modified_time( 'c', true, $id );
 	}
 	$imagen = tpo_seo_datos_imagen( (int) $c['image'], (string) $c['image_alt'] );
@@ -102,8 +123,8 @@ function tpo_seo_etiquetas() {
 		);
 	}
 
-	// Datos de artículo en las entradas del blog.
-	if ( $id && is_singular( 'post' ) ) {
+	// Datos de artículo: entradas del blog y páginas marcadas como artículo.
+	if ( $id && ! is_home() && tpo_seo_es_articulo( $id ) ) {
 		foreach ( (array) get_the_tags( $id ) as $etiqueta ) {
 			if ( $etiqueta instanceof WP_Term ) {
 				$agregar(
@@ -144,8 +165,8 @@ function tpo_seo_etiquetas() {
 	// Twitter (X).
 	$tw = array(
 		'twitter:card'        => 'summary_large_image',
-		'twitter:title'       => $c['title'],
-		'twitter:description' => $c['description'],
+		'twitter:title'       => $og['og:title'],
+		'twitter:description' => $og['og:description'],
 		'twitter:image'       => $imagen['url'] ?? '',
 	);
 	if ( $id && is_singular( 'post' ) ) {

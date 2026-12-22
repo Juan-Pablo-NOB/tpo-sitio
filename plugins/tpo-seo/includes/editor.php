@@ -48,6 +48,8 @@ function tpo_seo_pintar_caja( $post ) {
 	$canonica    = (string) tpo_seo_dato( $post->ID, 'canonica' );
 	$imagen      = absint( tpo_seo_dato( $post->ID, 'imagen' ) );
 	$noindex     = (bool) tpo_seo_dato( $post->ID, 'noindex' );
+	$red_titulo  = (string) tpo_seo_dato( $post->ID, 'red_titulo' );
+	$red_desc    = (string) tpo_seo_dato( $post->ID, 'red_desc' );
 	$permalink   = (string) get_permalink( $post );
 	?>
 	<div class="tpo-seo-caja" data-sitio="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" data-sep="<?php echo esc_attr( (string) tpo_seo_ajuste( 'separador' ) ); ?>">
@@ -74,6 +76,16 @@ function tpo_seo_pintar_caja( $post ) {
 
 		<details class="tpo-seo-avanzado">
 			<summary><?php esc_html_e( 'Redes y opciones avanzadas', 'tpo-seo' ); ?></summary>
+			<p>
+				<label for="tpo-seo-red-titulo"><strong><?php esc_html_e( 'Título para redes', 'tpo-seo' ); ?></strong></label>
+				<input type="text" id="tpo-seo-red-titulo" name="tpo_seo[red_titulo]" value="<?php echo esc_attr( $red_titulo ); ?>" class="widefat">
+				<span class="description"><?php esc_html_e( 'Opcional. Vacío usa el título SEO.', 'tpo-seo' ); ?></span>
+			</p>
+			<p>
+				<label for="tpo-seo-red-desc"><strong><?php esc_html_e( 'Descripción para redes', 'tpo-seo' ); ?></strong></label>
+				<textarea id="tpo-seo-red-desc" name="tpo_seo[red_desc]" rows="2" class="widefat"><?php echo esc_textarea( $red_desc ); ?></textarea>
+				<span class="description"><?php esc_html_e( 'Opcional. Vacía usa la descripción.', 'tpo-seo' ); ?></span>
+			</p>
 			<div class="tpo-seo-imagen">
 				<p><strong><?php esc_html_e( 'Imagen para redes', 'tpo-seo' ); ?></strong><br>
 				<span class="description"><?php esc_html_e( 'Si no elegís una, se usa la imagen destacada o la imagen por defecto.', 'tpo-seo' ); ?></span></p>
@@ -119,10 +131,13 @@ function tpo_seo_guardar_caja( $post_id ) {
 		'canonica'    => esc_url_raw( $datos['canonica'] ?? '' ),
 		'imagen'      => absint( $datos['imagen'] ?? 0 ),
 		'noindex'     => empty( $datos['noindex'] ) ? 0 : 1,
+		'red_titulo'  => sanitize_text_field( $datos['red_titulo'] ?? '' ),
+		'red_desc'    => sanitize_textarea_field( $datos['red_desc'] ?? '' ),
 	);
 
-	foreach ( tpo_seo_campos() as $corta => $par ) {
-		update_post_meta( $post_id, $par[0], $limpio[ $corta ] );
+	$campos = tpo_seo_campos();
+	foreach ( $limpio as $corta => $valor ) {
+		update_post_meta( $post_id, $campos[ $corta ][0], $valor );
 	}
 }
 add_action( 'save_post', 'tpo_seo_guardar_caja' );

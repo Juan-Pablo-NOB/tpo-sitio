@@ -24,6 +24,9 @@ function tpo_seo_campos() {
 		'canonica'    => array( '_tpo_seo_canonica', 'rank_math_canonical_url' ),
 		'imagen'      => array( '_tpo_seo_imagen', 'rank_math_facebook_image_id' ),
 		'noindex'     => array( '_tpo_seo_noindex', 'rank_math_robots' ),
+		'red_titulo'  => array( '_tpo_seo_red_titulo', 'rank_math_facebook_title' ),
+		'red_desc'    => array( '_tpo_seo_red_desc', 'rank_math_facebook_description' ),
+		'esquema'     => array( '_tpo_seo_esquema', 'rank_math_rich_snippet' ),
 	);
 }
 
@@ -38,6 +41,9 @@ function tpo_seo_registrar_campos() {
 		'canonica'    => 'string',
 		'imagen'      => 'integer',
 		'noindex'     => 'boolean',
+		'red_titulo'  => 'string',
+		'red_desc'    => 'string',
+		'esquema'     => 'string',
 	);
 
 	foreach ( tpo_seo_campos() as $corta => $par ) {
@@ -78,6 +84,11 @@ function tpo_seo_dato( $post_id, $corta ) {
 
 	$valor = get_post_meta( $post_id, $ajeno, true );
 
+	// Rank Math a veces guarda la imagen social solo como dirección: se busca su ID.
+	if ( 'imagen' === $corta && ! $valor ) {
+		$url = (string) get_post_meta( $post_id, 'rank_math_facebook_image', true );
+		return $url ? attachment_url_to_postid( $url ) : 0;
+	}
 	// Rank Math guarda los robots como lista; solo interesa si incluye noindex.
 	if ( 'noindex' === $corta ) {
 		return is_array( $valor ) && in_array( 'noindex', $valor, true );
@@ -129,6 +140,38 @@ function tpo_seo_variables( $texto, $extra = array() ) {
 	$texto = preg_replace( '/^\s*' . $sep . '\s*|\s*' . $sep . '\s*$/u', '', $texto );
 
 	return trim( $texto );
+}
+
+/**
+ * Texto de paginación: «- Página 2 de 3» (vacío en la primera página).
+ *
+ * @param int $pagina Número de página actual.
+ * @return string
+ */
+function tpo_seo_texto_pagina( $pagina ) {
+	if ( $pagina < 2 ) {
+		return '';
+	}
+
+	global $wp_query;
+	$total = isset( $wp_query->max_num_pages ) ? (int) $wp_query->max_num_pages : 0;
+	$texto = $total > 1
+		/* translators: 1: página actual, 2: total de páginas. */
+		? sprintf( __( 'Página %1$d de %2$d', 'tpo-seo' ), $pagina, $total )
+		/* translators: %d: página actual. */
+		: sprintf( __( 'Página %d', 'tpo-seo' ), $pagina );
+
+	return tpo_seo_ajuste( 'separador' ) . ' ' . $texto;
+}
+
+/**
+ * ¿La entrada se presenta como artículo (fechas de publicación en las etiquetas)?
+ *
+ * @param int $post_id ID de la entrada.
+ * @return bool
+ */
+function tpo_seo_es_articulo( $post_id ) {
+	return 'post' === get_post_type( $post_id ) || 'article' === (string) tpo_seo_dato( $post_id, 'esquema' );
 }
 
 /**
@@ -194,6 +237,8 @@ function tpo_seo_contexto() {
 		'image'       => 0,
 		'image_alt'   => '',
 		'type'        => 'website',
+		'red_titulo'  => '',
+		'red_desc'    => '',
 	);
 
 	if ( $id ) {
@@ -224,6 +269,11 @@ function tpo_seo_contexto() {
 			$datos['canonical'] = get_pagenum_link( $pagina, false );
 		}
 
+		$red_titulo          = (string) tpo_seo_dato( $id, 'red_titulo' );
+		$red_desc            = (string) tpo_seo_dato( $id, 'red_desc' );
+		$datos['red_titulo'] = '' !== $red_titulo ? tpo_seo_variables( $red_titulo, $extra ) : '';
+		$datos['red_desc']   = '' !== $red_desc ? tpo_seo_variables( $red_desc, $extra ) : '';
+
 		$datos['noindex'] = (bool) tpo_seo_dato( $id, 'noindex' );
 		$datos['type']    = ( is_front_page() || is_home() ) ? 'website' : 'article';
 
@@ -232,7 +282,7 @@ function tpo_seo_contexto() {
 			$imagen = (int) get_post_thumbnail_id( $id );
 		}
 		$datos['image']     = $imagen;
-		$datos['image_alt'] = (string) tpo_seo_dato( $id, 'palabra' );
+		$datos['image_alt'] = is_home() ? '' : (string) tpo_seo_dato( $id, 'palabra' );
 	} elseif ( is_category() || is_tag() || is_tax() ) {
 		$termino              = get_queried_object();
 		$datos['title']       = tpo_seo_variables( (string) tpo_seo_ajuste( 'titulo_categoria' ), array( '%term%' => $termino->name ) );

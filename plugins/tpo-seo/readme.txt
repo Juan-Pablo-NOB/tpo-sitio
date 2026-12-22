@@ -3,7 +3,7 @@ Contributors: juanpablorighi
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPL-2.0-or-later
 
 SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
@@ -18,6 +18,9 @@ SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
   `?tpo_seo_vista=1` (solo administradores) muestra en JSON lo que imprimiría.
 
 == Changelog ==
+
+= 0.1.1 =
+* Título y descripción para redes, imagen social guardada como dirección, paginación «Página N de M», tipo de imagen por extensión y fechas de artículo en páginas marcadas como artículo.
 
 = 0.1.0 =
 * Fase 1: metadatos, robots, canónicas, Open Graph, Twitter y caja SEO.
