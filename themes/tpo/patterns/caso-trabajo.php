@@ -13,7 +13,7 @@ $tpo_bloques = array(
 		__( 'El tema: un sistema de diseño en un solo lugar', 'tpo' ),
 		array(
 			__( 'Es un tema de bloques de WordPress (Full Site Editing). El archivo theme.json es la fuente única de colores, tipografías, tamaños fluidos y espaciados: si cambio un valor, cambia en todo el sitio. Cada sección es un patrón, más de 50 en total, con los textos preparados para traducirse. Las fuentes (Roboto y Fira Code en WOFF2) se sirven desde el propio servidor, con precarga y sin Google Fonts. Tiene modo oscuro con selector y sin parpadeo al cargar.', 'tpo' ),
-			__( 'Para el blog sumé un bloque propio de índice, compatible con Rank Math, y el tiempo de lectura y las anclas de los títulos se generan por código. El CSS crítico va dentro de la página y el JavaScript se carga diferido, sin jQuery.', 'tpo' ),
+			__( 'Para el blog sumé un bloque propio de índice, y el tiempo de lectura y las anclas de los títulos se generan por código. El CSS crítico va dentro de la página y el JavaScript se carga diferido, sin jQuery.', 'tpo' ),
 		),
 	),
 	array(
@@ -37,7 +37,7 @@ $tpo_bloques = array(
 	array(
 		__( 'SEO y migración', 'tpo' ),
 		array(
-			__( 'Páginas y artículos pasaron a direcciones con palabra clave, con redirecciones 301 y los enlaces internos actualizados en toda la base de datos. Los datos estructurados para Google (organización, fundador y servicios) salen del plugin, integrados con Rank Math. Y corregí lo que marcaron las auditorías de Semrush: enlaces internos, títulos principales, datos estructurados y títulos de página.', 'tpo' ),
+			__( 'Páginas y artículos pasaron a direcciones con palabra clave, con redirecciones 301 y los enlaces internos actualizados en toda la base de datos. El SEO también es código propio: un plugin que hice, tpo-seo, genera los títulos, las descripciones, el mapa del sitio y los datos estructurados para Google (organización, fundador, servicios y preguntas frecuentes), y reemplazó a Rank Math. Y corregí lo que marcaron las auditorías de Semrush: enlaces internos, títulos principales, datos estructurados y títulos de página.', 'tpo' ),
 		),
 	),
 	array(

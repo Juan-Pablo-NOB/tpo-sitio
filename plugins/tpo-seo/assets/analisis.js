@@ -48,7 +48,8 @@
 		const palabras = texto ? texto.split( ' ' ).length : 0;
 
 		if ( caja.querySelector( 'input[name="tpo_seo[noindex]"]' )?.checked ) {
-			add( 'info', 'Marcada como noindex: no aparece en Google.' );
+			add( 'info', 'Marcada como noindex: no aparece en Google, así que no se analiza.' );
+			return c;
 		}
 
 		if ( ! propio ) {

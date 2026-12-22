@@ -93,7 +93,9 @@ function tpo_seo_analizar( $post_id ) {
 	$es_post   = 'post' === $post->post_type;
 
 	if ( tpo_seo_dato( $post_id, 'noindex' ) ) {
-		$agregar( 'info', __( 'Está marcada como noindex: no aparece en Google.', 'tpo-seo' ) );
+		// Fuera de Google: no tiene sentido pedirle título, descripción ni palabra clave.
+		$agregar( 'info', __( 'Está marcada como noindex: no aparece en Google, así que no se analiza.', 'tpo-seo' ) );
+		return $c;
 	}
 
 	// Título.
