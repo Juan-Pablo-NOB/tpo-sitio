@@ -51,6 +51,7 @@ function tpo_seo_pintar_caja( $post ) {
 	$noindex     = (bool) tpo_seo_dato( $post->ID, 'noindex' );
 	$red_titulo  = (string) tpo_seo_dato( $post->ID, 'red_titulo' );
 	$red_desc    = (string) tpo_seo_dato( $post->ID, 'red_desc' );
+	$esquema     = (string) tpo_seo_dato( $post->ID, 'esquema' );
 	$permalink   = (string) get_permalink( $post );
 	?>
 	<div class="tpo-seo-caja" data-sitio="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" data-sep="<?php echo esc_attr( (string) tpo_seo_ajuste( 'separador' ) ); ?>">
@@ -101,6 +102,14 @@ function tpo_seo_pintar_caja( $post ) {
 				<span class="description"><?php esc_html_e( 'Dejala vacía salvo que esta página copie el contenido de otra.', 'tpo-seo' ); ?></span>
 			</p>
 			<p>
+				<label for="tpo-seo-esquema"><strong><?php esc_html_e( 'Tipo de página (datos estructurados)', 'tpo-seo' ); ?></strong></label><br>
+				<select id="tpo-seo-esquema" name="tpo_seo[esquema]">
+					<?php foreach ( tpo_seo_tipos_pagina() as $valor => $etiqueta ) : ?>
+						<option value="<?php echo esc_attr( $valor ); ?>" <?php selected( $esquema, $valor ); ?>><?php echo esc_html( $etiqueta ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			<p>
 				<label><input type="checkbox" name="tpo_seo[noindex]" value="1" <?php checked( $noindex ); ?>> <?php esc_html_e( 'No mostrar esta página en Google (noindex)', 'tpo-seo' ); ?></label>
 			</p>
 		</details>
@@ -134,6 +143,7 @@ function tpo_seo_guardar_caja( $post_id ) {
 		'noindex'     => empty( $datos['noindex'] ) ? 0 : 1,
 		'red_titulo'  => sanitize_text_field( $datos['red_titulo'] ?? '' ),
 		'red_desc'    => sanitize_textarea_field( $datos['red_desc'] ?? '' ),
+		'esquema'     => array_key_exists( (string) ( $datos['esquema'] ?? '' ), tpo_seo_tipos_pagina() ) ? (string) $datos['esquema'] : '',
 	);
 
 	$campos = tpo_seo_campos();

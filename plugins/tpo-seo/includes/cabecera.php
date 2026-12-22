@@ -301,6 +301,7 @@ function tpo_seo_vista_previa() {
 			'title'     => $c['title'],
 			'robots'    => $c['noindex'] ? 'noindex, follow' : 'index, follow',
 			'etiquetas' => tpo_seo_etiquetas(),
+			'json_ld'   => tpo_seo_grafo(),
 		)
 	);
 }

@@ -3,7 +3,7 @@
  * Plugin Name:       TPO SEO
  * Plugin URI:        https://tuprofesiononline.com
  * Description:       SEO propio de Tu Profesión Online: títulos, descripciones, canónicas, robots y etiquetas para redes. Reemplaza a Rank Math.
- * Version:           0.1.3
+ * Version:           0.2.0
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            Juan Pablo Righi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPO_SEO_VERSION', '0.1.3' );
+define( 'TPO_SEO_VERSION', '0.2.0' );
 define( 'TPO_SEO_FILE', __FILE__ );
 define( 'TPO_SEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPO_SEO_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,7 @@ define( 'TPO_SEO_URL', plugin_dir_url( __FILE__ ) );
 require_once TPO_SEO_DIR . 'includes/ajustes.php';
 require_once TPO_SEO_DIR . 'includes/datos.php';
 require_once TPO_SEO_DIR . 'includes/cabecera.php';
+require_once TPO_SEO_DIR . 'includes/esquema.php';
 require_once TPO_SEO_DIR . 'includes/editor.php';
 
 /**
@@ -63,3 +64,19 @@ function tpo_seo_activar() {
 	}
 }
 register_activation_hook( __FILE__, 'tpo_seo_activar' );
+
+/**
+ * Al actualizar el plugin: completa los ajustes nuevos que falten (sin tocar los ya guardados).
+ */
+function tpo_seo_completar_ajustes() {
+	$guardados = get_option( 'tpo_seo_ajustes', false );
+	if ( ! is_array( $guardados ) ) {
+		return;
+	}
+
+	$faltan = array_diff_key( tpo_seo_ajustes_defecto(), $guardados );
+	if ( $faltan ) {
+		update_option( 'tpo_seo_ajustes', array_merge( $guardados, array_intersect_key( tpo_seo_ajustes_iniciales(), $faltan ) ) );
+	}
+}
+add_action( 'admin_init', 'tpo_seo_completar_ajustes' );

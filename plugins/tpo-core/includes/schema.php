@@ -3,7 +3,7 @@
  * Datos estructurados del negocio (ProfessionalService u Organization) y de cada servicio.
  *
  * Los datos salen de Ajustes → TPO Core. Con Rank Math activo se suman a su grafo
- * (filtro rank_math/json_ld): un solo bloque JSON-LD. Si el negocio es Organization, los
+ * (filtro rank_math/json_ld) o al de TPO SEO (tpo_seo_json_ld): un solo bloque JSON-LD. Si el negocio es Organization, los
  * datos se agregan a la Organization que Rank Math ya publica, en lugar de repetirla.
  * Sin Rank Math se imprimen aparte.
  *
@@ -235,12 +235,32 @@ function tpo_core_schema_rank_math( $datos ) {
 	return $datos;
 }
 add_filter( 'rank_math/json_ld', 'tpo_core_schema_rank_math', 99 );
+add_filter( 'tpo_seo_json_ld', 'tpo_core_schema_rank_math', 99 );
 
 /**
- * Sin Rank Math (por ejemplo en Local): imprime el nodo en un bloque propio.
+ * Con TPO SEO: el autor de las entradas es el mismo nodo que el fundador (si coinciden los nombres).
+ *
+ * @param string $id      Identificador por defecto.
+ * @param int    $user_id ID del usuario.
+ * @return string
+ */
+function tpo_core_autor_fundador( $id, $user_id ) {
+	$autor    = get_userdata( $user_id );
+	$fundador = tpo_core_ajuste( 'fundador' );
+
+	if ( $autor && '' !== $fundador && $autor->display_name === $fundador ) {
+		return home_url( '/' ) . '#fundador';
+	}
+
+	return $id;
+}
+add_filter( 'tpo_seo_id_autor', 'tpo_core_autor_fundador', 10, 2 );
+
+/**
+ * Sin Rank Math ni TPO SEO (por ejemplo en Local): imprime el nodo en un bloque propio.
  */
 function tpo_core_schema_sin_rank_math() {
-	if ( defined( 'RANK_MATH_VERSION' ) || ! is_front_page() || ! tpo_core_ajuste( 'schema_activo' ) ) {
+	if ( defined( 'RANK_MATH_VERSION' ) || defined( 'TPO_SEO_VERSION' ) || ! is_front_page() || ! tpo_core_ajuste( 'schema_activo' ) ) {
 		return;
 	}
 

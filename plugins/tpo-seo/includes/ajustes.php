@@ -24,6 +24,9 @@ function tpo_seo_ajustes_defecto() {
 		'titulo_categoria' => '%term% %sep% %sitename%',
 		'imagen_defecto'   => 0,
 		'noindex_archivos' => 1,
+		'organizacion'     => get_bloginfo( 'name' ),
+		'logo'             => 0,
+		'perfiles'         => '',
 	);
 }
 
@@ -52,6 +55,24 @@ function tpo_seo_ajustes_iniciales() {
 		if ( ! empty( $rm['open_graph_image_id'] ) ) {
 			$ajustes['imagen_defecto'] = absint( $rm['open_graph_image_id'] );
 		}
+		if ( ! empty( $rm['knowledgegraph_name'] ) ) {
+			$ajustes['organizacion'] = sanitize_text_field( $rm['knowledgegraph_name'] );
+		}
+		if ( ! empty( $rm['knowledgegraph_logo_id'] ) ) {
+			$ajustes['logo'] = absint( $rm['knowledgegraph_logo_id'] );
+		}
+		$perfiles = array();
+		foreach ( array( 'social_url_facebook', 'social_additional_profiles' ) as $clave ) {
+			if ( ! empty( $rm[ $clave ] ) ) {
+				foreach ( preg_split( '/\s+/', (string) $rm[ $clave ] ) as $url ) {
+					$url = trim( $url );
+					if ( '' !== $url ) {
+						$perfiles[] = esc_url_raw( preg_match( '#^https?://#', $url ) ? $url : 'https://' . $url );
+					}
+				}
+			}
+		}
+		$ajustes['perfiles'] = implode( "\n", array_unique( array_filter( $perfiles ) ) );
 	}
 
 	return $ajustes;
@@ -85,6 +106,10 @@ function tpo_seo_sanitizar_ajustes( $entrada ) {
 		}
 	}
 	$limpio['imagen_defecto']   = isset( $entrada['imagen_defecto'] ) ? absint( $entrada['imagen_defecto'] ) : 0;
+	$limpio['logo']             = isset( $entrada['logo'] ) ? absint( $entrada['logo'] ) : 0;
+	$limpio['organizacion']     = isset( $entrada['organizacion'] ) ? sanitize_text_field( wp_unslash( $entrada['organizacion'] ) ) : '';
+	$perfiles                   = isset( $entrada['perfiles'] ) ? explode( "\n", (string) wp_unslash( $entrada['perfiles'] ) ) : array();
+	$limpio['perfiles']         = implode( "\n", array_filter( array_map( 'esc_url_raw', array_map( 'trim', $perfiles ) ) ) );
 	$limpio['noindex_archivos'] = empty( $entrada['noindex_archivos'] ) ? 0 : 1;
 
 	return $limpio;
@@ -106,6 +131,7 @@ function tpo_seo_registrar_ajustes() {
 
 	add_settings_section( 'tpo_seo_titulos', __( 'Títulos por defecto', 'tpo-seo' ), 'tpo_seo_texto_seccion_titulos', 'tpo-seo' );
 	add_settings_section( 'tpo_seo_general', __( 'General', 'tpo-seo' ), '__return_null', 'tpo-seo' );
+	add_settings_section( 'tpo_seo_negocio', __( 'Negocio (datos estructurados)', 'tpo-seo' ), '__return_null', 'tpo-seo' );
 
 	$campos = array(
 		'separador'        => array( __( 'Separador', 'tpo-seo' ), 'tpo_seo_titulos' ),
@@ -118,8 +144,11 @@ function tpo_seo_registrar_ajustes() {
 		add_settings_field( $clave, $datos[0], 'tpo_seo_campo_texto', 'tpo-seo', $datos[1], array( 'clave' => $clave ) );
 	}
 
-	add_settings_field( 'imagen_defecto', __( 'Imagen para redes por defecto', 'tpo-seo' ), 'tpo_seo_campo_imagen', 'tpo-seo', 'tpo_seo_general' );
+	add_settings_field( 'imagen_defecto', __( 'Imagen para redes por defecto', 'tpo-seo' ), 'tpo_seo_campo_imagen', 'tpo-seo', 'tpo_seo_general', array( 'clave' => 'imagen_defecto' ) );
 	add_settings_field( 'noindex_archivos', __( 'Archivos', 'tpo-seo' ), 'tpo_seo_campo_noindex', 'tpo-seo', 'tpo_seo_general' );
+	add_settings_field( 'organizacion', __( 'Nombre del negocio', 'tpo-seo' ), 'tpo_seo_campo_texto', 'tpo-seo', 'tpo_seo_negocio', array( 'clave' => 'organizacion' ) );
+	add_settings_field( 'logo', __( 'Logo', 'tpo-seo' ), 'tpo_seo_campo_imagen', 'tpo-seo', 'tpo_seo_negocio', array( 'clave' => 'logo' ) );
+	add_settings_field( 'perfiles', __( 'Perfiles en redes', 'tpo-seo' ), 'tpo_seo_campo_perfiles', 'tpo-seo', 'tpo_seo_negocio' );
 }
 add_action( 'admin_init', 'tpo_seo_registrar_ajustes' );
 
@@ -146,16 +175,32 @@ function tpo_seo_campo_texto( $args ) {
 
 /**
  * Campo de imagen (ID de la biblioteca de medios) con vista previa.
+ *
+ * @param array $args Argumentos del campo (clave).
  */
-function tpo_seo_campo_imagen() {
-	$id = absint( tpo_seo_ajuste( 'imagen_defecto' ) );
+function tpo_seo_campo_imagen( $args = array() ) {
+	$clave = $args['clave'] ?? 'imagen_defecto';
+	$id    = absint( tpo_seo_ajuste( $clave ) );
 	echo '<div class="tpo-seo-imagen">';
-	printf( '<input type="hidden" name="tpo_seo_ajustes[imagen_defecto]" value="%d" class="tpo-seo-imagen__id">', (int) $id );
+	printf( '<input type="hidden" name="tpo_seo_ajustes[%1$s]" value="%2$d" class="tpo-seo-imagen__id">', esc_attr( $clave ), (int) $id );
 	echo '<span class="tpo-seo-imagen__vista">' . ( $id ? wp_get_attachment_image( $id, 'medium' ) : '' ) . '</span><br>';
 	echo '<button type="button" class="button tpo-seo-imagen__elegir">' . esc_html__( 'Elegir imagen', 'tpo-seo' ) . '</button> ';
 	echo '<button type="button" class="button-link tpo-seo-imagen__quitar">' . esc_html__( 'Quitar', 'tpo-seo' ) . '</button>';
-	echo '<p class="description">' . esc_html__( 'Se usa cuando la página no tiene imagen para redes ni imagen destacada. Ideal: 1200 × 630 px.', 'tpo-seo' ) . '</p>';
+	if ( 'imagen_defecto' === $clave ) {
+		echo '<p class="description">' . esc_html__( 'Se usa cuando la página no tiene imagen para redes ni imagen destacada. Ideal: 1200 × 630 px.', 'tpo-seo' ) . '</p>';
+	}
 	echo '</div>';
+}
+
+/**
+ * Perfiles en redes (una dirección por línea), para sameAs de la organización.
+ */
+function tpo_seo_campo_perfiles() {
+	printf(
+		'<textarea name="tpo_seo_ajustes[perfiles]" rows="4" class="large-text code">%s</textarea><p class="description">%s</p>',
+		esc_textarea( (string) tpo_seo_ajuste( 'perfiles' ) ),
+		esc_html__( 'Una dirección por línea: Instagram, LinkedIn, etc.', 'tpo-seo' )
+	);
 }
 
 /**

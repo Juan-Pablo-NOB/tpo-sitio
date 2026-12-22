@@ -1,7 +1,7 @@
 <?php
 /**
  * Tipo de página en los datos estructurados: Presupuesto como ContactPage
- * y Sobre mí como AboutPage. Rank Math gratis no ofrece esos tipos.
+ * y Sobre mí como AboutPage. Funciona con Rank Math y con TPO SEO (filtro tpo_seo_json_ld).
  *
  * @package TPO
  */
@@ -72,3 +72,4 @@ function tpo_schema_tipo_pagina( $datos ) {
 	return $datos;
 }
 add_filter( 'rank_math/json_ld', 'tpo_schema_tipo_pagina', 30 );
+add_filter( 'tpo_seo_json_ld', 'tpo_schema_tipo_pagina', 30 );

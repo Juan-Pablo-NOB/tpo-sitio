@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,9 @@ Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de d
 
 == Changelog ==
 
+
+= 0.6.2 =
+* Datos estructurados también con TPO SEO (filtro tpo_seo_json_ld); el autor de las entradas se unifica con el fundador.
 = 0.6.1 =
 * Proyectos: campo «Caso de estudio». Si está completo, la tarjeta del proyecto lleva a esa página del sitio; el carrusel de logos sigue enlazando al sitio del cliente.
 

@@ -95,3 +95,4 @@ function tpo_schema_preguntas( $datos ) {
 	return $datos;
 }
 add_filter( 'rank_math/json_ld', 'tpo_schema_preguntas', 20 );
+add_filter( 'tpo_seo_json_ld', 'tpo_schema_preguntas', 20 );
