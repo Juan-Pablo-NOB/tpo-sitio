@@ -109,7 +109,7 @@ function tpo_seo_limpiar_nodo( $nodo ) {
 }
 
 /**
- * Esquemas cargados en Rank Math para la entrada (campos rank_math_schema_*), ya convertidos.
+ * Esquemas cargados a mano (propios o, si no se copiaron, los de Rank Math), ya convertidos.
  *
  * @param int    $post_id ID de la entrada.
  * @param string $pagina  @id del nodo de la página.
@@ -120,21 +120,40 @@ function tpo_seo_esquemas_cargados( $post_id, $pagina, $imagen ) {
 	global $wpdb;
 
 	$nodos = array();
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lectura puntual por página; los campos son de Rank Math.
-	$filas = $wpdb->get_results(
-		$wpdb->prepare(
-			"SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s",
-			$post_id,
-			$wpdb->esc_like( 'rank_math_schema_' ) . '%'
-		)
-	);
+	$filas = array();
+
+	// Primero los esquemas propios (copiados de Rank Math); si no hay, los de Rank Math.
+	$propios = get_post_meta( $post_id, '_tpo_seo_esquemas', true );
+	if ( is_array( $propios ) && $propios ) {
+		foreach ( $propios as $esquema ) {
+			$filas[] = (object) array(
+				'clave' => (string) ( $esquema['tpo_id'] ?? '' ),
+				'valor' => $esquema,
+			);
+		}
+	} else {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lectura puntual por página; los campos son de Rank Math.
+		$rm = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s",
+				$post_id,
+				$wpdb->esc_like( 'rank_math_schema_' ) . '%'
+			)
+		);
+		foreach ( (array) $rm as $fila ) {
+			$filas[] = (object) array(
+				'clave' => 'schema-' . (int) $fila->meta_id,
+				'valor' => $fila->meta_value,
+			);
+		}
+	}
 
 	foreach ( (array) $filas as $fila ) {
-		$esquema = maybe_unserialize( $fila->meta_value );
+		$esquema = maybe_unserialize( $fila->valor );
 		if ( ! is_array( $esquema ) || empty( $esquema['@type'] ) ) {
 			continue;
 		}
-		unset( $esquema['metadata'] );
+		unset( $esquema['metadata'], $esquema['tpo_id'] );
 
 		$esquema = tpo_seo_variables_esquema( $esquema, $post_id );
 
@@ -157,10 +176,11 @@ function tpo_seo_esquemas_cargados( $post_id, $pagina, $imagen ) {
 			}
 		}
 
-		$esquema['@id']              = get_permalink( $post_id ) . '#schema-' . (int) $fila->meta_id;
+		$clave                       = '' !== $fila->clave ? $fila->clave : 'schema-' . count( $nodos );
+		$esquema['@id']              = get_permalink( $post_id ) . '#' . $clave;
 		$esquema['mainEntityOfPage'] = array( '@id' => $pagina );
 
-		$nodos[ 'schema-' . (int) $fila->meta_id ] = tpo_seo_limpiar_nodo( $esquema );
+		$nodos[ $clave ] = tpo_seo_limpiar_nodo( $esquema );
 	}
 
 	return $nodos;

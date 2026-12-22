@@ -39,7 +39,7 @@ function tpo_seo_registrar_campos() {
 		'descripcion' => 'string',
 		'palabra'     => 'string',
 		'canonica'    => 'string',
-		'imagen'      => 'integer',
+		'imagen'      => 'string',
 		'noindex'     => 'boolean',
 		'red_titulo'  => 'string',
 		'red_desc'    => 'string',

@@ -54,12 +54,15 @@ function tpo_seo_pintar_caja( $post ) {
 	$esquema     = (string) tpo_seo_dato( $post->ID, 'esquema' );
 	$permalink   = (string) get_permalink( $post );
 	?>
-	<div class="tpo-seo-caja" data-sitio="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" data-sep="<?php echo esc_attr( (string) tpo_seo_ajuste( 'separador' ) ); ?>">
+	<div class="tpo-seo-caja" data-sitio="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" data-sep="<?php echo esc_attr( (string) tpo_seo_ajuste( 'separador' ) ); ?>" data-tipo="<?php echo esc_attr( $post->post_type ); ?>" data-plantilla="<?php echo esc_attr( (string) ( 'post' === $post->post_type ? tpo_seo_ajuste( 'titulo_entrada' ) : tpo_seo_ajuste( 'titulo_pagina' ) ) ); ?>">
 		<div class="tpo-seo-vista" aria-hidden="true">
 			<span class="tpo-seo-vista__url"><?php echo esc_html( $permalink ); ?></span>
 			<span class="tpo-seo-vista__titulo"></span>
 			<span class="tpo-seo-vista__desc"></span>
 		</div>
+
+		<p><strong><?php esc_html_e( 'Análisis', 'tpo-seo' ); ?></strong></p>
+		<ul class="tpo-seo-controles" aria-live="polite"></ul>
 
 		<p>
 			<label for="tpo-seo-titulo"><strong><?php esc_html_e( 'Título SEO', 'tpo-seo' ); ?></strong></label>
@@ -166,5 +169,6 @@ function tpo_seo_scripts_editor( $pantalla ) {
 	wp_enqueue_style( 'tpo-seo-editor', TPO_SEO_URL . 'assets/editor.css', array(), TPO_SEO_VERSION );
 	wp_enqueue_script( 'tpo-seo-medios', TPO_SEO_URL . 'assets/medios.js', array(), TPO_SEO_VERSION, array( 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'tpo-seo-editor', TPO_SEO_URL . 'assets/editor.js', array(), TPO_SEO_VERSION, array( 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'tpo-seo-analisis', TPO_SEO_URL . 'assets/analisis.js', array( 'wp-data', 'wp-editor' ), TPO_SEO_VERSION, array( 'in_footer' => true ) );
 }
 add_action( 'admin_enqueue_scripts', 'tpo_seo_scripts_editor' );

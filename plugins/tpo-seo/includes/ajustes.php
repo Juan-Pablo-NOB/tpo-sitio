@@ -230,6 +230,11 @@ function tpo_seo_pagina_ajustes() {
 		return;
 	}
 	echo '<div class="wrap"><h1>' . esc_html__( 'TPO SEO', 'tpo-seo' ) . '</h1>';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo muestra un aviso.
+	$aviso = isset( $_GET['tpo_aviso'] ) ? sanitize_text_field( wp_unslash( $_GET['tpo_aviso'] ) ) : '';
+	if ( '' !== $aviso ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $aviso ) . '</p></div>';
+	}
 	if ( tpo_seo_rank_math_activo() ) {
 		echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Rank Math está activo: TPO SEO no imprime nada en el sitio hasta que lo desactives (modo convivencia).', 'tpo-seo' ) . '</p></div>';
 	}
@@ -237,7 +242,9 @@ function tpo_seo_pagina_ajustes() {
 	settings_fields( 'tpo_seo' );
 	do_settings_sections( 'tpo-seo' );
 	submit_button();
-	echo '</form></div>';
+	echo '</form>';
+	tpo_seo_caja_migracion();
+	echo '</div>';
 }
 
 /**

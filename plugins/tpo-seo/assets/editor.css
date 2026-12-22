@@ -52,3 +52,43 @@
 	cursor: pointer;
 	font-weight: 600;
 }
+
+/* Controles SEO en vivo. */
+.tpo-seo-controles {
+	display: grid;
+	gap: 6px;
+	max-width: 600px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.tpo-seo-control {
+	position: relative;
+	padding-left: 18px;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.tpo-seo-control::before {
+	content: "";
+	position: absolute;
+	top: 5px;
+	left: 0;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #8c8f94;
+}
+
+.tpo-seo-control--ok::before {
+	background: #00a32a;
+}
+
+.tpo-seo-control--aviso::before {
+	background: #dba617;
+}
+
+.tpo-seo-control--error::before {
+	background: #d63638;
+}

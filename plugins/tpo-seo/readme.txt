@@ -3,7 +3,7 @@ Contributors: juanpablorighi
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 0.2.1
+Stable tag: 0.4.0
 License: GPL-2.0-or-later
 
 SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
@@ -18,6 +18,12 @@ SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
   `?tpo_seo_vista=1` (solo administradores) muestra en JSON lo que imprimiría.
 
 == Changelog ==
+
+= 0.4.0 =
+* Fase 4: controles SEO en vivo en el editor, columna SEO en los listados, pantalla Salud SEO con aviso en el Escritorio, copia de los datos de Rank Math a campos propios e IndexNow.
+
+= 0.3.0 =
+* Fase 3: mapa del sitio de WordPress ajustado (sin usuarios ni noindex, con fechas), /sitemap_index.xml redirigido, llms.txt, redirecciones con importación desde Rank Math, redirección automática al cambiar una dirección y monitor de errores 404.
 
 = 0.2.1 =
 * Imagen del contenido fuera de la biblioteca, imagen principal del esquema (destacada o del contenido), pie de imagen, imagen en esquemas cargados, preguntas frecuentes dentro del nodo de la página y sin SearchAction.
