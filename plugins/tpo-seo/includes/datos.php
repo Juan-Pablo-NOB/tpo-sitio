@@ -120,8 +120,7 @@ function tpo_seo_variables( $texto, $extra = array() ) {
 			'%sitename%'     => get_bloginfo( 'name' ),
 			'%sitedesc%'     => get_bloginfo( 'description' ),
 			'%sep%'          => (string) tpo_seo_ajuste( 'separador' ),
-			/* translators: %d: número de página. */
-			'%page%'         => $pagina > 1 ? sprintf( __( 'Página %d', 'tpo-seo' ), $pagina ) : '',
+			'%page%'         => tpo_seo_texto_pagina( $pagina ),
 			'%currentyear%'  => wp_date( 'Y' ),
 			'%title%'        => '',
 			'%term%'         => '',
@@ -165,13 +164,43 @@ function tpo_seo_texto_pagina( $pagina ) {
 }
 
 /**
+ * Primera imagen de la biblioteca que aparece en el contenido (respaldo para la imagen social).
+ *
+ * @param int $post_id ID de la entrada.
+ * @return int ID del adjunto, o 0.
+ */
+function tpo_seo_primera_imagen( $post_id ) {
+	$contenido = (string) get_post_field( 'post_content', $post_id );
+
+	if ( preg_match( '/wp-image-(\d+)/', $contenido, $coincide ) ) {
+		return (int) $coincide[1];
+	}
+	if ( preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $contenido, $coincide ) ) {
+		return (int) attachment_url_to_postid( preg_replace( '/-\d+x\d+(?=\.[a-z]+$)/i', '', $coincide[1] ) );
+	}
+
+	return 0;
+}
+
+/**
  * ¿La entrada se presenta como artículo (fechas de publicación en las etiquetas)?
  *
  * @param int $post_id ID de la entrada.
  * @return bool
  */
 function tpo_seo_es_articulo( $post_id ) {
-	return 'post' === get_post_type( $post_id ) || 'article' === (string) tpo_seo_dato( $post_id, 'esquema' );
+	if ( 'post' === get_post_type( $post_id ) || 'article' === (string) tpo_seo_dato( $post_id, 'esquema' ) ) {
+		return true;
+	}
+
+	// Rank Math guarda el esquema elegido en un campo por tipo (rank_math_schema_Article, etc.).
+	foreach ( array( 'Article', 'BlogPosting', 'NewsArticle' ) as $tipo ) {
+		if ( ! metadata_exists( 'post', $post_id, '_tpo_seo_esquema' ) && get_post_meta( $post_id, 'rank_math_schema_' . $tipo, true ) ) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /**
@@ -280,6 +309,9 @@ function tpo_seo_contexto() {
 		$imagen = absint( tpo_seo_dato( $id, 'imagen' ) );
 		if ( ! $imagen && ! is_home() ) {
 			$imagen = (int) get_post_thumbnail_id( $id );
+		}
+		if ( ! $imagen && ! is_home() ) {
+			$imagen = tpo_seo_primera_imagen( $id );
 		}
 		$datos['image']     = $imagen;
 		$datos['image_alt'] = is_home() ? '' : (string) tpo_seo_dato( $id, 'palabra' );

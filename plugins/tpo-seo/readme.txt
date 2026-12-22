@@ -3,7 +3,7 @@ Contributors: juanpablorighi
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPL-2.0-or-later
 
 SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
@@ -18,6 +18,9 @@ SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
   `?tpo_seo_vista=1` (solo administradores) muestra en JSON lo que imprimiría.
 
 == Changelog ==
+
+= 0.1.2 =
+* Corrige la paginación («- Página 2 de 3»), suma la primera imagen del contenido como respaldo de la imagen social y reconoce el esquema de artículo guardado por Rank Math.
 
 = 0.1.1 =
 * Título y descripción para redes, imagen social guardada como dirección, paginación «Página N de M», tipo de imagen por extensión y fechas de artículo en páginas marcadas como artículo.
