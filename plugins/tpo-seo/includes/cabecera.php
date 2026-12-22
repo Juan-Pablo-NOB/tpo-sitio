@@ -14,11 +14,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Datos de una imagen de la biblioteca para las etiquetas sociales.
  *
- * @param int    $id  ID del adjunto.
- * @param string $alt Texto alternativo de respaldo.
+ * @param int|string $id  ID del adjunto o dirección de la imagen.
+ * @param string     $alt Texto alternativo de respaldo.
  * @return array url, width, height, alt, type (vacío si no existe).
  */
 function tpo_seo_datos_imagen( $id, $alt = '' ) {
+	// Imagen fuera de la biblioteca (solo dirección): sin medidas.
+	if ( is_string( $id ) && ! is_numeric( $id ) ) {
+		return array(
+			'url'    => $id,
+			'width'  => '',
+			'height' => '',
+			'alt'    => $alt,
+			'type'   => tpo_seo_tipo_imagen( $id, '' ),
+		);
+	}
+
+	$id  = absint( $id );
 	$src = $id ? wp_get_attachment_image_src( $id, 'full' ) : false;
 	if ( ! $src ) {
 		return array();
@@ -104,7 +116,7 @@ function tpo_seo_etiquetas() {
 	if ( $id && ! is_home() ) {
 		$og['og:updated_time'] = get_post_modified_time( 'c', true, $id );
 	}
-	$imagen = tpo_seo_datos_imagen( (int) $c['image'], (string) $c['image_alt'] );
+	$imagen = tpo_seo_datos_imagen( $c['image'], (string) $c['image_alt'] );
 	if ( $imagen ) {
 		$og['og:image']            = $imagen['url'];
 		$og['og:image:secure_url'] = $imagen['url'];

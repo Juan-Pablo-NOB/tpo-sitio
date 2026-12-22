@@ -87,7 +87,13 @@ function tpo_seo_dato( $post_id, $corta ) {
 	// Rank Math a veces guarda la imagen social solo como dirección: se busca su ID.
 	if ( 'imagen' === $corta && ! $valor ) {
 		$url = (string) get_post_meta( $post_id, 'rank_math_facebook_image', true );
-		return $url ? attachment_url_to_postid( $url ) : 0;
+		if ( '' === $url ) {
+			return 0;
+		}
+		$adjunto = attachment_url_to_postid( $url );
+
+		// Si la imagen no está en la biblioteca (por ejemplo, una del tema) se usa la dirección.
+		return $adjunto ? $adjunto : esc_url_raw( $url );
 	}
 	// Rank Math guarda los robots como lista; solo interesa si incluye noindex.
 	if ( 'noindex' === $corta ) {
@@ -248,7 +254,7 @@ function tpo_seo_id_actual() {
 /**
  * Datos SEO de la vista actual. Se calculan una sola vez por petición.
  *
- * @return array title, description, canonical, noindex, image (ID o URL), image_alt, type.
+ * @return array title, description, canonical, noindex, image (ID o dirección), image_alt, type.
  */
 function tpo_seo_contexto() {
 	static $cache = null;
@@ -306,7 +312,8 @@ function tpo_seo_contexto() {
 		$datos['noindex'] = (bool) tpo_seo_dato( $id, 'noindex' );
 		$datos['type']    = ( is_front_page() || is_home() ) ? 'website' : 'article';
 
-		$imagen = absint( tpo_seo_dato( $id, 'imagen' ) );
+		$imagen = tpo_seo_dato( $id, 'imagen' );
+		$imagen = is_numeric( $imagen ) ? absint( $imagen ) : (string) $imagen;
 		if ( ! $imagen && ! is_home() ) {
 			$imagen = (int) get_post_thumbnail_id( $id );
 		}
@@ -340,7 +347,7 @@ function tpo_seo_contexto() {
 	}
 
 	// Imagen por defecto si no hay ninguna.
-	if ( ! $datos['image'] ) {
+	if ( empty( $datos['image'] ) ) {
 		$datos['image'] = absint( tpo_seo_ajuste( 'imagen_defecto' ) );
 	}
 

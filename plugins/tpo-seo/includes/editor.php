@@ -46,7 +46,8 @@ function tpo_seo_pintar_caja( $post ) {
 	$descripcion = (string) tpo_seo_dato( $post->ID, 'descripcion' );
 	$palabra     = (string) tpo_seo_dato( $post->ID, 'palabra' );
 	$canonica    = (string) tpo_seo_dato( $post->ID, 'canonica' );
-	$imagen      = absint( tpo_seo_dato( $post->ID, 'imagen' ) );
+	$imagen      = tpo_seo_dato( $post->ID, 'imagen' );
+	$imagen      = is_numeric( $imagen ) ? absint( $imagen ) : 0;
 	$noindex     = (bool) tpo_seo_dato( $post->ID, 'noindex' );
 	$red_titulo  = (string) tpo_seo_dato( $post->ID, 'red_titulo' );
 	$red_desc    = (string) tpo_seo_dato( $post->ID, 'red_desc' );
