@@ -26,6 +26,7 @@ function tpo_seo_datos_imagen( $id, $alt = '' ) {
 			'width'  => '',
 			'height' => '',
 			'alt'    => $alt,
+			'pie'    => '',
 			'type'   => tpo_seo_tipo_imagen( $id, '' ),
 		);
 	}
@@ -43,6 +44,7 @@ function tpo_seo_datos_imagen( $id, $alt = '' ) {
 		'width'  => (int) $src[1],
 		'height' => (int) $src[2],
 		'alt'    => '' !== $alt_propio ? $alt_propio : $alt,
+		'pie'    => '' !== $alt_propio ? $alt_propio : trim( (string) wp_get_attachment_caption( $id ) ),
 		'type'   => tpo_seo_tipo_imagen( $src[0], (string) get_post_mime_type( $id ) ),
 	);
 }

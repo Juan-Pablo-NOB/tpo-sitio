@@ -173,7 +173,7 @@ function tpo_seo_texto_pagina( $pagina ) {
  * Primera imagen de la biblioteca que aparece en el contenido (respaldo para la imagen social).
  *
  * @param int $post_id ID de la entrada.
- * @return int ID del adjunto, o 0.
+ * @return int|string ID del adjunto, dirección de la imagen o 0.
  */
 function tpo_seo_primera_imagen( $post_id ) {
 	$contenido = (string) get_post_field( 'post_content', $post_id );
@@ -182,7 +182,11 @@ function tpo_seo_primera_imagen( $post_id ) {
 		return (int) $coincide[1];
 	}
 	if ( preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $contenido, $coincide ) ) {
-		return (int) attachment_url_to_postid( preg_replace( '/-\d+x\d+(?=\.[a-z]+$)/i', '', $coincide[1] ) );
+		$url     = $coincide[1];
+		$adjunto = attachment_url_to_postid( preg_replace( '/-\d+x\d+(?=\.[a-z]+$)/i', '', $url ) );
+
+		// Imagen fuera de la biblioteca (por ejemplo, del tema): se usa su dirección.
+		return $adjunto ? $adjunto : esc_url_raw( $url );
 	}
 
 	return 0;

@@ -144,6 +144,9 @@ function tpo_seo_esquemas_cargados( $post_id, $pagina, $imagen ) {
 		}
 
 		$tipos = (array) $esquema['@type'];
+		if ( ! isset( $esquema['image'] ) && $imagen ) {
+			$esquema['image'] = array( '@id' => $imagen );
+		}
 		if ( array_intersect( $tipos, array( 'Article', 'BlogPosting', 'NewsArticle' ) ) ) {
 			$esquema['name']       = $esquema['headline'] ?? '';
 			$esquema['isPartOf']   = array( '@id' => $pagina );
@@ -250,17 +253,12 @@ function tpo_seo_grafo() {
 
 	// Sitio.
 	$datos['WebSite'] = array(
-		'@type'           => 'WebSite',
-		'@id'             => $inicio . '#website',
-		'url'             => $inicio,
-		'name'            => get_bloginfo( 'name' ),
-		'publisher'       => array( '@id' => $inicio . '#organization' ),
-		'inLanguage'      => $idioma,
-		'potentialAction' => array(
-			'@type'       => 'SearchAction',
-			'target'      => $inicio . '?s={search_term_string}',
-			'query-input' => 'required name=search_term_string',
-		),
+		'@type'      => 'WebSite',
+		'@id'        => $inicio . '#website',
+		'url'        => $inicio,
+		'name'       => get_bloginfo( 'name' ),
+		'publisher'  => array( '@id' => $inicio . '#organization' ),
+		'inLanguage' => $idioma,
 	);
 
 	// Los archivos noindex, las búsquedas y el 404 solo llevan los nodos del sitio.
@@ -273,7 +271,7 @@ function tpo_seo_grafo() {
 
 	// Imagen principal.
 	$imagen_id = '';
-	$imagen    = tpo_seo_datos_imagen( $c['image'], '' );
+	$imagen    = tpo_seo_datos_imagen( tpo_seo_imagen_principal( $id, $c['image'] ), '' );
 	if ( $imagen && ! is_home() ) {
 		$imagen_id             = $imagen['url'];
 		$datos['primaryImage'] = array(
@@ -282,6 +280,7 @@ function tpo_seo_grafo() {
 			'url'        => $imagen['url'],
 			'width'      => (string) $imagen['width'],
 			'height'     => (string) $imagen['height'],
+			'caption'    => $imagen['pie'],
 			'inLanguage' => $idioma,
 		);
 	}
@@ -376,6 +375,52 @@ function tpo_seo_grafo() {
 }
 
 /**
+ * Imagen principal de la página para los datos estructurados:
+ * destacada, primera del contenido o, por último, la imagen para redes.
+ *
+ * @param int        $id    ID de la entrada (0 en archivos).
+ * @param int|string $redes Imagen para redes ya calculada.
+ * @return int|string
+ */
+function tpo_seo_imagen_principal( $id, $redes ) {
+	if ( $id && ! is_home() ) {
+		$destacada = (int) get_post_thumbnail_id( $id );
+		if ( $destacada ) {
+			return $destacada;
+		}
+		$contenido = tpo_seo_primera_imagen( $id );
+		if ( $contenido ) {
+			return $contenido;
+		}
+	}
+
+	return $redes;
+}
+
+/**
+ * Une un nodo FAQPage suelto con el de la página (un solo nodo WebPage + FAQPage, como antes).
+ *
+ * @param array $datos Nodos con clave.
+ * @return array
+ */
+function tpo_seo_unir_preguntas( $datos ) {
+	if ( empty( $datos['WebPage'] ) ) {
+		return $datos;
+	}
+	foreach ( $datos as $clave => $nodo ) {
+		if ( 'WebPage' === $clave || ! is_array( $nodo ) || 'FAQPage' !== ( $nodo['@type'] ?? '' ) || empty( $nodo['mainEntity'] ) ) {
+			continue;
+		}
+		$tipos                          = array_values( array_unique( array_merge( (array) $datos['WebPage']['@type'], array( 'FAQPage' ) ) ) );
+		$datos['WebPage']['@type']      = 1 === count( $tipos ) ? $tipos[0] : $tipos;
+		$datos['WebPage']['mainEntity'] = $nodo['mainEntity'];
+		unset( $datos[ $clave ] );
+	}
+
+	return $datos;
+}
+
+/**
  * Aplica el filtro público y limpia los nodos vacíos.
  *
  * @param array $datos Nodos.
@@ -388,7 +433,7 @@ function tpo_seo_filtrar_grafo( $datos ) {
 	 *
 	 * @param array $datos Nodos con clave.
 	 */
-	$datos = (array) apply_filters( 'tpo_seo_json_ld', $datos );
+	$datos = tpo_seo_unir_preguntas( (array) apply_filters( 'tpo_seo_json_ld', $datos ) );
 
 	return array_values( array_filter( array_map( static fn( $n ) => is_array( $n ) ? tpo_seo_limpiar_nodo( $n ) : null, $datos ) ) );
 }
