@@ -1219,3 +1219,8 @@ body:not(.paged) .tpo-lista > li:first-child .tpo-item__titulo {
 	font-size: var(--wp--preset--font-size--large);
 }
 
+
+/* Texto resaltado con color: sin fondo amarillo aunque el editor no guarde el estilo transparente. */
+mark.has-inline-color {
+	background-color: transparent;
+}
