@@ -3,7 +3,7 @@
  * Plugin Name:       TPO SEO
  * Plugin URI:        https://tuprofesiononline.com
  * Description:       SEO propio de Tu Profesión Online: títulos, descripciones, canónicas, robots y etiquetas para redes. Reemplaza a Rank Math.
- * Version:           0.4.1
+ * Version:           0.4.2
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            Juan Pablo Righi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPO_SEO_VERSION', '0.4.1' );
+define( 'TPO_SEO_VERSION', '0.4.2' );
 define( 'TPO_SEO_FILE', __FILE__ );
 define( 'TPO_SEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPO_SEO_URL', plugin_dir_url( __FILE__ ) );
@@ -34,6 +34,7 @@ require_once TPO_SEO_DIR . 'includes/redirecciones.php';
 require_once TPO_SEO_DIR . 'includes/migracion.php';
 require_once TPO_SEO_DIR . 'includes/analisis.php';
 require_once TPO_SEO_DIR . 'includes/indexnow.php';
+require_once TPO_SEO_DIR . 'includes/preguntas.php';
 require_once TPO_SEO_DIR . 'includes/editor.php';
 
 /**

@@ -3,7 +3,7 @@ Contributors: juanpablorighi
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPL-2.0-or-later
 
 SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
@@ -18,6 +18,9 @@ SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
   `?tpo_seo_vista=1` (solo administradores) muestra en JSON lo que imprimiría.
 
 == Changelog ==
+
+= 0.4.2 =
+* Schema FAQPage a partir de las preguntas del contenido: el bloque de preguntas que dejó Rank Math y los bloques Detalles.
 
 = 0.4.1 =
 * Análisis: el H1 se lee del contenido (en páginas armadas con plantillas no se evalúa), el primer párrafo es el primer <p>, la portada no revisa la URL y la palabra clave fuera de URL, H1 o primer párrafo pasa a aviso.
