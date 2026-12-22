@@ -72,18 +72,25 @@
 		if ( ! palabra ) {
 			add( 'aviso', 'Sin palabra clave principal: definí la búsqueda a la que apunta la página.' );
 		} else {
-			const lugares = {
-				'el título SEO': norm( titulo ),
-				'la descripción': norm( desc ),
-				'la dirección (URL)': norm( slug ).replaceAll( '-', ' ' ),
-				'el título de la página (H1)': norm( tituloPagina ),
-			};
-			if ( palabras ) {
-				lugares[ 'el primer párrafo' ] = norm( texto.slice( 0, 300 ) );
+			// Título SEO y descripción: error si falta. URL, H1 y primer párrafo: aviso.
+			const lugares = [
+				[ 'el título SEO', norm( titulo ), 'error' ],
+				[ 'la descripción', norm( desc ), 'error' ],
+			];
+			if ( caja.dataset.portada !== '1' ) {
+				lugares.push( [ 'la dirección (URL)', norm( decodeURIComponent( slug ) ).replaceAll( '-', ' ' ), 'aviso' ] );
 			}
-			Object.entries( lugares ).forEach( ( [ lugar, donde ] ) => {
+			const h1 = doc.querySelector( 'h1' )?.textContent || ( esEntrada ? tituloPagina : null );
+			if ( h1 !== null ) {
+				lugares.push( [ 'el título de la página (H1)', norm( h1 ), 'aviso' ] );
+			}
+			if ( palabras ) {
+				const p = [ ...doc.querySelectorAll( 'p' ) ].find( ( x ) => x.textContent.trim() );
+				lugares.push( [ 'el primer párrafo', norm( p ? p.textContent : texto.slice( 0, 300 ) ), 'aviso' ] );
+			}
+			lugares.forEach( ( [ lugar, donde, nivel ] ) => {
 				const esta = donde.includes( palabra );
-				add( esta ? 'ok' : 'error', `La palabra clave ${ esta ? 'está' : 'no está' } en ${ lugar }.` );
+				add( esta ? 'ok' : nivel, `La palabra clave ${ esta ? 'está' : 'no está' } en ${ lugar }.` );
 			} );
 		}
 

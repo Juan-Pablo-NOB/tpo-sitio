@@ -54,7 +54,7 @@ function tpo_seo_pintar_caja( $post ) {
 	$esquema     = (string) tpo_seo_dato( $post->ID, 'esquema' );
 	$permalink   = (string) get_permalink( $post );
 	?>
-	<div class="tpo-seo-caja" data-sitio="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" data-sep="<?php echo esc_attr( (string) tpo_seo_ajuste( 'separador' ) ); ?>" data-tipo="<?php echo esc_attr( $post->post_type ); ?>" data-plantilla="<?php echo esc_attr( (string) ( 'post' === $post->post_type ? tpo_seo_ajuste( 'titulo_entrada' ) : tpo_seo_ajuste( 'titulo_pagina' ) ) ); ?>">
+	<div class="tpo-seo-caja" data-sitio="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" data-sep="<?php echo esc_attr( (string) tpo_seo_ajuste( 'separador' ) ); ?>" data-tipo="<?php echo esc_attr( $post->post_type ); ?>" data-portada="<?php echo (int) get_option( 'page_on_front' ) === $post->ID ? '1' : '0'; ?>" data-plantilla="<?php echo esc_attr( (string) ( 'post' === $post->post_type ? tpo_seo_ajuste( 'titulo_entrada' ) : tpo_seo_ajuste( 'titulo_pagina' ) ) ); ?>">
 		<div class="tpo-seo-vista" aria-hidden="true">
 			<span class="tpo-seo-vista__url"><?php echo esc_html( $permalink ); ?></span>
 			<span class="tpo-seo-vista__titulo"></span>

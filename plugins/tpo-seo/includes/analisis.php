@@ -24,6 +24,39 @@ function tpo_seo_normalizar( $texto ) {
 }
 
 /**
+ * H1 real: el del contenido si lo hay; en las entradas, el título (lo imprime la plantilla).
+ * En las páginas sin H1 en el contenido, el H1 sale de la plantilla del tema y no se puede leer: devuelve null.
+ *
+ * @param WP_Post $post Entrada.
+ * @return string|null
+ */
+function tpo_seo_h1( $post ) {
+	if ( preg_match( '/<h1[^>]*>(.*?)<\/h1>/is', (string) $post->post_content, $m ) ) {
+		return wp_strip_all_tags( $m[1] );
+	}
+
+	return 'post' === $post->post_type ? get_the_title( $post ) : null;
+}
+
+/**
+ * Texto del primer párrafo (sin contar títulos).
+ *
+ * @param string $html  Contenido.
+ * @param string $texto Texto plano de respaldo.
+ * @return string
+ */
+function tpo_seo_primer_parrafo( $html, $texto ) {
+	if ( preg_match( '/<p[^>]*>(.*?)<\/p>/is', $html, $m ) ) {
+		$parrafo = trim( wp_strip_all_tags( $m[1] ) );
+		if ( '' !== $parrafo ) {
+			return $parrafo;
+		}
+	}
+
+	return mb_substr( $texto, 0, 300 );
+}
+
+/**
  * Controles SEO de una entrada o página.
  *
  * @param int $post_id ID de la entrada.
@@ -92,19 +125,27 @@ function tpo_seo_analizar( $post_id ) {
 	if ( '' === $palabra ) {
 		$agregar( 'aviso', __( 'Sin palabra clave principal: definí la búsqueda a la que apunta la página.', 'tpo-seo' ) );
 	} else {
-		$clave   = tpo_seo_normalizar( $palabra );
+		$clave = tpo_seo_normalizar( $palabra );
+		// El título SEO y la descripción son lo que muestra Google: si falta la palabra, es un error.
+		// La URL, el H1 y el primer párrafo suman, pero son un aviso.
 		$lugares = array(
-			__( 'el título SEO', 'tpo-seo' )               => tpo_seo_normalizar( $titulo ),
-			__( 'la descripción', 'tpo-seo' )              => tpo_seo_normalizar( $desc ),
-			__( 'la dirección (URL)', 'tpo-seo' )          => str_replace( '-', ' ', tpo_seo_normalizar( $post->post_name ) ),
-			__( 'el título de la página (H1)', 'tpo-seo' ) => tpo_seo_normalizar( get_the_title( $post ) ),
+			__( 'el título SEO', 'tpo-seo' )  => array( tpo_seo_normalizar( $titulo ), 'error' ),
+			__( 'la descripción', 'tpo-seo' ) => array( tpo_seo_normalizar( $desc ), 'error' ),
 		);
-		if ( $palabras ) {
-			$lugares[ __( 'el primer párrafo', 'tpo-seo' ) ] = tpo_seo_normalizar( mb_substr( $texto, 0, 300 ) );
+		if ( (int) get_option( 'page_on_front' ) !== $post_id ) {
+			$lugares[ __( 'la dirección (URL)', 'tpo-seo' ) ] = array( str_replace( '-', ' ', tpo_seo_normalizar( urldecode( $post->post_name ) ) ), 'aviso' );
 		}
-		foreach ( $lugares as $lugar => $donde ) {
+		$h1 = tpo_seo_h1( $post );
+		if ( null !== $h1 ) {
+			$lugares[ __( 'el título de la página (H1)', 'tpo-seo' ) ] = array( tpo_seo_normalizar( $h1 ), 'aviso' );
+		}
+		if ( $palabras ) {
+			$lugares[ __( 'el primer párrafo', 'tpo-seo' ) ] = array( tpo_seo_normalizar( tpo_seo_primer_parrafo( $html, $texto ) ), 'aviso' );
+		}
+		foreach ( $lugares as $lugar => $dato ) {
+			$esta = false !== strpos( $dato[0], $clave );
 			/* translators: %s: lugar de la página. */
-			$agregar( false !== strpos( $donde, $clave ) ? 'ok' : 'error', sprintf( false !== strpos( $donde, $clave ) ? __( 'La palabra clave está en %s.', 'tpo-seo' ) : __( 'La palabra clave no está en %s.', 'tpo-seo' ), $lugar ) );
+			$agregar( $esta ? 'ok' : $dato[1], sprintf( $esta ? __( 'La palabra clave está en %s.', 'tpo-seo' ) : __( 'La palabra clave no está en %s.', 'tpo-seo' ), $lugar ) );
 		}
 	}
 
@@ -262,7 +303,8 @@ add_action( 'admin_enqueue_scripts', 'tpo_seo_estilos_admin' );
  */
 function tpo_seo_resumen_sitio() {
 	$resumen = get_transient( 'tpo_seo_salud' );
-	if ( is_array( $resumen ) ) {
+	// Si el plugin se actualizó, se vuelve a calcular con los criterios nuevos.
+	if ( is_array( $resumen ) && TPO_SEO_VERSION === ( $resumen['version'] ?? '' ) ) {
 		return $resumen;
 	}
 
@@ -326,6 +368,7 @@ function tpo_seo_resumen_sitio() {
 	// Primero los errores.
 	usort( $resumen['filas'], static fn( $a, $b ) => ( 'error' === $b['estado'] ) <=> ( 'error' === $a['estado'] ) );
 
+	$resumen['version'] = TPO_SEO_VERSION;
 	set_transient( 'tpo_seo_salud', $resumen, 12 * HOUR_IN_SECONDS );
 
 	return $resumen;
