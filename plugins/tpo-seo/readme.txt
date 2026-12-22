@@ -1,0 +1,23 @@
+=== TPO SEO ===
+Contributors: juanpablorighi
+Requires at least: 6.7
+Tested up to: 6.9
+Requires PHP: 8.1
+Stable tag: 0.1.0
+License: GPL-2.0-or-later
+
+SEO propio de Tu Profesión Online, pensado para reemplazar a Rank Math.
+
+== Description ==
+
+* Título, descripción, canónica y robots de cada página, con plantillas por tipo.
+* Etiquetas Open Graph y Twitter (X), con imagen por página, destacada o por defecto.
+* Caja SEO en el editor con contadores y vista previa del resultado en Google.
+* Lee los datos ya cargados en Rank Math: no hay que volver a cargar nada.
+* Modo convivencia: con Rank Math activo no imprime nada. La vista previa
+  `?tpo_seo_vista=1` (solo administradores) muestra en JSON lo que imprimiría.
+
+== Changelog ==
+
+= 0.1.0 =
+* Fase 1: metadatos, robots, canónicas, Open Graph, Twitter y caja SEO.

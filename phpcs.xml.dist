@@ -9,6 +9,7 @@
 
 	<file>./plugins/tpo-estadisticas</file>
 	<file>./plugins/tpo-core</file>
+	<file>./plugins/tpo-seo</file>
 	<file>./themes/tpo</file>
 
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
@@ -34,6 +35,7 @@
 			<property name="text_domain" type="array">
 				<element value="tpo-estadisticas"/>
 				<element value="tpo-core"/>
+				<element value="tpo-seo"/>
 				<element value="tpo"/>
 			</property>
 		</properties>
