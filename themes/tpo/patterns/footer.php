@@ -25,6 +25,10 @@
 			<!-- wp:paragraph {"className":"tpo-footer__lema"} -->
 			<p class="tpo-footer__lema"><?php esc_html_e( 'Sitios web que trabajan para vos.', 'tpo' ); ?></p>
 			<!-- /wp:paragraph -->
+
+			<!-- wp:html -->
+			<?php echo tpo_redes_iconos( 'tpo-redes--pie' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML escapado en tpo_redes_iconos(). ?>
+			<!-- /wp:html -->
 		</div>
 		<!-- /wp:group -->
 

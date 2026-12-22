@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_theme_file_path( 'inc/entradas.php' );
 require_once get_theme_file_path( 'inc/faq.php' );
 require_once get_theme_file_path( 'inc/schema-paginas.php' );
+require_once get_theme_file_path( 'inc/redes.php' );
 
 /**
  * Versión de un archivo del tema según su fecha de modificación.

@@ -13,7 +13,7 @@
  * Los contenedores en grilla o fila no usan el margen automático entre bloques.
  * Con .wp-block-group delante el selector pesa más que el de WordPress (si no, la 2.ª tarjeta baja 24 px).
  */
-.wp-block-group:is(.tpo-hero__grid, .tpo-cabecera--split, .tpo-dolor, .tpo-dolores, .tpo-caracts, .tpo-caract, .tpo-planes, .tpo-plan, .tpo-dos, .tpo-proceso, .tpo-pasos, .tpo-paso, .tpo-yo, .tpo-faq, .tpo-faq__lista, .tpo-pila, .tpo-cabecera__intro, .tpo-nota, .tpo-rutas, .tpo-ruta, .tpo-cifra, .tpo-llamado) > * {
+.wp-block-group:is(.tpo-hero__grid, .tpo-cabecera--split, .tpo-dolor, .tpo-dolores, .tpo-caracts, .tpo-caract, .tpo-planes, .tpo-plan, .tpo-dos, .tpo-proceso, .tpo-pasos, .tpo-paso, .tpo-yo, .tpo-faq, .tpo-faq__lista, .tpo-pila, .tpo-cabecera__intro, .tpo-nota, .tpo-rutas, .tpo-ruta, .tpo-cifra, .tpo-llamado, .tpo-caso-bloques, .tpo-caso-cifras) > * {
 	margin-block: 0;
 }
 

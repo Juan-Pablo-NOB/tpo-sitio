@@ -47,6 +47,10 @@ $tpo_correo = 'juanpablo@tuprofesiononline.com';
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
+
+			<!-- wp:html -->
+			<?php echo tpo_redes_iconos(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML escapado en tpo_redes_iconos(). ?>
+			<!-- /wp:html -->
 		</div>
 		<!-- /wp:group -->
 

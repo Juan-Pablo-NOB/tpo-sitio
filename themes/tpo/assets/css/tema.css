@@ -506,6 +506,50 @@ a {
 	gap: 6px 20px;
 }
 
+/* Íconos de redes (pie y contacto): círculos de 40 px, zona de toque cómoda. */
+.tpo-redes {
+	display: flex;
+	gap: 10px;
+}
+
+.tpo-redes a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 50%;
+	color: var(--wp--preset--color--muted);
+	transition: color 0.3s, border-color 0.3s;
+}
+
+.tpo-redes a:hover,
+.tpo-redes a:focus-visible {
+	color: var(--wp--preset--color--accent);
+	border-color: var(--wp--preset--color--accent);
+}
+
+.tpo-redes svg {
+	width: 18px;
+	height: 18px;
+}
+
+.tpo-redes--pie {
+	margin-top: 20px;
+}
+
+.tpo-footer .tpo-redes--pie a {
+	border-color: #1F2A36;
+	color: #B9C3CD;
+}
+
+.tpo-footer .tpo-redes--pie a:hover,
+.tpo-footer .tpo-redes--pie a:focus-visible {
+	border-color: #FFFFFF;
+	color: #FFFFFF;
+}
+
 /* =========================================================
    Estructura general
    ========================================================= */
