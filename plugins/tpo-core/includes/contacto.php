@@ -268,7 +268,9 @@ function tpo_core_procesar_contacto() {
 		$mensaje
 	);
 	// Responder al correo contesta directamente a quien escribió.
-	$cabeceras = array( 'Reply-To: ' . $nombre . ' <' . $email . '>' );
+	// Sin comas, punto y coma, comillas ni <>: el nombre no puede sumar otra dirección a la cabecera.
+	$nombre_cabecera = trim( str_replace( array( ',', ';', '<', '>', '"', '\\' ), '', $nombre ) );
+	$cabeceras       = array( 'Reply-To: "' . $nombre_cabecera . '" <' . $email . '>' );
 
 	$enviado = wp_mail( $destino, $asunto, $cuerpo, $cabeceras );
 

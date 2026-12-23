@@ -53,7 +53,12 @@ function tpo_seo_registrar_campos() {
 			array(
 				'type'          => $tipos[ $corta ],
 				'single'        => true,
-				'show_in_rest'  => true,
+				// En la API solo lo leen quienes pueden editar: la palabra clave no queda a la vista de cualquiera.
+				'show_in_rest'  => array(
+					'prepare_callback' => static function ( $valor ) {
+						return current_user_can( 'edit_posts' ) ? $valor : null;
+					},
+				),
 				'auth_callback' => static function ( $permitido, $clave, $post_id ) {
 					return current_user_can( 'edit_post', $post_id );
 				},
