@@ -39,7 +39,7 @@ function tpo_core_inicio_secciones() {
 			'titulo' => __( 'Opiniones de clientes', 'tpo-core' ),
 			'campos' => array(
 				'opiniones'         => array( 'textarea', __( 'Pegá opiniones o comentarios de tus clientes', 'tpo-core' ), __( 'Con el nombre de la persona, si lo tenés.', 'tpo-core' ), false ),
-				'opiniones_donde'   => array( 'text', __( '¿Dónde tenés más opiniones?', 'tpo-core' ), __( 'Ej: reseñas de Google, Instagram, WhatsApp.', 'tpo-core' ), false ),
+				'opiniones_donde'   => array( 'textarea', __( '¿Dónde tenés tus opiniones? Pegá el enlace', 'tpo-core' ), __( 'Si son reseñas de Google: buscá tu negocio en Google Maps, tocá «Compartir», copiá el enlace y pegalo acá. Si están en Instagram, Facebook u otro sitio, pegá ese enlace. Uno por línea.', 'tpo-core' ), false ),
 				'opiniones_permiso' => array( 'checkbox', __( 'Permiso para publicarlas', 'tpo-core' ), __( 'Para mostrar el nombre de alguien en la web hace falta su consentimiento.', 'tpo-core' ), false, array( __( 'Tengo permiso de esas personas para publicar su opinión con su nombre', 'tpo-core' ) ) ),
 			),
 		),

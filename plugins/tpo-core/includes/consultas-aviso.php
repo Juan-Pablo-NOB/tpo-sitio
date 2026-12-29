@@ -1,6 +1,6 @@
 <?php
 /**
- * Aviso de consultas sin leer: burbuja con el número en el menú «Consultas»,
+ * Aviso de consultas y formularios de clientes sin leer: burbuja con el número en el menú «Consultas»,
  * etiqueta «Nueva» en el listado, vista «Sin leer» y acciones para marcarlas.
  *
  * Una consulta nueva llega con el dato tpo_sin_leer = 1 (lo agrega contacto.php)
@@ -15,14 +15,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Cantidad de consultas sin leer (sin contar las de la papelera).
+ * Cantidad de consultas (o formularios de clientes) sin leer, sin contar la papelera.
  *
+ * @param string $tipo Tipo de contenido: tpo_consulta o tpo_inicio.
  * @return int
  */
-function tpo_core_consultas_sin_leer() {
+function tpo_core_consultas_sin_leer( $tipo = 'tpo_consulta' ) {
 	$consulta = new WP_Query(
 		array(
-			'post_type'              => 'tpo_consulta',
+			'post_type'              => $tipo,
 			'post_status'            => array( 'private', 'publish' ),
 			'meta_key'               => 'tpo_sin_leer', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Pocas consultas; solo en el escritorio.
 			'meta_value'             => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Ídem.
@@ -41,34 +42,61 @@ function tpo_core_consultas_sin_leer() {
  * o Complianz con sus avisos.
  */
 function tpo_core_burbuja_menu() {
-	global $menu;
+	global $menu, $submenu;
 
 	if ( ! current_user_can( 'edit_posts' ) || ! is_array( $menu ) ) {
 		return;
 	}
 
-	$cantidad = tpo_core_consultas_sin_leer();
-	if ( $cantidad < 1 ) {
+	$consultas   = tpo_core_consultas_sin_leer();
+	$formularios = tpo_core_consultas_sin_leer( 'tpo_inicio' );
+	$total       = $consultas + $formularios;
+	if ( $total < 1 ) {
 		return;
 	}
 
+	// Burbuja del menú principal: consultas + formularios respondidos sin abrir.
 	foreach ( $menu as $posicion => $item ) {
 		if ( isset( $item[2] ) && 'edit.php?post_type=tpo_consulta' === $item[2] ) {
-			$menu[ $posicion ][0] .= sprintf( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Así se agregan las burbujas al menú del escritorio.
-				' <span class="awaiting-mod tpo-burbuja count-%1$d"><span class="pending-count" aria-hidden="true">%2$s</span></span><span class="screen-reader-text">%3$s</span>',
-				$cantidad,
-				esc_html( number_format_i18n( $cantidad ) ),
-				esc_html(
-					sprintf(
-						/* translators: %s: cantidad de consultas. */
-						_n( '%s consulta sin leer', '%s consultas sin leer', $cantidad, 'tpo-core' ),
-						number_format_i18n( $cantidad )
-					)
-				)
-			);
+			/* translators: %s: cantidad. */
+			$menu[ $posicion ][0] .= tpo_core_html_burbuja( $total, _n( '%s aviso sin leer', '%s avisos sin leer', $total, 'tpo-core' ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Así se agregan las burbujas al menú del escritorio.
 			break;
 		}
 	}
+
+	// Burbujas de cada submenú, para saber dónde está lo nuevo.
+	if ( empty( $submenu['edit.php?post_type=tpo_consulta'] ) ) {
+		return;
+	}
+	foreach ( $submenu['edit.php?post_type=tpo_consulta'] as $posicion => $item ) {
+		if ( ! isset( $item[2] ) ) {
+			continue;
+		}
+		if ( 'edit.php?post_type=tpo_consulta' === $item[2] && $consultas > 0 ) {
+			/* translators: %s: cantidad. */
+			$submenu['edit.php?post_type=tpo_consulta'][ $posicion ][0] .= tpo_core_html_burbuja( $consultas, _n( '%s consulta sin leer', '%s consultas sin leer', $consultas, 'tpo-core' ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Ídem.
+		}
+		if ( 'edit.php?post_type=tpo_inicio' === $item[2] && $formularios > 0 ) {
+			/* translators: %s: cantidad. */
+			$submenu['edit.php?post_type=tpo_consulta'][ $posicion ][0] .= tpo_core_html_burbuja( $formularios, _n( '%s formulario respondido', '%s formularios respondidos', $formularios, 'tpo-core' ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Ídem.
+		}
+	}
+}
+
+/**
+ * HTML de la burbuja con el número (como la de comentarios de WordPress).
+ *
+ * @param int    $cantidad Número a mostrar.
+ * @param string $texto    Texto para lectores de pantalla, con %s para el número.
+ * @return string
+ */
+function tpo_core_html_burbuja( $cantidad, $texto ) {
+	return sprintf(
+		' <span class="awaiting-mod tpo-burbuja count-%1$d"><span class="pending-count" aria-hidden="true">%2$s</span></span><span class="screen-reader-text">%3$s</span>',
+		$cantidad,
+		esc_html( number_format_i18n( $cantidad ) ),
+		esc_html( sprintf( $texto, number_format_i18n( $cantidad ) ) )
+	);
 }
 add_action( 'admin_menu', 'tpo_core_burbuja_menu', 99 );
 
@@ -98,7 +126,7 @@ add_action( 'current_screen', 'tpo_core_marcar_leida_al_abrir' );
  * @return string[]
  */
 function tpo_core_clase_sin_leer( $clases, $extra, $post_id ) {
-	if ( is_admin() && 'tpo_consulta' === get_post_type( $post_id ) && get_post_meta( $post_id, 'tpo_sin_leer', true ) ) {
+	if ( is_admin() && in_array( get_post_type( $post_id ), array( 'tpo_consulta', 'tpo_inicio' ), true ) && get_post_meta( $post_id, 'tpo_sin_leer', true ) ) {
 		$clases[] = 'tpo-sin-leer';
 	}
 
@@ -116,6 +144,8 @@ add_filter( 'post_class', 'tpo_core_clase_sin_leer', 10, 3 );
 function tpo_core_estado_nueva( $estados, $post ) {
 	if ( 'tpo_consulta' === $post->post_type && get_post_meta( $post->ID, 'tpo_sin_leer', true ) ) {
 		$estados = array( 'tpo_nueva' => '<span class="tpo-etiqueta-nueva">' . esc_html__( 'Nueva', 'tpo-core' ) . '</span>' ) + $estados;
+	} elseif ( 'tpo_inicio' === $post->post_type && get_post_meta( $post->ID, 'tpo_sin_leer', true ) ) {
+		$estados = array( 'tpo_nueva' => '<span class="tpo-etiqueta-nueva">' . esc_html__( 'Respondido: sin ver', 'tpo-core' ) . '</span>' ) + $estados;
 	}
 
 	return $estados;
@@ -227,6 +257,9 @@ function tpo_core_estilos_consultas() {
 		. '.post-type-tpo_consulta .wp-list-table tr.tpo-sin-leer>th,.post-type-tpo_consulta .wp-list-table tr.tpo-sin-leer>td{background:#fbf1f0}'
 		. '.post-type-tpo_consulta .wp-list-table tr.tpo-sin-leer>th:first-child{box-shadow:inset 4px 0 0 #801c16}'
 		. '.post-type-tpo_consulta tr.tpo-sin-leer .row-title{font-weight:700;color:#192a3d}'
+		. '.post-type-tpo_inicio .wp-list-table tr.tpo-sin-leer>th,.post-type-tpo_inicio .wp-list-table tr.tpo-sin-leer>td{background:#fbf1f0}'
+		. '.post-type-tpo_inicio .wp-list-table tr.tpo-sin-leer>th:first-child{box-shadow:inset 4px 0 0 #801c16}'
+		. '.post-type-tpo_inicio tr.tpo-sin-leer .row-title{font-weight:700;color:#192a3d}'
 	);
 }
 add_action( 'admin_enqueue_scripts', 'tpo_core_estilos_consultas' );

@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ Para desarrollo: `npm install` y `npm run build` en la carpeta del plugin compil
 Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de datos.
 
 == Changelog ==
+
+= 0.9.1 =
+* Aviso en el menú «Consultas» y en «Formularios de clientes» cuando un cliente responde su formulario; etiqueta «Respondido: sin ver» en el listado hasta abrirlo.
+* El campo de opiniones pide el enlace a las reseñas (con instrucciones para Google Maps).
 
 = 0.9.0 =
 * Formularios de clientes: PDF del estudio en la ficha (el cliente lo abre con un botón), sección «Así va a ser la estructura de tu web», textos más claros en el material y en el saludo, y sin la pregunta del pago inicial (se cobra antes del estudio).
