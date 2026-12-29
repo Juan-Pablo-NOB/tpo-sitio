@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.8.0
+Stable tag: 0.9.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,12 @@ Para desarrollo: `npm install` y `npm run build` en la carpeta del plugin compil
 Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de datos.
 
 == Changelog ==
+
+= 0.9.0 =
+* Formularios de clientes: PDF del estudio en la ficha (el cliente lo abre con un botón), sección «Así va a ser la estructura de tu web», textos más claros en el material y en el saludo, y sin la pregunta del pago inicial (se cobra antes del estudio).
+
+= 0.8.1 =
+* El botón «Copiar enlace» copia el enlace (antes copiaba «undefined»). Si la ficha no tiene nombre de negocio, toma el de la persona. Sin propuesta cargada, el formulario no muestra la sección «Así va a ser tu web».
 
 = 0.8.0 =
 * Formularios por cliente: ficha en Consultas → Formularios de clientes con lo que contó en la charla y la propuesta (páginas, funciones y material fila por fila). Cada ficha genera un enlace único que se completa una sola vez; el cliente ve la propuesta, sube cada material en su lugar y describe cada archivo. Sin enlace válido la página no muestra el formulario. Nueva sección de opiniones de clientes con permiso de publicación.

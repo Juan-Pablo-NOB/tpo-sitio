@@ -262,8 +262,8 @@ function tpo_core_inicio_caja_enlace( $post ) {
 		echo '<p>' . esc_html__( 'Falta una página publicada con el código [tpo_inicio_proyecto].', 'tpo-core' ) . '</p>';
 		return;
 	}
-	printf( '<p><input type="text" class="widefat" readonly value="%s" id="tpo-inicio-enlace" onclick="this.select()"></p>', esc_attr( $enlace ) );
-	printf( '<p><button type="button" class="button" data-copiar="tpo-inicio-enlace">%s</button> <a class="button" href="%s" target="_blank" rel="noopener">%s</a></p>', esc_html__( 'Copiar enlace', 'tpo-core' ), esc_url( $enlace ), esc_html__( 'Ver', 'tpo-core' ) );
+	printf( '<p><input type="text" class="widefat" readonly value="%s" id="tpo-inicio-enlace-campo" onclick="this.select()"></p>', esc_attr( $enlace ) );
+	printf( '<p><button type="button" class="button" data-copiar="tpo-inicio-enlace-campo">%s</button> <a class="button" href="%s" target="_blank" rel="noopener">%s</a></p>', esc_html__( 'Copiar enlace', 'tpo-core' ), esc_url( $enlace ), esc_html__( 'Ver', 'tpo-core' ) );
 	echo '<p>' . ( 'respondido' === $estado ? '<strong>' . esc_html__( 'Respondido', 'tpo-core' ) . '</strong> · ' . esc_html( (string) get_post_meta( $post->ID, 'tpo_consentido', true ) ) : esc_html__( 'Esperando respuesta del cliente.', 'tpo-core' ) ) . '</p>';
 	if ( 'respondido' === $estado ) {
 		printf( '<p><label><input type="checkbox" name="tpo_ficha[reabrir]" value="1"> %s</label></p>', esc_html__( 'Permitir que lo vuelva a completar (se borran sus respuestas y archivos)', 'tpo-core' ) );
@@ -323,6 +323,19 @@ function tpo_core_inicio_caja_ficha( $post ) {
 	?>
 
 	<h3><?php esc_html_e( '3. Propuesta (después del estudio)', 'tpo-core' ); ?></h3>
+	<?php
+	$estudio = tpo_core_inicio_estudio( $post->ID );
+	?>
+	<p><label for="tpo-ficha-estudio"><strong><?php esc_html_e( 'PDF del estudio', 'tpo-core' ); ?></strong></label><br>
+	<?php if ( $estudio ) : ?>
+		<?php
+		/* translators: %s: nombre del archivo. */
+		printf( esc_html__( 'Cargado: %s', 'tpo-core' ), '<strong>' . esc_html( $estudio['nombre'] ) . '</strong>' );
+		?>
+		<label style="margin-left:12px"><input type="checkbox" name="tpo_ficha[quitar_estudio]" value="1"> <?php esc_html_e( 'Quitar', 'tpo-core' ); ?></label><br>
+	<?php endif; ?>
+	<input type="file" id="tpo-ficha-estudio" name="tpo_estudio" accept=".pdf,application/pdf"><br>
+	<span class="description"><?php esc_html_e( 'Palabras clave, competencia y estructura. El cliente lo abre con un botón en «Así va a ser la estructura de tu web».', 'tpo-core' ); ?></span></p>
 	<?php
 	$campo( 'mensaje', __( 'Mensaje para el cliente', 'tpo-core' ), $ficha['mensaje'] ?? '', 'textarea', __( 'Opcional: explicale la propuesta con tus palabras.', 'tpo-core' ) );
 	$campo( 'paginas', __( 'Páginas', 'tpo-core' ), $ficha['paginas'] ?? '', 'textarea', __( 'Una por línea, con dos puntos para explicar: «Servicios: una página por cada servicio, para aparecer en Google».', 'tpo-core' ) );
@@ -439,10 +452,24 @@ function tpo_core_inicio_guardar_ficha( $post_id ) {
 	}
 	update_post_meta( $post_id, 'tpo_ficha', $ficha );
 
+	// Sin nombre de negocio, el título toma el nombre de la persona (para no tener fichas «sin título»).
+	if ( '' === trim( (string) get_post_field( 'post_title', $post_id ) ) && '' !== $ficha['nombre'] ) {
+		remove_action( 'save_post_tpo_inicio', 'tpo_core_inicio_guardar_ficha' );
+		wp_update_post(
+			array(
+				'ID'         => $post_id,
+				'post_title' => $ficha['nombre'],
+			)
+		);
+		add_action( 'save_post_tpo_inicio', 'tpo_core_inicio_guardar_ficha' );
+	}
+
 	if ( ! get_post_meta( $post_id, 'tpo_token', true ) ) {
 		update_post_meta( $post_id, 'tpo_token', strtolower( wp_generate_password( 32, false, false ) ) );
 		update_post_meta( $post_id, 'tpo_estado', 'pendiente' );
 	}
+
+	tpo_core_inicio_guardar_estudio( $post_id, ! empty( $entrada['quitar_estudio'] ) );
 
 	// Reabrir: borra respuestas y archivos para que el cliente lo complete de nuevo.
 	if ( ! empty( $entrada['reabrir'] ) && 'respondido' === get_post_meta( $post_id, 'tpo_estado', true ) ) {
@@ -506,7 +533,6 @@ function tpo_core_columnas_inicios( $columnas ) {
 		'title'      => __( 'Negocio', 'tpo-core' ),
 		'tpo_tipo'   => __( 'Tipo', 'tpo-core' ),
 		'tpo_estado' => __( 'Estado', 'tpo-core' ),
-		'tpo_pago'   => __( 'Pago inicial', 'tpo-core' ),
 		'date'       => __( 'Fecha', 'tpo-core' ),
 	);
 }
@@ -527,9 +553,123 @@ function tpo_core_columna_inicio( $columna, $post_id ) {
 		$respondido = 'respondido' === get_post_meta( $post_id, 'tpo_estado', true );
 		echo $respondido ? '<strong>' . esc_html__( 'Respondido', 'tpo-core' ) . '</strong>' : esc_html__( 'Esperando', 'tpo-core' );
 	}
-	if ( 'tpo_pago' === $columna ) {
-		$respuestas = (array) get_post_meta( $post_id, 'tpo_respuestas', true );
-		echo esc_html( (string) ( $respuestas['pago'] ?? '—' ) );
-	}
 }
 add_action( 'manage_tpo_inicio_posts_custom_column', 'tpo_core_columna_inicio', 10, 2 );
+
+/**
+ * El formulario de la ficha acepta archivos (para el PDF del estudio).
+ *
+ * @param WP_Post $post Entrada que se edita.
+ */
+function tpo_core_inicio_form_archivos( $post ) {
+	if ( 'tpo_inicio' === $post->post_type ) {
+		echo ' enctype="multipart/form-data"';
+	}
+}
+add_action( 'post_edit_form_tag', 'tpo_core_inicio_form_archivos' );
+
+/**
+ * PDF del estudio de la ficha, si existe.
+ *
+ * @param int $post_id ID de la ficha.
+ * @return array{nombre: string, archivo: string}|null
+ */
+function tpo_core_inicio_estudio( $post_id ) {
+	$estudio = get_post_meta( $post_id, 'tpo_estudio', true );
+	if ( ! is_array( $estudio ) || empty( $estudio['archivo'] ) || ! is_file( tpo_core_inicio_dir_base() . '/' . $estudio['archivo'] ) ) {
+		return null;
+	}
+	return $estudio;
+}
+
+/**
+ * Guarda (o quita) el PDF del estudio subido desde la ficha. Solo PDF, en la carpeta privada.
+ *
+ * @param int  $post_id ID de la ficha.
+ * @param bool $quitar  Quitar el PDF actual.
+ */
+function tpo_core_inicio_guardar_estudio( $post_id, $quitar ) {
+	$actual = tpo_core_inicio_estudio( $post_id );
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verificado en tpo_core_inicio_guardar_ficha(); el archivo se valida abajo.
+	$archivo = isset( $_FILES['tpo_estudio'] ) && is_array( $_FILES['tpo_estudio'] ) ? $_FILES['tpo_estudio'] : array();
+	$nuevo   = ! empty( $archivo['tmp_name'] ) && UPLOAD_ERR_OK === (int) ( $archivo['error'] ?? 1 ) && is_uploaded_file( $archivo['tmp_name'] );
+
+	if ( ( $quitar || $nuevo ) && $actual ) {
+		wp_delete_file( tpo_core_inicio_dir_base() . '/' . $actual['archivo'] );
+		delete_post_meta( $post_id, 'tpo_estudio' );
+	}
+	if ( ! $nuevo ) {
+		return;
+	}
+
+	$nombre   = sanitize_file_name( wp_basename( (string) $archivo['name'] ) );
+	$revision = wp_check_filetype_and_ext( $archivo['tmp_name'], $nombre, array( 'pdf' => 'application/pdf' ) );
+	if ( 'pdf' !== $revision['ext'] || (int) $archivo['size'] > tpo_core_inicio_max_bytes() ) {
+		return;
+	}
+	$carpeta = tpo_core_inicio_dir_base() . '/estudios';
+	if ( ! is_dir( $carpeta ) ) {
+		wp_mkdir_p( $carpeta );
+	}
+	$destino = 'estudios/' . wp_generate_password( 20, false, false ) . '.pdf';
+	if ( move_uploaded_file( $archivo['tmp_name'], tpo_core_inicio_dir_base() . '/' . $destino ) ) {
+		update_post_meta(
+			$post_id,
+			'tpo_estudio',
+			array(
+				'nombre'  => $nombre,
+				'archivo' => $destino,
+			)
+		);
+	}
+}
+
+/**
+ * Enlace para que el cliente abra el PDF del estudio (con el token de su formulario).
+ *
+ * @param string $token Token del enlace del cliente.
+ * @return string
+ */
+function tpo_core_inicio_url_estudio( $token ) {
+	return add_query_arg(
+		array(
+			'action' => 'tpo_inicio_estudio',
+			'f'      => $token,
+		),
+		admin_url( 'admin-post.php' )
+	);
+}
+
+/**
+ * Muestra el PDF del estudio a quien tiene el enlace del cliente (o a un usuario que puede editar la ficha).
+ */
+function tpo_core_inicio_ver_estudio() {
+	$ficha   = tpo_core_inicio_ficha_por_token( isset( $_GET['f'] ) ? sanitize_key( wp_unslash( $_GET['f'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- el token del enlace es la llave de acceso.
+	$estudio = $ficha ? tpo_core_inicio_estudio( $ficha->ID ) : null;
+	if ( ! $estudio ) {
+		wp_die( esc_html__( 'El estudio no está disponible.', 'tpo-core' ), '', array( 'response' => 404 ) );
+	}
+	$ruta = tpo_core_inicio_dir_base() . '/' . $estudio['archivo'];
+	nocache_headers();
+	header( 'Content-Type: application/pdf' );
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Robots-Tag: noindex' );
+	header( 'Content-Disposition: inline; filename="' . str_replace( array( '"', "\r", "\n" ), '', $estudio['nombre'] ) . '"' );
+	header( 'Content-Length: ' . filesize( $ruta ) );
+	readfile( $ruta ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- entrega directa del PDF.
+	exit;
+}
+add_action( 'admin_post_nopriv_tpo_inicio_estudio', 'tpo_core_inicio_ver_estudio' );
+add_action( 'admin_post_tpo_inicio_estudio', 'tpo_core_inicio_ver_estudio' );
+
+/**
+ * Al borrar definitivamente una ficha, borra también el PDF del estudio.
+ *
+ * @param int $post_id ID.
+ */
+function tpo_core_inicio_borrar_estudio( $post_id ) {
+	if ( 'tpo_inicio' === get_post_type( $post_id ) && tpo_core_inicio_estudio( $post_id ) ) {
+		wp_delete_file( tpo_core_inicio_dir_base() . '/' . tpo_core_inicio_estudio( $post_id )['archivo'] );
+	}
+}
+add_action( 'before_delete_post', 'tpo_core_inicio_borrar_estudio' );

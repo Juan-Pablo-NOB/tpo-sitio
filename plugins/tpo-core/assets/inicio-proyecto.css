@@ -408,3 +408,15 @@
 	font-size: 1rem;
 	color: var(--tpo-titulo);
 }
+
+/* Botón del PDF del estudio. */
+.tpo-inicio__estudio {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+}
+
+.tpo-inicio__estudio .tpo-inicio__boton {
+	text-decoration: none;
+}

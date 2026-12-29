@@ -83,11 +83,10 @@ function tpo_core_inicio_secciones() {
 			),
 		),
 		array(
-			'titulo' => __( 'Plazos y pago', 'tpo-core' ),
+			'titulo' => __( 'Plazos y comentarios', 'tpo-core' ),
 			'campos' => array(
 				'fecha'        => array( 'date', __( '¿Para cuándo necesitás la web?', 'tpo-core' ), __( 'Si no hay apuro, dejalo vacío.', 'tpo-core' ), false ),
 				'fecha_motivo' => array( 'text', __( '¿Hay algún motivo para esa fecha?', 'tpo-core' ), __( 'Un lanzamiento, una campaña, una temporada…', 'tpo-core' ), false ),
-				'pago'         => array( 'radio', __( '¿Ya hiciste el pago inicial del 50 %?', 'tpo-core' ), __( 'Si ya pagaste, mandame el comprobante por WhatsApp o por correo.', 'tpo-core' ), true, array( __( 'Sí', 'tpo-core' ), __( 'No, lo hago en breve', 'tpo-core' ) ) ),
 				'comentarios'  => array( 'textarea', __( '¿Algo más que quieras contarme?', 'tpo-core' ), '', false ),
 			),
 		),
@@ -248,13 +247,14 @@ function tpo_core_inicio_html() {
 
 	wp_enqueue_script( 'tpo-inicio', TPO_CORE_URL . 'assets/inicio-proyecto.js', array(), TPO_CORE_VERSION, array( 'strategy' => 'defer' ) );
 
-	$datos       = tpo_core_inicio_ficha_datos( $ficha->ID );
-	$lote        = tpo_core_inicio_nuevo_lote( $ficha->ID );
-	$responsable = tpo_core_ajuste( 'fundador' ) ? tpo_core_ajuste( 'fundador' ) : get_bloginfo( 'name' );
-	$tipos       = tpo_core_inicio_tipos();
-	$propuesta   = tpo_core_inicio_campos_propuesta();
-	$n           = 0;
-	$numero      = static function () use ( &$n ) {
+	$datos              = tpo_core_inicio_ficha_datos( $ficha->ID );
+	$datos['propuesta'] = tpo_core_inicio_hay_propuesta( $ficha->ID );
+	$lote               = tpo_core_inicio_nuevo_lote( $ficha->ID );
+	$responsable        = tpo_core_ajuste( 'fundador' ) ? tpo_core_ajuste( 'fundador' ) : get_bloginfo( 'name' );
+	$tipos              = tpo_core_inicio_tipos();
+	$propuesta          = tpo_core_inicio_campos_propuesta();
+	$n                  = 0;
+	$numero             = static function () use ( &$n ) {
 		++$n;
 		return str_pad( (string) $n, 2, '0', STR_PAD_LEFT );
 	};
@@ -277,21 +277,19 @@ function tpo_core_inicio_html() {
 				echo esc_html( sprintf( __( '¡Hola, %s!', 'tpo-core' ), $datos['nombre'] ) );
 				?>
 			</p>
-			<p>
-				<?php
-				printf(
-					/* translators: 1: tipo de web, 2: negocio. */
-					esc_html__( 'Esta es la propuesta de tu %1$s para %2$s. Revisala y completá lo que necesito para empezar: se hace una sola vez.', 'tpo-core' ),
-					'<strong>' . esc_html( mb_strtolower( $tipos[ $datos['tipo'] ] ?? '' ) ) . '</strong>',
-					'<strong>' . esc_html( $datos['negocio'] ) . '</strong>'
-				);
-				?>
-			</p>
+			<p><?php echo wp_kses( tpo_core_inicio_texto_saludo( $datos ), array( 'strong' => array() ) ); ?></p>
 			<p class="tpo-inicio__nota"><?php esc_html_e( 'Los campos con * son obligatorios. Lo que escribís se guarda en este navegador, así que podés cerrar y seguir después con el mismo enlace (los archivos sin enviar se vuelven a elegir).', 'tpo-core' ); ?></p>
 		</div>
 
+		<?php if ( tpo_core_inicio_hay_propuesta( $ficha->ID ) ) : ?>
 		<section class="tpo-inicio__seccion" aria-labelledby="tpo-inicio-propuesta">
-			<h2 id="tpo-inicio-propuesta"><span class="tpo-inicio__num"><?php echo esc_html( $numero() ); ?></span> <?php esc_html_e( 'Así va a ser tu web', 'tpo-core' ); ?></h2>
+			<h2 id="tpo-inicio-propuesta"><span class="tpo-inicio__num"><?php echo esc_html( $numero() ); ?></span> <?php esc_html_e( 'Así va a ser la estructura de tu web', 'tpo-core' ); ?></h2>
+			<?php if ( tpo_core_inicio_estudio( $ficha->ID ) ) : ?>
+				<p class="tpo-inicio__estudio">
+					<a class="tpo-inicio__boton" href="<?php echo esc_url( tpo_core_inicio_url_estudio( $token ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ver el estudio completo (PDF)', 'tpo-core' ); ?></a>
+					<small><?php esc_html_e( 'Palabras clave, competencia y cómo va a ser tu web.', 'tpo-core' ); ?></small>
+				</p>
+			<?php endif; ?>
 			<?php if ( $datos['mensaje'] ) : ?>
 				<p class="tpo-inicio__mensaje"><?php echo nl2br( esc_html( $datos['mensaje'] ) ); ?></p>
 			<?php endif; ?>
@@ -301,6 +299,7 @@ function tpo_core_inicio_html() {
 			tpo_core_inicio_campo( 'propuesta_comentarios', $propuesta['propuesta_comentarios'] );
 			?>
 		</section>
+		<?php endif; ?>
 
 		<?php if ( $datos['charla'] ) : ?>
 			<section class="tpo-inicio__seccion" aria-labelledby="tpo-inicio-charla">
@@ -317,8 +316,12 @@ function tpo_core_inicio_html() {
 			<h2 id="tpo-inicio-material"><span class="tpo-inicio__num"><?php echo esc_html( $numero() ); ?></span> <?php esc_html_e( 'Material que necesito', 'tpo-core' ); ?></h2>
 			<p class="tpo-inicio__nota">
 				<?php
-				/* translators: %s: tamaño máximo por archivo. */
-				echo esc_html( sprintf( __( 'Subí cada cosa en su lugar y, al lado de cada archivo, contame en pocas palabras qué muestra. Tamaño máximo por archivo: %s.', 'tpo-core' ), size_format( tpo_core_inicio_max_bytes() ) ) );
+				$tpo_texto = $datos['material']
+					/* translators: %s: tamaño máximo por archivo. */
+					? __( 'Esta es la lista de lo que necesito. Cada cosa tiene su propio botón para subir los archivos. Cuando subas uno, escribí al lado qué muestra (por ejemplo: «mi equipo en el local»). Tamaño máximo por archivo: %s.', 'tpo-core' )
+					/* translators: %s: tamaño máximo por archivo. */
+					: __( 'Subí tu logo, fotos, textos o lo que quieras que use en la web. Cuando subas un archivo, escribí al lado qué muestra (por ejemplo: «mi equipo en el local»). Tamaño máximo por archivo: %s.', 'tpo-core' );
+				echo esc_html( sprintf( $tpo_texto, size_format( tpo_core_inicio_max_bytes() ) ) );
 				?>
 			</p>
 			<noscript><p class="tpo-inicio__aviso"><?php esc_html_e( 'Para subir archivos hace falta tener JavaScript activado. Si no, pegá un enlace en el último campo de esta sección.', 'tpo-core' ); ?></p></noscript>
@@ -326,7 +329,11 @@ function tpo_core_inicio_html() {
 			foreach ( $datos['material'] as $i => $fila ) {
 				tpo_core_inicio_zona( 'm' . $i, $fila['que'], tpo_core_inicio_detalle_fila( $fila ) );
 			}
-			tpo_core_inicio_zona( 'otros', __( 'Otro material que quieras sumar', 'tpo-core' ), __( 'Logo, textos que ya tengas, documentos…', 'tpo-core' ) );
+			if ( $datos['material'] ) {
+				tpo_core_inicio_zona( 'otros', __( '¿Algo más que quieras sumar? (opcional)', 'tpo-core' ), __( 'Cualquier otro archivo que te parezca útil.', 'tpo-core' ) );
+			} else {
+				tpo_core_inicio_zona( 'otros', __( 'Tu material', 'tpo-core' ), '' );
+			}
 			tpo_core_inicio_campo( 'material_enlace', $propuesta['material_enlace'] );
 			?>
 		</section>
@@ -397,6 +404,36 @@ function tpo_core_inicio_html() {
 	return (string) ob_get_clean();
 }
 add_shortcode( 'tpo_inicio_proyecto', 'tpo_core_inicio_html' );
+
+/**
+ * ¿La ficha tiene propuesta para mostrar (mensaje, páginas, funciones o PDF del estudio)?
+ *
+ * @param int $post_id ID de la ficha.
+ * @return bool
+ */
+function tpo_core_inicio_hay_propuesta( $post_id ) {
+	$datos = tpo_core_inicio_ficha_datos( $post_id );
+	return (bool) ( $datos['mensaje'] || $datos['paginas'] || $datos['funciones'] || tpo_core_inicio_estudio( $post_id ) );
+}
+
+/**
+ * Texto del saludo, armado según haya negocio cargado y propuesta.
+ *
+ * @param array $datos Datos de la ficha.
+ * @return string HTML con <strong>, ya escapado.
+ */
+function tpo_core_inicio_texto_saludo( $datos ) {
+	$tipo    = '<strong>' . esc_html( mb_strtolower( tpo_core_inicio_tipos()[ $datos['tipo'] ] ?? '' ) ) . '</strong>';
+	$negocio = trim( $datos['negocio'] ) !== trim( $datos['nombre'] ) && '' !== trim( $datos['negocio'] )
+		/* translators: %s: nombre del negocio. */
+		? ' ' . sprintf( esc_html__( 'para %s', 'tpo-core' ), '<strong>' . esc_html( $datos['negocio'] ) . '</strong>' )
+		: '';
+	return empty( $datos['propuesta'] )
+		/* translators: 1: tipo de web, 2: «para negocio» (puede estar vacío). */
+		? sprintf( esc_html__( 'Para empezar tu %1$s%2$s necesito algunos datos y tu material. Se completa una sola vez.', 'tpo-core' ), $tipo, $negocio )
+		/* translators: 1: tipo de web, 2: «para negocio» (puede estar vacío). */
+		: sprintf( esc_html__( 'Acá tenés la propuesta de tu %1$s%2$s. Revisala y completá lo que necesito para empezar. Se completa una sola vez.', 'tpo-core' ), $tipo, $negocio );
+}
 
 /**
  * Texto con la página, la cantidad y el formato de una fila de material.
