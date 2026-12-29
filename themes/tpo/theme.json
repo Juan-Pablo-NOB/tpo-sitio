@@ -572,6 +572,13 @@
       "postTypes": [
         "page"
       ]
+    },
+    {
+      "name": "page-formulario",
+      "title": "Formulario (sin menú ni pie)",
+      "postTypes": [
+        "page"
+      ]
     }
   ]
 }
