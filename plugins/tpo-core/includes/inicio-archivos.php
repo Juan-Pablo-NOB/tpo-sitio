@@ -93,30 +93,32 @@ function tpo_core_inicio_dir_base() {
 }
 
 /**
- * Crea un lote nuevo para un formulario: identificador aleatorio y firma.
+ * Crea un lote nuevo para la ficha de un cliente: identificador aleatorio y firma.
  *
+ * @param int $post_id ID de la ficha.
  * @return array{lote: string, firma: string}
  */
-function tpo_core_inicio_nuevo_lote() {
+function tpo_core_inicio_nuevo_lote( $post_id ) {
 	$lote = wp_generate_password( 24, false, false );
 	return array(
 		'lote'  => $lote,
-		'firma' => wp_hash( 'tpo_inicio_lote|' . $lote ),
+		'firma' => wp_hash( 'tpo_inicio_lote|' . $lote . '|' . (int) $post_id ),
 	);
 }
 
 /**
- * Valida el lote recibido (formato y firma). Devuelve el lote o una cadena vacía.
+ * Valida el lote recibido (formato y firma de esa ficha). Devuelve el lote o una cadena vacía.
  *
- * @param string $lote  Identificador.
- * @param string $firma Firma.
+ * @param string $lote    Identificador.
+ * @param string $firma   Firma.
+ * @param int    $post_id ID de la ficha.
  * @return string
  */
-function tpo_core_inicio_lote_valido( $lote, $firma ) {
+function tpo_core_inicio_lote_valido( $lote, $firma, $post_id ) {
 	if ( ! preg_match( '/^[A-Za-z0-9]{24}$/', $lote ) ) {
 		return '';
 	}
-	return hash_equals( wp_hash( 'tpo_inicio_lote|' . $lote ), (string) $firma ) ? $lote : '';
+	return hash_equals( wp_hash( 'tpo_inicio_lote|' . $lote . '|' . (int) $post_id ), (string) $firma ) ? $lote : '';
 }
 
 /**
@@ -131,18 +133,23 @@ function tpo_core_inicio_archivos_lote( $lote ) {
 }
 
 /**
- * Si la página del formulario tiene contraseña, exige que la persona la haya ingresado.
- * Sin contraseña, cualquiera con el enlace puede completarlo.
+ * Ficha y lote de una petición de archivos (token del enlace + lote firmado). Null si no son válidos.
  *
- * @param int $pagina ID de la página donde está el formulario.
- * @return bool
+ * @return array{0: WP_Post, 1: string}|null
  */
-function tpo_core_inicio_acceso_ok( $pagina ) {
-	$post = get_post( $pagina );
-	if ( ! $post || ! has_shortcode( (string) $post->post_content, 'tpo_inicio_proyecto' ) ) {
-		return false;
+function tpo_core_inicio_peticion_archivos() {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- el nonce se verifica antes de llamar a esta función.
+	$ficha = tpo_core_inicio_ficha_por_token( isset( $_POST['tpo_f'] ) ? sanitize_key( wp_unslash( $_POST['tpo_f'] ) ) : '' );
+	if ( ! $ficha || 'respondido' === get_post_meta( $ficha->ID, 'tpo_estado', true ) ) {
+		return null;
 	}
-	return ! post_password_required( $post );
+	$lote = tpo_core_inicio_lote_valido(
+		isset( $_POST['tpo_lote'] ) ? sanitize_text_field( wp_unslash( $_POST['tpo_lote'] ) ) : '',
+		isset( $_POST['tpo_lote_firma'] ) ? sanitize_text_field( wp_unslash( $_POST['tpo_lote_firma'] ) ) : '',
+		$ficha->ID
+	);
+	// phpcs:enable
+	return $lote ? array( $ficha, $lote ) : null;
 }
 
 /**
@@ -164,15 +171,13 @@ function tpo_core_inicio_subir() {
 	if ( ! isset( $_POST['tpo_inicio_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['tpo_inicio_nonce'] ) ), 'tpo_inicio' ) ) {
 		tpo_core_inicio_json( false, array(), __( 'La página venció. Recargala y volvé a elegir el archivo.', 'tpo-core' ) );
 	}
-	$pagina = isset( $_POST['tpo_pagina'] ) ? absint( $_POST['tpo_pagina'] ) : 0;
-	$lote   = tpo_core_inicio_lote_valido(
-		isset( $_POST['tpo_lote'] ) ? sanitize_text_field( wp_unslash( $_POST['tpo_lote'] ) ) : '',
-		isset( $_POST['tpo_lote_firma'] ) ? sanitize_text_field( wp_unslash( $_POST['tpo_lote_firma'] ) ) : ''
-	);
+	$slot = isset( $_POST['slot'] ) ? sanitize_key( wp_unslash( $_POST['slot'] ) ) : 'otros';
 	// phpcs:enable
-	if ( ! $lote || ! tpo_core_inicio_acceso_ok( $pagina ) ) {
+	$peticion = tpo_core_inicio_peticion_archivos();
+	if ( ! $peticion || ! preg_match( '/^(m\d{1,2}|otros)$/', $slot ) ) {
 		tpo_core_inicio_json( false, array(), __( 'No se pudo subir el archivo. Recargá la página.', 'tpo-core' ) );
 	}
+	$lote = $peticion[1];
 
 	// Límite por conexión: 80 archivos por hora (hash de la IP; la IP no se guarda).
 	$clave   = 'tpo_inicio_sub_' . substr( wp_hash( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' ), 0, 20 );
@@ -220,6 +225,7 @@ function tpo_core_inicio_subir() {
 		'archivo' => $lote . '/' . $destino,
 		'bytes'   => (int) $archivo['size'],
 		'tipo'    => $permitido[ $extension ],
+		'slot'    => $slot,
 	);
 	set_transient( 'tpo_inicio_lote_' . $lote, $lista, 2 * DAY_IN_SECONDS );
 	set_transient( $clave, $subidas + 1, HOUR_IN_SECONDS );
@@ -237,13 +243,11 @@ function tpo_core_inicio_quitar() {
 	if ( ! isset( $_POST['tpo_inicio_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['tpo_inicio_nonce'] ) ), 'tpo_inicio' ) ) {
 		tpo_core_inicio_json( false );
 	}
-	$lote = tpo_core_inicio_lote_valido(
-		isset( $_POST['tpo_lote'] ) ? sanitize_text_field( wp_unslash( $_POST['tpo_lote'] ) ) : '',
-		isset( $_POST['tpo_lote_firma'] ) ? sanitize_text_field( wp_unslash( $_POST['tpo_lote_firma'] ) ) : ''
-	);
-	$id   = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+	$id = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
 	// phpcs:enable
-	$lista = $lote ? tpo_core_inicio_archivos_lote( $lote ) : array();
+	$peticion = tpo_core_inicio_peticion_archivos();
+	$lote     = $peticion ? $peticion[1] : '';
+	$lista    = $lote ? tpo_core_inicio_archivos_lote( $lote ) : array();
 	if ( ! isset( $lista[ $id ] ) ) {
 		tpo_core_inicio_json( false );
 	}
@@ -256,13 +260,18 @@ add_action( 'admin_post_nopriv_tpo_inicio_quitar', 'tpo_core_inicio_quitar' );
 add_action( 'admin_post_tpo_inicio_quitar', 'tpo_core_inicio_quitar' );
 
 /**
- * Cierra el lote al enviar el formulario: devuelve sus archivos y marca la carpeta como definitiva.
+ * Cierra el lote al enviar el formulario: suma las descripciones, devuelve los archivos
+ * y marca la carpeta como definitiva.
  *
- * @param string $lote Lote.
+ * @param string $lote        Lote.
+ * @param array  $descripcion Descripción de cada archivo (id => texto).
  * @return array Lista de archivos.
  */
-function tpo_core_inicio_cerrar_lote( $lote ) {
+function tpo_core_inicio_cerrar_lote( $lote, $descripcion = array() ) {
 	$lista = tpo_core_inicio_archivos_lote( $lote );
+	foreach ( $lista as $id => $archivo ) {
+		$lista[ $id ]['descripcion'] = mb_substr( (string) ( $descripcion[ $id ] ?? '' ), 0, 200 );
+	}
 	delete_transient( 'tpo_inicio_lote_' . $lote );
 	$carpeta = tpo_core_inicio_dir_base() . '/' . $lote;
 	if ( $lista && is_dir( $carpeta ) ) {

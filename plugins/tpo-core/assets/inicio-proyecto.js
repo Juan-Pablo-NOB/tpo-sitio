@@ -59,11 +59,8 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 		pausa = setTimeout( guardarBorrador, 400 );
 	} );
 
-	/* ---------- Archivos ---------- */
-	const input = form.querySelector( '.tpo-inicio__input' );
-	const zona = form.querySelector( '.tpo-inicio__zona' );
-	const lista = form.querySelector( '.tpo-inicio__lista' );
-	const subidos = new Map(); // id del servidor => elemento de la lista.
+	/* ---------- Archivos (una zona por cada cosa que se pide) ---------- */
+	const subidos = new Map(); // id del servidor => campo de descripción.
 	let enCurso = 0;
 
 	const tamano = ( bytes ) => {
@@ -78,11 +75,11 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 
 	const datosBase = () => {
 		const datos = new FormData();
-		[ 'tpo_inicio_nonce', 'tpo_pagina', 'tpo_lote', 'tpo_lote_firma' ].forEach( ( n ) => datos.append( n, form.elements[ n ].value ) );
+		[ 'tpo_inicio_nonce', 'tpo_f', 'tpo_lote', 'tpo_lote_firma' ].forEach( ( n ) => datos.append( n, form.elements[ n ].value ) );
 		return datos;
 	};
 
-	const filaArchivo = ( archivo ) => {
+	const crearFila = ( lista, archivo ) => {
 		const li = document.createElement( 'li' );
 		li.className = 'tpo-inicio__archivo';
 		const nombre = document.createElement( 'span' );
@@ -99,58 +96,27 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 		const estado = document.createElement( 'span' );
 		estado.className = 'tpo-inicio__archivo-estado';
 		estado.textContent = 'Subiendo…';
-		li.append( nombre, quitar, barra, estado );
+		const descripcion = document.createElement( 'input' );
+		descripcion.type = 'text';
+		descripcion.maxLength = 200;
+		descripcion.className = 'tpo-inicio__archivo-desc';
+		descripcion.placeholder = '¿Qué muestra? Ej: mi equipo en el local';
+		descripcion.setAttribute( 'aria-label', `Qué muestra ${ archivo.name }` );
+		li.append( nombre, quitar, barra, estado, descripcion );
 		lista.append( li );
-		return { li, barra, estado, quitar };
+		return { li, barra, estado, quitar, descripcion };
 	};
 
-	const subir = ( archivo ) => {
-		const fila = filaArchivo( archivo );
+	const subir = ( zona, archivo ) => {
+		const fila = crearFila( zona.querySelector( '.tpo-inicio__lista' ), archivo );
 		const fallo = ( mensaje ) => {
 			fila.li.classList.add( 'is-error' );
 			fila.barra.remove();
+			fila.descripcion.remove();
 			fila.estado.textContent = mensaje;
 		};
 
-		if ( subidos.size + enCurso >= maxArchivos ) {
-			fallo( 'Llegaste al máximo de archivos. Para el resto, pegá un enlace de Drive.' );
-		} else if ( maxBytes && archivo.size > maxBytes ) {
-			fallo( `Supera el máximo de ${ tamano( maxBytes ) }. Pegá un enlace de Drive para este archivo.` );
-		} else {
-			const datos = datosBase();
-			datos.append( 'action', 'tpo_inicio_subir' );
-			datos.append( 'archivo', archivo );
-			const xhr = new XMLHttpRequest();
-			enCurso++;
-			xhr.open( 'POST', urlPost );
-			xhr.upload.addEventListener( 'progress', ( e ) => {
-				if ( e.lengthComputable ) {
-					fila.barra.value = Math.round( ( e.loaded / e.total ) * 100 );
-				}
-			} );
-			xhr.addEventListener( 'loadend', () => {
-				enCurso--;
-				let json = {};
-				try {
-					json = JSON.parse( xhr.responseText );
-				} catch ( error ) {
-					json = {};
-				}
-				if ( 200 === xhr.status && json.ok ) {
-					fila.barra.remove();
-					fila.estado.textContent = 'Subido';
-					fila.li.dataset.id = json.id;
-					subidos.set( json.id, fila.li );
-				} else if ( 413 === xhr.status ) {
-					fallo( 'El archivo es demasiado grande para el servidor. Pegá un enlace de Drive.' );
-				} else {
-					fallo( json.error || 'No se pudo subir. Revisá tu conexión y probá de nuevo.' );
-				}
-			} );
-			xhr.send( datos );
-		}
-
-		fila.quitar.addEventListener( 'click', async () => {
+		fila.quitar.addEventListener( 'click', () => {
 			const id = fila.li.dataset.id;
 			fila.li.remove();
 			if ( id ) {
@@ -161,27 +127,69 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 				fetch( urlPost, { method: 'POST', body: datos, credentials: 'same-origin' } ).catch( () => {} );
 			}
 		} );
+
+		if ( subidos.size + enCurso >= maxArchivos ) {
+			fallo( 'Llegaste al máximo de archivos. Para el resto, pegá un enlace de Drive.' );
+			return;
+		}
+		if ( maxBytes && archivo.size > maxBytes ) {
+			fallo( `Supera el máximo de ${ tamano( maxBytes ) }. Pegá un enlace de Drive para este archivo.` );
+			return;
+		}
+
+		const datos = datosBase();
+		datos.append( 'action', 'tpo_inicio_subir' );
+		datos.append( 'slot', zona.dataset.slot );
+		datos.append( 'archivo', archivo );
+		const xhr = new XMLHttpRequest();
+		enCurso++;
+		xhr.open( 'POST', urlPost );
+		xhr.upload.addEventListener( 'progress', ( e ) => {
+			if ( e.lengthComputable ) {
+				fila.barra.value = Math.round( ( e.loaded / e.total ) * 100 );
+			}
+		} );
+		xhr.addEventListener( 'loadend', () => {
+			enCurso--;
+			let json = {};
+			try {
+				json = JSON.parse( xhr.responseText );
+			} catch ( error ) {
+				json = {};
+			}
+			if ( 200 === xhr.status && json.ok ) {
+				fila.barra.remove();
+				fila.estado.textContent = 'Subido';
+				fila.li.dataset.id = json.id;
+				subidos.set( json.id, fila.descripcion );
+			} else if ( 413 === xhr.status ) {
+				fallo( 'El archivo es demasiado grande para el servidor. Pegá un enlace de Drive.' );
+			} else {
+				fallo( json.error || 'No se pudo subir. Revisá tu conexión y probá de nuevo.' );
+			}
+		} );
+		xhr.send( datos );
 	};
 
-	if ( input ) {
+	form.querySelectorAll( '.tpo-inicio__archivos' ).forEach( ( zona ) => {
+		const input = zona.querySelector( '.tpo-inicio__input' );
+		const area = zona.querySelector( '.tpo-inicio__zona' );
 		input.addEventListener( 'change', () => {
-			[ ...input.files ].forEach( subir );
+			[ ...input.files ].forEach( ( archivo ) => subir( zona, archivo ) );
 			input.value = '';
 		} );
 		[ 'dragenter', 'dragover' ].forEach( ( ev ) =>
-			zona.addEventListener( ev, ( e ) => {
+			area.addEventListener( ev, ( e ) => {
 				e.preventDefault();
-				zona.classList.add( 'is-encima' );
+				area.classList.add( 'is-encima' );
 			} )
 		);
-		[ 'dragleave', 'drop' ].forEach( ( ev ) =>
-			zona.addEventListener( ev, () => zona.classList.remove( 'is-encima' ) )
-		);
-		zona.addEventListener( 'drop', ( e ) => {
+		[ 'dragleave', 'drop' ].forEach( ( ev ) => area.addEventListener( ev, () => area.classList.remove( 'is-encima' ) ) );
+		area.addEventListener( 'drop', ( e ) => {
 			e.preventDefault();
-			[ ...e.dataTransfer.files ].forEach( subir );
+			[ ...e.dataTransfer.files ].forEach( ( archivo ) => subir( zona, archivo ) );
 		} );
-	}
+	} );
 
 	/* ---------- Validación ---------- */
 	const contenedor = ( campo ) => campo.closest( '.tpo-form__campo' );
@@ -231,7 +239,7 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 		}
 
 		const datos = new FormData( form );
-		datos.append( 'tpo_ajax', '1' );
+		subidos.forEach( ( campo, id ) => datos.append( `tpo_desc[${ id }]`, campo.value ) );
 		boton.disabled = true;
 		boton.textContent = boton.dataset.enviando || 'Enviando…';
 
@@ -256,7 +264,7 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 					marcar( campo, true );
 				}
 			} );
-			aviso.textContent = 'limite' === json.estado ? aviso.dataset.limite : aviso.dataset.faltan;
+			aviso.textContent = json.errores && json.errores.length ? aviso.dataset.faltan : 'No se pudo enviar. Recargá la página y probá de nuevo; lo que escribiste quedó guardado.';
 			aviso.hidden = false;
 		} catch ( error ) {
 			aviso.textContent = 'No se pudo enviar. Revisá tu conexión: lo que escribiste quedó guardado, probá de nuevo.';

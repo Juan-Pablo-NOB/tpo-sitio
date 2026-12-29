@@ -355,3 +355,56 @@
 		padding: 18px 14px;
 	}
 }
+
+/* Propuesta (solo lectura), saludo y descripción de cada archivo. */
+.tpo-inicio__saludo {
+	display: grid;
+	gap: 8px;
+}
+
+.tpo-inicio__hola {
+	font-size: 1.3rem;
+	font-weight: 600;
+	color: var(--tpo-titulo);
+}
+
+.tpo-inicio__mensaje {
+	color: var(--tpo-texto);
+}
+
+.tpo-inicio__lectura h3 {
+	margin: 0 0 8px;
+	font-size: 0.95rem;
+	color: var(--tpo-titulo);
+}
+
+.tpo-inicio__lectura dl {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+}
+
+.tpo-inicio__lectura dt {
+	font-weight: 500;
+	color: var(--tpo-titulo);
+}
+
+.tpo-inicio__lectura dd {
+	margin: 2px 0 0;
+	padding-left: 12px;
+	border-left: 2px solid var(--tpo-acento);
+	font-size: 0.92rem;
+	color: var(--tpo-texto);
+}
+
+.tpo-inicio__archivo-desc {
+	grid-column: 1 / -1;
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid var(--tpo-linea);
+	border-radius: 6px;
+	background: transparent;
+	font: inherit;
+	font-size: 1rem;
+	color: var(--tpo-titulo);
+}
