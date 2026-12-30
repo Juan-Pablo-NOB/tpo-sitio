@@ -191,6 +191,16 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 		} );
 	} );
 
+	/* ---------- Grupos con máximo de opciones (ej. «Elegí hasta 3») ---------- */
+	form.querySelectorAll( 'fieldset[data-max]' ).forEach( ( grupo ) => {
+		const maximo = Number( grupo.dataset.max );
+		grupo.addEventListener( 'change', ( e ) => {
+			if ( e.target.checked && grupo.querySelectorAll( 'input:checked' ).length > maximo ) {
+				e.target.checked = false;
+			}
+		} );
+	} );
+
 	/* ---------- Validación ---------- */
 	const contenedor = ( campo ) => campo.closest( '.tpo-form__campo' );
 	const valido = ( campo ) => {

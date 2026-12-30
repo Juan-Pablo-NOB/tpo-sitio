@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.9.1
+Stable tag: 0.10.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ Para desarrollo: `npm install` y `npm run build` en la carpeta del plugin compil
 Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de datos.
 
 == Changelog ==
+
+= 0.10.0 =
+* Formulario de clientes: sección «Diseño visual» que aparece si en la ficha marcás «Diseño visual personalizado» (escalas de estilo, qué transmitir, fondo, colores a evitar, público, competencia y movimiento).
+* «Material que necesito»: guía para mandar las fotos (calidad, luz, formato) y enlaces a bancos de imágenes gratuitos.
 
 = 0.9.1 =
 * Aviso en el menú «Consultas» y en «Formularios de clientes» cuando un cliente responde su formulario; etiqueta «Respondido: sin ver» en el listado hasta abrirlo.

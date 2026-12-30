@@ -313,6 +313,10 @@ function tpo_core_inicio_caja_ficha( $post ) {
 		<label style="margin-right:16px"><input type="radio" name="tpo_ficha[tipo]" value="<?php echo esc_attr( $clave ); ?>" <?php checked( $ficha['tipo'] ?? 'estrategica', $clave ); ?>> <?php echo esc_html( $nombre ); ?></label>
 	<?php endforeach; ?>
 	</p>
+	<p><strong><?php esc_html_e( 'Opcionales contratados', 'tpo-core' ); ?></strong><br>
+		<label><input type="checkbox" name="tpo_ficha[diseno]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_diseno', true ) ); ?>> <?php esc_html_e( 'Diseño visual personalizado', 'tpo-core' ); ?></label><br>
+		<span class="description"><?php esc_html_e( 'Si lo marcás, el formulario suma la sección «Diseño visual».', 'tpo-core' ); ?></span>
+	</p>
 
 	<h3><?php esc_html_e( '2. Lo que te contó en la charla', 'tpo-core' ); ?></h3>
 	<p class="description"><?php esc_html_e( 'El cliente lo ve resumido y solo te avisa si algo cambió. Lo que dejes vacío no se muestra.', 'tpo-core' ); ?></p>
@@ -399,7 +403,7 @@ function tpo_core_inicio_caja_respuestas( $post ) {
 	$fila( $propuesta['material_enlace'][1], $enlace ? '<a href="' . esc_url( $enlace ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $enlace ) . '</a>' : '—' );
 	echo '</tbody></table>';
 
-	foreach ( tpo_core_inicio_secciones() as $seccion ) {
+	foreach ( tpo_core_inicio_secciones( $post->ID ) as $seccion ) {
 		printf( '<h3>%s</h3><table class="widefat striped" style="margin-bottom:16px"><tbody>', esc_html( $seccion['titulo'] ) );
 		foreach ( $seccion['campos'] as $campo => $def ) {
 			$fila( $def[1], nl2br( esc_html( $valor( $campo ) ) ) );
@@ -451,6 +455,11 @@ function tpo_core_inicio_guardar_ficha( $post_id ) {
 		);
 	}
 	update_post_meta( $post_id, 'tpo_ficha', $ficha );
+	if ( ! empty( $entrada['diseno'] ) ) {
+		update_post_meta( $post_id, 'tpo_diseno', 1 );
+	} else {
+		delete_post_meta( $post_id, 'tpo_diseno' );
+	}
 
 	// Sin nombre de negocio, el título toma el nombre de la persona (para no tener fichas «sin título»).
 	if ( '' === trim( (string) get_post_field( 'post_title', $post_id ) ) && '' !== $ficha['nombre'] ) {

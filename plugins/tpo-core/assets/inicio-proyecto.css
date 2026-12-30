@@ -420,3 +420,64 @@
 .tpo-inicio__estudio .tpo-inicio__boton {
 	text-decoration: none;
 }
+
+/* Escalas del diseño visual: los dos extremos arriba y cinco puntos abajo. */
+.tpo-inicio__escala-fila {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	align-items: center;
+	max-width: 420px;
+	margin-top: 8px;
+	row-gap: 4px;
+}
+
+.tpo-inicio__extremo {
+	grid-row: 1;
+	grid-column: 1 / 4;
+	font-size: 0.9em;
+}
+
+.tpo-inicio__extremo:last-child {
+	grid-column: 4 / 6;
+	justify-self: end;
+	text-align: right;
+}
+
+.tpo-inicio__punto {
+	grid-row: 2;
+	display: flex;
+	justify-content: center;
+	padding: 6px 0;
+	cursor: pointer;
+}
+
+.tpo-inicio__punto input {
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	accent-color: var(--wp--preset--color--accent, #801c16);
+	cursor: pointer;
+}
+
+.tpo-inicio .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Guía de fotos dentro de «Material que necesito». */
+.tpo-inicio__fotos p {
+	margin: 0 0 8px;
+}
+
+.tpo-inicio__fotos p:last-child {
+	margin-bottom: 0;
+}
+
+.tpo-inicio__fotos a {
+	color: inherit;
+	text-decoration: underline;
+}

@@ -25,10 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Cada campo: tipo, etiqueta, ayuda, obligatorio y, si corresponde, opciones.
  *
+ * @param int $post_id ID de la ficha (para sumar la sección de diseño si corresponde).
  * @return array
  */
-function tpo_core_inicio_secciones() {
-	return array(
+function tpo_core_inicio_secciones( $post_id = 0 ) {
+	$secciones = array(
 		array(
 			'titulo' => __( 'Tus servicios, en detalle', 'tpo-core' ),
 			'campos' => array(
@@ -91,6 +92,106 @@ function tpo_core_inicio_secciones() {
 			),
 		),
 	);
+
+	// Diseño visual: solo si el cliente lo contrató (casilla de la ficha). Va después de «Estilo».
+	if ( $post_id && get_post_meta( $post_id, 'tpo_diseno', true ) ) {
+		array_splice( $secciones, 3, 0, array( tpo_core_inicio_seccion_diseno() ) );
+	}
+	return $secciones;
+}
+
+/**
+ * Sección extra para quien contrató el diseño visual personalizado.
+ *
+ * Las escalas guardan un texto legible («Más bien moderna»), no un número.
+ *
+ * @return array
+ */
+function tpo_core_inicio_seccion_diseno() {
+	return array(
+		'titulo' => __( 'Diseño visual', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste el diseño visual personalizado. Con estas respuestas preparo una propuesta visual pensada para tu negocio. En cada escala marcá dónde ubicarías tu web: el punto del medio es «ni una cosa ni la otra».', 'tpo-core' ),
+		'campos' => array(
+			'd_epoca'           => array( 'escala', __( '¿Clásica o moderna?', 'tpo-core' ), '', true, array( __( 'Clásica', 'tpo-core' ), __( 'Moderna', 'tpo-core' ) ) ),
+			'd_tono'            => array( 'escala', __( '¿Sobria o llamativa?', 'tpo-core' ), '', true, array( __( 'Sobria', 'tpo-core' ), __( 'Llamativa', 'tpo-core' ) ) ),
+			'd_trato'           => array( 'escala', __( '¿Seria o cercana?', 'tpo-core' ), '', true, array( __( 'Seria', 'tpo-core' ), __( 'Cercana', 'tpo-core' ) ) ),
+			'd_densidad'        => array( 'escala', __( '¿Despojada o con mucho contenido visual?', 'tpo-core' ), '', true, array( __( 'Despojada', 'tpo-core' ), __( 'Con mucho contenido visual', 'tpo-core' ) ) ),
+			'd_transmitir'      => array(
+				'checkbox',
+				__( '¿Qué querés que transmita tu web?', 'tpo-core' ),
+				__( 'Elegí hasta 3.', 'tpo-core' ),
+				false,
+				array(
+					__( 'Confianza', 'tpo-core' ),
+					__( 'Profesionalismo', 'tpo-core' ),
+					__( 'Cercanía', 'tpo-core' ),
+					__( 'Experiencia', 'tpo-core' ),
+					__( 'Modernidad', 'tpo-core' ),
+					__( 'Exclusividad', 'tpo-core' ),
+					__( 'Rapidez', 'tpo-core' ),
+					__( 'Tranquilidad', 'tpo-core' ),
+					__( 'Innovación', 'tpo-core' ),
+				),
+				3,
+			),
+			'd_transmitir_otro' => array( 'text', __( 'Otra sensación que quieras transmitir', 'tpo-core' ), '', false ),
+			'd_contenido'       => array(
+				'radio',
+				__( '¿Preferís una web más visual o más textual?', 'tpo-core' ),
+				'',
+				true,
+				array(
+					__( 'Más visual: las imágenes son protagonistas', 'tpo-core' ),
+					__( 'Equilibrada', 'tpo-core' ),
+					__( 'Más textual: el texto explica y las imágenes acompañan', 'tpo-core' ),
+				),
+			),
+			'd_fondo'           => array( 'radio', __( '¿Fondo claro u oscuro?', 'tpo-core' ), '', false, array( __( 'Claro', 'tpo-core' ), __( 'Oscuro', 'tpo-core' ), __( 'Me da igual', 'tpo-core' ) ) ),
+			'd_colores_no'      => array( 'text', __( 'Colores que NO querés en tu web', 'tpo-core' ), '', false ),
+			'd_publico'         => array( 'text', __( '¿Cómo es tu público?', 'tpo-core' ), __( 'Edad aproximada y si son particulares o empresas. Cambia el tamaño de letra, el contraste y el tono.', 'tpo-core' ), false ),
+			'd_competencia'     => array( 'textarea', __( 'Webs de tu competencia de las que te querés diferenciar', 'tpo-core' ), __( 'Pegá los enlaces y contame qué no te gusta de ellas.', 'tpo-core' ), false ),
+			'd_movimiento'      => array(
+				'radio',
+				__( '¿Movimiento y animaciones?', 'tpo-core' ),
+				'',
+				false,
+				array(
+					__( 'Web estática, sin efectos', 'tpo-core' ),
+					__( 'Algunos efectos suaves al bajar', 'tpo-core' ),
+					__( 'Bastante movimiento', 'tpo-core' ),
+				),
+			),
+			'd_especial'        => array( 'textarea', __( '¿Hay algo específico que te gustaría que tenga el diseño?', 'tpo-core' ), '', false ),
+		),
+	);
+}
+
+/**
+ * Texto legible de una respuesta de escala (1 a 5).
+ *
+ * @param int   $n        Valor elegido.
+ * @param array $extremos Etiquetas [izquierda, derecha].
+ * @return string
+ */
+function tpo_core_inicio_texto_escala( $n, $extremos ) {
+	$izq = mb_strtolower( $extremos[0] );
+	$der = mb_strtolower( $extremos[1] );
+	switch ( $n ) {
+		case 1:
+			/* translators: %s: extremo de la escala. */
+			return sprintf( __( 'Muy %s', 'tpo-core' ), $izq );
+		case 2:
+			/* translators: %s: extremo de la escala. */
+			return sprintf( __( 'Más bien %s', 'tpo-core' ), $izq );
+		case 4:
+			/* translators: %s: extremo de la escala. */
+			return sprintf( __( 'Más bien %s', 'tpo-core' ), $der );
+		case 5:
+			/* translators: %s: extremo de la escala. */
+			return sprintf( __( 'Muy %s', 'tpo-core' ), $der );
+		default:
+			return __( 'Punto medio', 'tpo-core' );
+	}
 }
 
 /**
@@ -109,11 +210,12 @@ function tpo_core_inicio_campos_propuesta() {
 /**
  * Todos los campos que responde el cliente (clave => definición).
  *
+ * @param int $post_id ID de la ficha (para sumar la sección de diseño si corresponde).
  * @return array
  */
-function tpo_core_inicio_campos() {
+function tpo_core_inicio_campos( $post_id = 0 ) {
 	$campos = tpo_core_inicio_campos_propuesta();
-	foreach ( tpo_core_inicio_secciones() as $seccion ) {
+	foreach ( tpo_core_inicio_secciones( $post_id ) as $seccion ) {
 		$campos += $seccion['campos'];
 	}
 	return $campos;
@@ -139,8 +241,27 @@ function tpo_core_inicio_campo( $clave, $def ) {
 	);
 	$describe = trim( $ayuda_id . ' ' . $id . '-error' );
 
+	if ( 'escala' === $tipo ) {
+		printf( '<fieldset class="tpo-form__campo tpo-inicio__grupo tpo-inicio__escala" aria-describedby="%s">', esc_attr( $id . '-error' ) );
+		printf( '<legend>%s%s</legend>', esc_html( $etiqueta ), wp_kses( $marca, $permitir ) );
+		printf( '<div class="tpo-inicio__escala-fila"><span class="tpo-inicio__extremo" aria-hidden="true">%s</span>', esc_html( $opciones[0] ) );
+		for ( $v = 1; $v <= 5; $v++ ) {
+			printf(
+				'<label class="tpo-inicio__punto"><input type="radio" name="tpo_inicio[%1$s]" value="%2$d"%3$s><span class="screen-reader-text">%4$s</span></label>',
+				esc_attr( $clave ),
+				(int) $v,
+				( $obligatorio && 1 === $v ) ? ' required' : '',
+				esc_html( tpo_core_inicio_texto_escala( $v, $opciones ) )
+			);
+		}
+		printf( '<span class="tpo-inicio__extremo" aria-hidden="true">%s</span></div>', esc_html( $opciones[1] ) );
+		printf( '<em class="tpo-form__error" id="%s-error">%s</em></fieldset>', esc_attr( $id ), esc_html__( 'Elegí un punto de la escala.', 'tpo-core' ) );
+		return;
+	}
+
 	if ( in_array( $tipo, array( 'radio', 'checkbox' ), true ) ) {
-		printf( '<fieldset class="tpo-form__campo tpo-inicio__grupo" aria-describedby="%s">', esc_attr( $describe ) );
+		$maximo = (int) ( $def[5] ?? 0 );
+		printf( '<fieldset class="tpo-form__campo tpo-inicio__grupo" aria-describedby="%1$s"%2$s>', esc_attr( $describe ), $maximo ? ' data-max="' . (int) $maximo . '"' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- número entero.
 		printf( '<legend>%s%s</legend>', esc_html( $etiqueta ), wp_kses( $marca, $permitir ) );
 		if ( $ayuda ) {
 			printf( '<small id="%s">%s</small>', esc_attr( $ayuda_id ), esc_html( $ayuda ) );
@@ -324,6 +445,33 @@ function tpo_core_inicio_html() {
 				echo esc_html( sprintf( $tpo_texto, size_format( tpo_core_inicio_max_bytes() ) ) );
 				?>
 			</p>
+			<div class="tpo-inicio__aviso tpo-inicio__fotos">
+				<?php
+				$tpo_permitido = array(
+					'strong' => array(),
+					'a'      => array(
+						'href'   => true,
+						'target' => true,
+						'rel'    => true,
+					),
+				);
+				$tpo_enlace    = static function ( $url, $texto ) {
+					return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $texto ) . '</a>';
+				};
+				echo '<p>' . wp_kses( __( '<strong>Cómo enviar las fotos.</strong> Te recomiendo subirlas desde este formulario, con el botón correspondiente a cada una, para que conserven su calidad original. Si te resulta más práctico enviarlas por otro medio, podés hacerlo; tené en cuenta que WhatsApp reduce la calidad de las imágenes.', 'tpo-core' ), $tpo_permitido ) . '</p>';
+				echo '<p>' . wp_kses( __( '<strong>Recomendaciones para un mejor resultado:</strong> fotos con buena iluminación (preferentemente con luz natural), nítidas, sin filtros ni textos superpuestos y en el formato indicado en cada caso (horizontal o vertical). Para la imagen principal de la portada, elegí la de mayor calidad que tengas.', 'tpo-core' ), $tpo_permitido ) . '</p>';
+				echo '<p>' . wp_kses(
+					sprintf(
+						/* translators: 1, 2, 3: enlaces a Unsplash, Pexels y Pixabay. */
+						__( '<strong>Si te falta alguna imagen,</strong> podés obtenerla de forma gratuita en %1$s, %2$s o %3$s. Descargala en el tamaño más grande disponible y subila en el apartado correspondiente.', 'tpo-core' ),
+						$tpo_enlace( 'https://unsplash.com/es', 'Unsplash' ),
+						$tpo_enlace( 'https://www.pexels.com/es-es/', 'Pexels' ),
+						$tpo_enlace( 'https://pixabay.com/es/', 'Pixabay' )
+					),
+					$tpo_permitido
+				) . '</p>';
+				?>
+			</div>
 			<noscript><p class="tpo-inicio__aviso"><?php esc_html_e( 'Para subir archivos hace falta tener JavaScript activado. Si no, pegá un enlace en el último campo de esta sección.', 'tpo-core' ); ?></p></noscript>
 			<?php
 			foreach ( $datos['material'] as $i => $fila ) {
@@ -338,7 +486,7 @@ function tpo_core_inicio_html() {
 			?>
 		</section>
 
-		<?php foreach ( tpo_core_inicio_secciones() as $s => $seccion ) : ?>
+		<?php foreach ( tpo_core_inicio_secciones( $ficha->ID ) as $s => $seccion ) : ?>
 			<section class="tpo-inicio__seccion" aria-labelledby="tpo-inicio-s<?php echo (int) $s; ?>">
 				<h2 id="tpo-inicio-s<?php echo (int) $s; ?>"><span class="tpo-inicio__num"><?php echo esc_html( $numero() ); ?></span> <?php echo esc_html( $seccion['titulo'] ); ?></h2>
 				<?php if ( ! empty( $seccion['aviso'] ) ) : ?>
@@ -471,8 +619,16 @@ function tpo_core_inicio_limpiar( $def, $valor ) {
 
 	switch ( $tipo ) {
 		case 'checkbox':
-			$valor = is_array( $valor ) ? array_map( 'sanitize_text_field', $valor ) : array();
-			return array_values( array_intersect( $opciones, $valor ) );
+			$valor  = is_array( $valor ) ? array_map( 'sanitize_text_field', $valor ) : array();
+			$valor  = array_values( array_intersect( $opciones, $valor ) );
+			$maximo = (int) ( $def[5] ?? 0 );
+			return ( $maximo && count( $valor ) > $maximo ) ? null : $valor;
+		case 'escala':
+			$valor = (string) $valor;
+			if ( '' === $valor ) {
+				return '';
+			}
+			return in_array( $valor, array( '1', '2', '3', '4', '5' ), true ) ? tpo_core_inicio_texto_escala( (int) $valor, $opciones ) : null;
 		case 'radio':
 			$valor = sanitize_text_field( (string) $valor );
 			return ( '' === $valor || in_array( $valor, $opciones, true ) ) ? $valor : null;
@@ -539,7 +695,7 @@ function tpo_core_procesar_inicio() {
 
 	$respuestas = array();
 	$errores    = array();
-	foreach ( tpo_core_inicio_campos() as $campo => $def ) {
+	foreach ( tpo_core_inicio_campos( $ficha->ID ) as $campo => $def ) {
 		$valor = tpo_core_inicio_limpiar( $def, $entrada[ $campo ] ?? '' );
 		$vacio = ( null === $valor || '' === $valor || array() === $valor );
 		if ( null === $valor || ( $def[3] && $vacio ) ) {
@@ -620,7 +776,7 @@ function tpo_core_inicio_texto( $post_id ) {
 	}
 	$texto .= $propuesta['material_enlace'][1] . ":\n" . $valor( 'material_enlace' ) . "\n\n";
 
-	foreach ( tpo_core_inicio_secciones() as $seccion ) {
+	foreach ( tpo_core_inicio_secciones( $post_id ) as $seccion ) {
 		$texto .= '== ' . mb_strtoupper( $seccion['titulo'] ) . " ==\n";
 		foreach ( $seccion['campos'] as $campo => $def ) {
 			$texto .= $def[1] . ":\n" . $valor( $campo ) . "\n\n";
