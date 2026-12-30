@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ Para desarrollo: `npm install` y `npm run build` en la carpeta del plugin compil
 Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de datos.
 
 == Changelog ==
+
+= 0.12.0 =
+* Ficha: «País del cliente». Si es España, el formulario (y la cabecera de la página) le habla de tú; si es Latinoamérica, de vos.
+* Los opcionales usan los mismos nombres que las propuestas: Diseño a medida, Textos de venta y Marca personal.
 
 = 0.11.0 =
 * Formulario de clientes: casillas de opcionales en la ficha (Diseño visual personalizado, Copywriting, Identidad de marca). Cada una suma sus preguntas: «Estilo de tu marca» (común a diseño e identidad, sin repetir), «Diseño de la web», «Identidad de marca» y «Textos de venta».

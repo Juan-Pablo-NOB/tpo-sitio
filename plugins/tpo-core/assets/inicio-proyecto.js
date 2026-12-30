@@ -12,6 +12,17 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 	const boton = form.querySelector( '[type="submit"]' );
 	const textoBoton = boton.textContent;
 	const urlPost = form.getAttribute( 'action' );
+	// Clientes de España: los mensajes también se pasan de vos a tú (mapa que manda el servidor).
+	let mapaTu = null;
+	try {
+		mapaTu = form.dataset.tu ? JSON.parse( new TextDecoder().decode( Uint8Array.from( atob( form.dataset.tu ), ( c ) => c.charCodeAt( 0 ) ) ) ) : null;
+	} catch ( error ) {
+		mapaTu = null;
+	}
+	const claves = mapaTu ? Object.keys( mapaTu ).sort( ( a, b ) => b.length - a.length ) : [];
+	const patronTu = claves.length ? new RegExp( `(?<![\\p{L}])(${ claves.map( ( c ) => c.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' ) ).join( '|' ) })(?![\\p{L}])`, 'gu' ) : null;
+	const t = ( texto ) => ( patronTu ? String( texto ).replace( patronTu, ( m ) => mapaTu[ m ] ) : texto );
+
 	const claveBorrador = form.dataset.borrador;
 	const maxBytes = Number( form.dataset.maxBytes ) || 0;
 	const maxArchivos = Number( form.dataset.maxArchivos ) || 40;
@@ -113,7 +124,7 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 			fila.li.classList.add( 'is-error' );
 			fila.barra.remove();
 			fila.descripcion.remove();
-			fila.estado.textContent = mensaje;
+			fila.estado.textContent = t( mensaje );
 		};
 
 		fila.quitar.addEventListener( 'click', () => {
@@ -243,7 +254,7 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 			return;
 		}
 		if ( enCurso ) {
-			aviso.textContent = 'Esperá a que terminen de subir los archivos y volvé a tocar «Enviar».';
+			aviso.textContent = t( 'Esperá a que terminen de subir los archivos y volvé a tocar «Enviar».' );
 			aviso.hidden = false;
 			return;
 		}
@@ -274,10 +285,10 @@ document.querySelectorAll( '.tpo-inicio' ).forEach( ( caja ) => {
 					marcar( campo, true );
 				}
 			} );
-			aviso.textContent = json.errores && json.errores.length ? aviso.dataset.faltan : 'No se pudo enviar. Recargá la página y probá de nuevo; lo que escribiste quedó guardado.';
+			aviso.textContent = json.errores && json.errores.length ? aviso.dataset.faltan : t( 'No se pudo enviar. Recargá la página y probá de nuevo; lo que escribiste quedó guardado.' );
 			aviso.hidden = false;
 		} catch ( error ) {
-			aviso.textContent = 'No se pudo enviar. Revisá tu conexión: lo que escribiste quedó guardado, probá de nuevo.';
+			aviso.textContent = t( 'No se pudo enviar. Revisá tu conexión: lo que escribiste quedó guardado, probá de nuevo.' );
 			aviso.hidden = false;
 		}
 		boton.disabled = false;

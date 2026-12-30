@@ -313,11 +313,16 @@ function tpo_core_inicio_caja_ficha( $post ) {
 		<label style="margin-right:16px"><input type="radio" name="tpo_ficha[tipo]" value="<?php echo esc_attr( $clave ); ?>" <?php checked( $ficha['tipo'] ?? 'estrategica', $clave ); ?>> <?php echo esc_html( $nombre ); ?></label>
 	<?php endforeach; ?>
 	</p>
+	<p><strong><?php esc_html_e( 'País del cliente', 'tpo-core' ); ?></strong><br>
+	<?php $tpo_pais = get_post_meta( $post->ID, 'tpo_pais', true ) ? get_post_meta( $post->ID, 'tpo_pais', true ) : 'latam'; ?>
+		<label style="margin-right:16px"><input type="radio" name="tpo_ficha[pais]" value="es" <?php checked( $tpo_pais, 'es' ); ?>> <?php esc_html_e( 'España (el formulario le habla de tú)', 'tpo-core' ); ?></label>
+		<label><input type="radio" name="tpo_ficha[pais]" value="latam" <?php checked( $tpo_pais, 'latam' ); ?>> <?php esc_html_e( 'Latinoamérica (le habla de vos)', 'tpo-core' ); ?></label>
+	</p>
 	<p><strong><?php esc_html_e( 'Opcionales contratados', 'tpo-core' ); ?></strong><br>
-		<label style="margin-right:16px"><input type="checkbox" name="tpo_ficha[diseno]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_diseno', true ) ); ?>> <?php esc_html_e( 'Diseño visual personalizado', 'tpo-core' ); ?></label>
-		<label style="margin-right:16px"><input type="checkbox" name="tpo_ficha[copy]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_copy', true ) ); ?>> <?php esc_html_e( 'Copywriting', 'tpo-core' ); ?></label>
-		<label><input type="checkbox" name="tpo_ficha[identidad]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_identidad', true ) ); ?>> <?php esc_html_e( 'Identidad de marca', 'tpo-core' ); ?></label><br>
-		<span class="description"><?php esc_html_e( 'Cada opcional marcado suma sus preguntas al formulario del cliente. Para verlo como el cliente, guardá y tocá «Ver» en el recuadro del enlace.', 'tpo-core' ); ?></span>
+		<label style="margin-right:16px"><input type="checkbox" name="tpo_ficha[diseno]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_diseno', true ) ); ?>> <?php esc_html_e( 'Diseño a medida', 'tpo-core' ); ?></label>
+		<label style="margin-right:16px"><input type="checkbox" name="tpo_ficha[copy]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_copy', true ) ); ?>> <?php esc_html_e( 'Textos de venta', 'tpo-core' ); ?></label>
+		<label><input type="checkbox" name="tpo_ficha[identidad]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_identidad', true ) ); ?>> <?php esc_html_e( 'Marca personal', 'tpo-core' ); ?></label><br>
+		<span class="description"><?php esc_html_e( 'Landing o Web Completa = Diseño a medida + Textos de venta: marcá los dos. Cada opcional suma sus preguntas al formulario. Para verlo como el cliente, guardá y tocá «Ver» en el recuadro del enlace.', 'tpo-core' ); ?></span>
 	</p>
 
 	<h3><?php esc_html_e( '2. Lo que te contó en la charla', 'tpo-core' ); ?></h3>
@@ -457,6 +462,7 @@ function tpo_core_inicio_guardar_ficha( $post_id ) {
 		);
 	}
 	update_post_meta( $post_id, 'tpo_ficha', $ficha );
+	update_post_meta( $post_id, 'tpo_pais', ( isset( $entrada['pais'] ) && 'es' === $entrada['pais'] ) ? 'es' : 'latam' );
 	foreach ( array( 'diseno', 'copy', 'identidad' ) as $opcional ) {
 		if ( ! empty( $entrada[ $opcional ] ) ) {
 			update_post_meta( $post_id, 'tpo_' . $opcional, 1 );

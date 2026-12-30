@@ -107,7 +107,7 @@ function tpo_core_inicio_secciones( $post_id = 0 ) {
 		}
 		if ( $identidad ) {
 			$extra[] = tpo_core_inicio_seccion_identidad();
-			// Los colores se piden en «Identidad de marca»: no se repiten en «Estilo».
+			// Los colores se piden en «Marca personal»: no se repiten en «Estilo».
 			unset( $secciones[2]['campos']['colores'] );
 		}
 		if ( $copy ) {
@@ -163,8 +163,8 @@ function tpo_core_inicio_seccion_estilo_marca() {
  */
 function tpo_core_inicio_seccion_identidad() {
 	return array(
-		'titulo' => __( 'Identidad de marca', 'tpo-core' ),
-		'aviso'  => __( 'Contrataste la creación de tu identidad de marca. Con estas respuestas diseño tu logo, tus colores y tus tipografías. No hace falta que tengas todo definido.', 'tpo-core' ),
+		'titulo' => __( 'Marca personal', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste tu marca personal. Con estas respuestas diseño tu logo, tu paleta de colores y tus tipografías. No hace falta que tengas todo definido.', 'tpo-core' ),
 		'campos' => array(
 			'i_nombre'     => array( 'text', __( 'Nombre de la marca, tal como debe aparecer en el logo', 'tpo-core' ), __( 'Respetá mayúsculas, tildes y espacios.', 'tpo-core' ), true ),
 			'i_eslogan'    => array( 'text', __( 'Eslogan o frase de la marca', 'tpo-core' ), __( 'Si tenés uno.', 'tpo-core' ), false ),
@@ -210,7 +210,7 @@ function tpo_core_inicio_seccion_identidad() {
 function tpo_core_inicio_seccion_textos() {
 	return array(
 		'titulo' => __( 'Textos de venta', 'tpo-core' ),
-		'aviso'  => __( 'Contrataste el servicio de copywriting. Con estas respuestas escribo textos que generen confianza y lleven a la consulta. No hace falta que escribas perfecto: respondé con tus palabras y yo me encargo del resto.', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste los textos de venta. Con estas respuestas escribo textos que generen confianza y lleven a la consulta. No hace falta que escribas perfecto: respondé con tus palabras y yo me encargo del resto.', 'tpo-core' ),
 		'campos' => array(
 			'c_tratamiento'    => array(
 				'radio',
@@ -248,7 +248,7 @@ function tpo_core_inicio_seccion_textos() {
 function tpo_core_inicio_seccion_diseno() {
 	return array(
 		'titulo' => __( 'Diseño de la web', 'tpo-core' ),
-		'aviso'  => __( 'Contrataste el diseño visual personalizado. Con estas respuestas preparo una propuesta visual pensada para tu negocio.', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste el diseño a medida. Con estas respuestas preparo una propuesta visual pensada para tu negocio.', 'tpo-core' ),
 		'campos' => array(
 			'd_contenido'   => array(
 				'radio',
@@ -477,7 +477,8 @@ function tpo_core_inicio_html() {
 	}
 
 	if ( 'respondido' === get_post_meta( $ficha->ID, 'tpo_estado', true ) ) {
-		return '<div class="tpo-inicio"><div class="tpo-form__ok" role="status"><div><p class="tpo-form__ok-titulo">' . esc_html__( 'Ya recibí tu formulario', 'tpo-core' ) . '</p><p>' . esc_html__( 'Gracias. Si querés cambiar o sumar algo, escribime por WhatsApp.', 'tpo-core' ) . '</p></div></div></div>';
+		$respondido = '<div class="tpo-inicio"><div class="tpo-form__ok" role="status"><div><p class="tpo-form__ok-titulo">' . esc_html__( 'Ya recibí tu formulario', 'tpo-core' ) . '</p><p>' . esc_html__( 'Gracias. Si querés cambiar o sumar algo, escribime por WhatsApp.', 'tpo-core' ) . '</p></div></div></div>';
+		return tpo_core_inicio_es_tu( $ficha->ID ) ? tpo_core_inicio_tutear( $respondido ) : $respondido;
 	}
 
 	wp_enqueue_script( 'tpo-inicio', TPO_CORE_URL . 'assets/inicio-proyecto.js', array(), TPO_CORE_VERSION, array( 'strategy' => 'defer' ) );
@@ -497,7 +498,7 @@ function tpo_core_inicio_html() {
 	ob_start();
 	?>
 <div class="tpo-inicio">
-	<form class="tpo-form tpo-inicio__form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" novalidate data-borrador="<?php echo esc_attr( 'tpo-inicio-' . substr( $token, 0, 12 ) ); ?>" data-max-archivos="<?php echo (int) TPO_CORE_INICIO_MAX_ARCHIVOS; ?>" data-max-bytes="<?php echo (int) tpo_core_inicio_max_bytes(); ?>">
+	<form class="tpo-form tpo-inicio__form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" novalidate data-borrador="<?php echo esc_attr( 'tpo-inicio-' . substr( $token, 0, 12 ) ); ?>" data-max-archivos="<?php echo (int) TPO_CORE_INICIO_MAX_ARCHIVOS; ?>" data-max-bytes="<?php echo (int) tpo_core_inicio_max_bytes(); ?>"<?php echo tpo_core_inicio_es_tu( $ficha->ID ) ? ' data-tu="' . esc_attr( tpo_core_inicio_mapa_tu_js() ) . '"' : ''; ?>>
 		<input type="hidden" name="action" value="tpo_inicio">
 		<input type="hidden" name="tpo_t" value="<?php echo esc_attr( time() ); ?>">
 		<input type="hidden" name="tpo_f" value="<?php echo esc_attr( $token ); ?>">
@@ -663,7 +664,8 @@ function tpo_core_inicio_html() {
 	</div>
 </div>
 	<?php
-	return (string) ob_get_clean();
+	$html = (string) ob_get_clean();
+	return tpo_core_inicio_es_tu( $ficha->ID ) ? tpo_core_inicio_tutear( $html ) : $html;
 }
 add_shortcode( 'tpo_inicio_proyecto', 'tpo_core_inicio_html' );
 
@@ -809,7 +811,12 @@ function tpo_core_procesar_inicio() {
 
 	$respuestas = array();
 	$errores    = array();
+	$tu         = tpo_core_inicio_es_tu( $ficha->ID );
 	foreach ( tpo_core_inicio_campos( $ficha->ID ) as $campo => $def ) {
+		// Con tratamiento de tú, las opciones se muestran tuteadas: se comparan igual.
+		if ( $tu && ! empty( $def[4] ) && 'escala' !== $def[0] ) {
+			$def[4] = array_map( 'tpo_core_inicio_tutear', $def[4] );
+		}
 		$valor = tpo_core_inicio_limpiar( $def, $entrada[ $campo ] ?? '' );
 		$vacio = ( null === $valor || '' === $valor || array() === $valor );
 		if ( null === $valor || ( $def[3] && $vacio ) ) {
