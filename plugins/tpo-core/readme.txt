@@ -4,7 +4,7 @@ Tags: portfolio, contact form, whatsapp, schema, blocks
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.10.0
+Stable tag: 0.11.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,9 +38,13 @@ Se borran solo los ajustes. Las consultas y los proyectos quedan en la base de d
 
 == Changelog ==
 
-= 0.10.0 =
-* Formulario de clientes: sección «Diseño visual» que aparece si en la ficha marcás «Diseño visual personalizado» (escalas de estilo, qué transmitir, fondo, colores a evitar, público, competencia y movimiento).
+= 0.11.0 =
+* Formulario de clientes: casillas de opcionales en la ficha (Diseño visual personalizado, Copywriting, Identidad de marca). Cada una suma sus preguntas: «Estilo de tu marca» (común a diseño e identidad, sin repetir), «Diseño de la web», «Identidad de marca» y «Textos de venta».
 * «Material que necesito»: guía para mandar las fotos (calidad, luz, formato) y enlaces a bancos de imágenes gratuitos.
+* Texto más formal en la guía de fotos.
+
+= 0.10.0 =
+* Primera versión de la sección «Diseño visual» (reemplazada en 0.11.0).
 
 = 0.9.1 =
 * Aviso en el menú «Consultas» y en «Formularios de clientes» cuando un cliente responde su formulario; etiqueta «Respondido: sin ver» en el listado hasta abrirlo.

@@ -314,8 +314,10 @@ function tpo_core_inicio_caja_ficha( $post ) {
 	<?php endforeach; ?>
 	</p>
 	<p><strong><?php esc_html_e( 'Opcionales contratados', 'tpo-core' ); ?></strong><br>
-		<label><input type="checkbox" name="tpo_ficha[diseno]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_diseno', true ) ); ?>> <?php esc_html_e( 'Diseño visual personalizado', 'tpo-core' ); ?></label><br>
-		<span class="description"><?php esc_html_e( 'Si lo marcás, el formulario suma la sección «Diseño visual».', 'tpo-core' ); ?></span>
+		<label style="margin-right:16px"><input type="checkbox" name="tpo_ficha[diseno]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_diseno', true ) ); ?>> <?php esc_html_e( 'Diseño visual personalizado', 'tpo-core' ); ?></label>
+		<label style="margin-right:16px"><input type="checkbox" name="tpo_ficha[copy]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_copy', true ) ); ?>> <?php esc_html_e( 'Copywriting', 'tpo-core' ); ?></label>
+		<label><input type="checkbox" name="tpo_ficha[identidad]" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'tpo_identidad', true ) ); ?>> <?php esc_html_e( 'Identidad de marca', 'tpo-core' ); ?></label><br>
+		<span class="description"><?php esc_html_e( 'Cada opcional marcado suma sus preguntas al formulario del cliente. Para verlo como el cliente, guardá y tocá «Ver» en el recuadro del enlace.', 'tpo-core' ); ?></span>
 	</p>
 
 	<h3><?php esc_html_e( '2. Lo que te contó en la charla', 'tpo-core' ); ?></h3>
@@ -455,10 +457,12 @@ function tpo_core_inicio_guardar_ficha( $post_id ) {
 		);
 	}
 	update_post_meta( $post_id, 'tpo_ficha', $ficha );
-	if ( ! empty( $entrada['diseno'] ) ) {
-		update_post_meta( $post_id, 'tpo_diseno', 1 );
-	} else {
-		delete_post_meta( $post_id, 'tpo_diseno' );
+	foreach ( array( 'diseno', 'copy', 'identidad' ) as $opcional ) {
+		if ( ! empty( $entrada[ $opcional ] ) ) {
+			update_post_meta( $post_id, 'tpo_' . $opcional, 1 );
+		} else {
+			delete_post_meta( $post_id, 'tpo_' . $opcional );
+		}
 	}
 
 	// Sin nombre de negocio, el título toma el nombre de la persona (para no tener fichas «sin título»).

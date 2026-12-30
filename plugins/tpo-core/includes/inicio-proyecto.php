@@ -93,24 +93,40 @@ function tpo_core_inicio_secciones( $post_id = 0 ) {
 		),
 	);
 
-	// Diseño visual: solo si el cliente lo contrató (casilla de la ficha). Va después de «Estilo».
-	if ( $post_id && get_post_meta( $post_id, 'tpo_diseno', true ) ) {
-		array_splice( $secciones, 3, 0, array( tpo_core_inicio_seccion_diseno() ) );
+	// Opcionales contratados (casillas de la ficha): sus secciones van después de «Estilo».
+	if ( $post_id ) {
+		$diseno    = (bool) get_post_meta( $post_id, 'tpo_diseno', true );
+		$identidad = (bool) get_post_meta( $post_id, 'tpo_identidad', true );
+		$copy      = (bool) get_post_meta( $post_id, 'tpo_copy', true );
+		$extra     = array();
+		if ( $diseno || $identidad ) {
+			$extra[] = tpo_core_inicio_seccion_estilo_marca();
+		}
+		if ( $diseno ) {
+			$extra[] = tpo_core_inicio_seccion_diseno();
+		}
+		if ( $identidad ) {
+			$extra[] = tpo_core_inicio_seccion_identidad();
+			// Los colores se piden en «Identidad de marca»: no se repiten en «Estilo».
+			unset( $secciones[2]['campos']['colores'] );
+		}
+		if ( $copy ) {
+			$extra[] = tpo_core_inicio_seccion_textos();
+		}
+		array_splice( $secciones, 3, 0, $extra );
 	}
 	return $secciones;
 }
 
 /**
- * Sección extra para quien contrató el diseño visual personalizado.
- *
- * Las escalas guardan un texto legible («Más bien moderna»), no un número.
+ * Sección común al diseño visual y a la identidad de marca (se muestra una sola vez).
  *
  * @return array
  */
-function tpo_core_inicio_seccion_diseno() {
+function tpo_core_inicio_seccion_estilo_marca() {
 	return array(
-		'titulo' => __( 'Diseño visual', 'tpo-core' ),
-		'aviso'  => __( 'Contrataste el diseño visual personalizado. Con estas respuestas preparo una propuesta visual pensada para tu negocio. En cada escala marcá dónde ubicarías tu web: el punto del medio es «ni una cosa ni la otra».', 'tpo-core' ),
+		'titulo' => __( 'Estilo de tu marca', 'tpo-core' ),
+		'aviso'  => __( 'Estas respuestas me orientan para el diseño. En cada escala marcá dónde te ubicarías: el punto del medio significa «ni una cosa ni la otra».', 'tpo-core' ),
 		'campos' => array(
 			'd_epoca'           => array( 'escala', __( '¿Clásica o moderna?', 'tpo-core' ), '', true, array( __( 'Clásica', 'tpo-core' ), __( 'Moderna', 'tpo-core' ) ) ),
 			'd_tono'            => array( 'escala', __( '¿Sobria o llamativa?', 'tpo-core' ), '', true, array( __( 'Sobria', 'tpo-core' ), __( 'Llamativa', 'tpo-core' ) ) ),
@@ -118,7 +134,7 @@ function tpo_core_inicio_seccion_diseno() {
 			'd_densidad'        => array( 'escala', __( '¿Despojada o con mucho contenido visual?', 'tpo-core' ), '', true, array( __( 'Despojada', 'tpo-core' ), __( 'Con mucho contenido visual', 'tpo-core' ) ) ),
 			'd_transmitir'      => array(
 				'checkbox',
-				__( '¿Qué querés que transmita tu web?', 'tpo-core' ),
+				__( '¿Qué querés transmitir?', 'tpo-core' ),
 				__( 'Elegí hasta 3.', 'tpo-core' ),
 				false,
 				array(
@@ -135,7 +151,106 @@ function tpo_core_inicio_seccion_diseno() {
 				3,
 			),
 			'd_transmitir_otro' => array( 'text', __( 'Otra sensación que quieras transmitir', 'tpo-core' ), '', false ),
-			'd_contenido'       => array(
+			'd_colores_no'      => array( 'text', __( 'Colores que NO querés usar', 'tpo-core' ), '', false ),
+		),
+	);
+}
+
+/**
+ * Sección de identidad de marca (logo, colores y tipografías).
+ *
+ * @return array
+ */
+function tpo_core_inicio_seccion_identidad() {
+	return array(
+		'titulo' => __( 'Identidad de marca', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste la creación de tu identidad de marca. Con estas respuestas diseño tu logo, tus colores y tus tipografías. No hace falta que tengas todo definido.', 'tpo-core' ),
+		'campos' => array(
+			'i_nombre'     => array( 'text', __( 'Nombre de la marca, tal como debe aparecer en el logo', 'tpo-core' ), __( 'Respetá mayúsculas, tildes y espacios.', 'tpo-core' ), true ),
+			'i_eslogan'    => array( 'text', __( 'Eslogan o frase de la marca', 'tpo-core' ), __( 'Si tenés uno.', 'tpo-core' ), false ),
+			'i_persona'    => array( 'textarea', __( 'Si tu marca fuera una persona, ¿cómo sería?', 'tpo-core' ), __( 'Su carácter, cómo habla, cómo se viste, qué transmite.', 'tpo-core' ), true ),
+			'i_tipo_logo'  => array(
+				'radio',
+				__( '¿Qué tipo de logo preferís?', 'tpo-core' ),
+				'',
+				false,
+				array(
+					__( 'Solo el nombre, con una tipografía especial', 'tpo-core' ),
+					__( 'Un símbolo junto al nombre', 'tpo-core' ),
+					__( 'No tengo preferencia', 'tpo-core' ),
+				),
+			),
+			'i_simbolo'    => array( 'textarea', __( '¿Hay algún símbolo, objeto o idea que quieras que aparezca?', 'tpo-core' ), '', false ),
+			'i_colores'    => array( 'text', __( 'Colores que te representan o te gustan', 'tpo-core' ), '', false ),
+			'i_logos'      => array( 'textarea', __( 'Logos o marcas que te gustan visualmente', 'tpo-core' ), __( 'Pegá los enlaces o escribí los nombres, y contame qué te gusta de cada uno.', 'tpo-core' ), false ),
+			'i_aplicacion' => array(
+				'checkbox',
+				__( '¿Dónde vas a usar tu marca?', 'tpo-core' ),
+				'',
+				false,
+				array(
+					__( 'Web', 'tpo-core' ),
+					__( 'Redes sociales', 'tpo-core' ),
+					__( 'Tarjetas y papelería', 'tpo-core' ),
+					__( 'Cartel o local', 'tpo-core' ),
+					__( 'Vehículo o uniformes', 'tpo-core' ),
+					__( 'Presentaciones', 'tpo-core' ),
+				),
+			),
+			'i_especial'   => array( 'textarea', __( '¿Hay algo que sí o sí quieras que tenga tu marca?', 'tpo-core' ), '', false ),
+		),
+	);
+}
+
+/**
+ * Sección de textos de venta (copywriting): solo lo que no se pregunta en la charla ni en el resto del formulario.
+ *
+ * @return array
+ */
+function tpo_core_inicio_seccion_textos() {
+	return array(
+		'titulo' => __( 'Textos de venta', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste el servicio de copywriting. Con estas respuestas escribo textos que generen confianza y lleven a la consulta. No hace falta que escribas perfecto: respondé con tus palabras y yo me encargo del resto.', 'tpo-core' ),
+		'campos' => array(
+			'c_tratamiento'    => array(
+				'radio',
+				__( '¿Cómo querés que los textos se dirijan a tus clientes?', 'tpo-core' ),
+				'',
+				true,
+				array(
+					__( 'De vos (ej.: «contactanos»)', 'tpo-core' ),
+					__( 'De tú (ej.: «contáctanos»)', 'tpo-core' ),
+					__( 'De usted (ej.: «contáctenos»)', 'tpo-core' ),
+				),
+			),
+			'c_formalidad'     => array( 'escala', __( '¿Formal o cercano?', 'tpo-core' ), '', true, array( __( 'Formal', 'tpo-core' ), __( 'Cercano', 'tpo-core' ) ) ),
+			'c_tecnico'        => array( 'escala', __( '¿Técnico o simple?', 'tpo-core' ), '', true, array( __( 'Técnico', 'tpo-core' ), __( 'Simple', 'tpo-core' ) ) ),
+			'c_trayectoria'    => array( 'text', __( '¿Hace cuánto te dedicás a esto?', 'tpo-core' ), '', false ),
+			'c_equipo'         => array( 'text', __( '¿Trabajás solo o con equipo?', 'tpo-core' ), __( 'Si tenés equipo, contame cuántas personas son y qué hace cada una.', 'tpo-core' ), false ),
+			'c_confianza'      => array( 'textarea', __( 'Datos que generan confianza', 'tpo-core' ), __( 'Títulos, certificaciones, años de experiencia, cantidad de clientes o casos, premios.', 'tpo-core' ), false ),
+			'c_frenos'         => array( 'textarea', __( '¿Qué dudas o temores tiene tu cliente antes de contratarte?', 'tpo-core' ), __( 'Por ejemplo: el precio, no saber si su caso tiene solución o haber tenido una mala experiencia.', 'tpo-core' ), true ),
+			'c_resultado'      => array( 'textarea', __( '¿Qué cambia para tu cliente después de trabajar con vos?', 'tpo-core' ), '', true ),
+			'c_preguntas'      => array( 'textarea', __( '¿Qué preguntas te hacen siempre tus clientes?', 'tpo-core' ), __( 'Con esto armo las preguntas frecuentes de la web.', 'tpo-core' ), false ),
+			'c_caso'           => array( 'textarea', __( 'Contame un caso real, sin nombres', 'tpo-core' ), __( 'Cómo llegó el cliente, qué hiciste y cómo terminó.', 'tpo-core' ), false ),
+			'c_palabras'       => array( 'textarea', __( 'Palabras o frases que querés usar, o que preferís evitar', 'tpo-core' ), '', false ),
+			'c_imprescindible' => array( 'textarea', __( '¿Hay algo que sí o sí tenga que aparecer en los textos?', 'tpo-core' ), '', false ),
+		),
+	);
+}
+
+/**
+ * Sección extra para quien contrató el diseño visual personalizado.
+ *
+ * Las escalas guardan un texto legible («Más bien moderna»), no un número.
+ *
+ * @return array
+ */
+function tpo_core_inicio_seccion_diseno() {
+	return array(
+		'titulo' => __( 'Diseño de la web', 'tpo-core' ),
+		'aviso'  => __( 'Contrataste el diseño visual personalizado. Con estas respuestas preparo una propuesta visual pensada para tu negocio.', 'tpo-core' ),
+		'campos' => array(
+			'd_contenido'   => array(
 				'radio',
 				__( '¿Preferís una web más visual o más textual?', 'tpo-core' ),
 				'',
@@ -146,11 +261,10 @@ function tpo_core_inicio_seccion_diseno() {
 					__( 'Más textual: el texto explica y las imágenes acompañan', 'tpo-core' ),
 				),
 			),
-			'd_fondo'           => array( 'radio', __( '¿Fondo claro u oscuro?', 'tpo-core' ), '', false, array( __( 'Claro', 'tpo-core' ), __( 'Oscuro', 'tpo-core' ), __( 'Me da igual', 'tpo-core' ) ) ),
-			'd_colores_no'      => array( 'text', __( 'Colores que NO querés en tu web', 'tpo-core' ), '', false ),
-			'd_publico'         => array( 'text', __( '¿Cómo es tu público?', 'tpo-core' ), __( 'Edad aproximada y si son particulares o empresas. Cambia el tamaño de letra, el contraste y el tono.', 'tpo-core' ), false ),
-			'd_competencia'     => array( 'textarea', __( 'Webs de tu competencia de las que te querés diferenciar', 'tpo-core' ), __( 'Pegá los enlaces y contame qué no te gusta de ellas.', 'tpo-core' ), false ),
-			'd_movimiento'      => array(
+			'd_fondo'       => array( 'radio', __( '¿Fondo claro u oscuro?', 'tpo-core' ), '', false, array( __( 'Claro', 'tpo-core' ), __( 'Oscuro', 'tpo-core' ), __( 'Me da igual', 'tpo-core' ) ) ),
+			'd_publico'     => array( 'text', __( '¿Cómo es tu público?', 'tpo-core' ), __( 'Edad aproximada y si son particulares o empresas. Cambia el tamaño de letra, el contraste y el tono.', 'tpo-core' ), false ),
+			'd_competencia' => array( 'textarea', __( 'Webs de tu competencia de las que te querés diferenciar', 'tpo-core' ), __( 'Pegá los enlaces y contame qué no te gusta de ellas.', 'tpo-core' ), false ),
+			'd_movimiento'  => array(
 				'radio',
 				__( '¿Movimiento y animaciones?', 'tpo-core' ),
 				'',
@@ -161,7 +275,7 @@ function tpo_core_inicio_seccion_diseno() {
 					__( 'Bastante movimiento', 'tpo-core' ),
 				),
 			),
-			'd_especial'        => array( 'textarea', __( '¿Hay algo específico que te gustaría que tenga el diseño?', 'tpo-core' ), '', false ),
+			'd_especial'    => array( 'textarea', __( '¿Hay algo específico que te gustaría que tenga el diseño?', 'tpo-core' ), '', false ),
 		),
 	);
 }
